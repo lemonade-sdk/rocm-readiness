@@ -5,58 +5,6 @@
   "runs": [
     {
       "job": "npu-amd-linux",
-      "run_id": "43813934917",
-      "job_id": "133121544845",
-      "attempt": 1,
-      "day": "2026-11-16",
-      "created_at": "2026-11-16T06:01:00Z",
-      "completed_at": "2026-11-16T06:15:30Z",
-      "event": "push",
-      "ref": "master",
-      "sha": "aba02defd6bb6ff5de63721c21e3456645c153e2",
-      "status": "completed",
-      "conclusion": "success",
-      "state": "passed",
-      "failed_step": null,
-      "queue_seconds": 820,
-      "runner": "ephemeral-devlab-x2-la03-s04-d03-133121544845",
-      "url": "https://github.com/ggml-org/whisper.cpp/actions/runs/43813934917/job/133121544845",
-      "pr": {
-        "number": 4173,
-        "url": "https://github.com/ggml-org/whisper.cpp/pull/4173",
-        "author": "botantony",
-        "verdict": "passed",
-        "check_url": "https://github.com/ggml-org/whisper.cpp/actions/runs/43433945493/job/131919189231"
-      }
-    },
-    {
-      "job": "npu-amd-windows",
-      "run_id": "43813934917",
-      "job_id": "133121544692",
-      "attempt": 1,
-      "day": "2026-11-16",
-      "created_at": "2026-11-16T06:01:00Z",
-      "completed_at": "2026-11-16T06:02:54Z",
-      "event": "push",
-      "ref": "master",
-      "sha": "aba02defd6bb6ff5de63721c21e3456645c153e2",
-      "status": "completed",
-      "conclusion": "success",
-      "state": "passed",
-      "failed_step": null,
-      "queue_seconds": 17,
-      "runner": "ephemeral-devlab-x2-la03-s02-d05-133121544692",
-      "url": "https://github.com/ggml-org/whisper.cpp/actions/runs/43813934917/job/133121544692",
-      "pr": {
-        "number": 4173,
-        "url": "https://github.com/ggml-org/whisper.cpp/pull/4173",
-        "author": "botantony",
-        "verdict": "passed",
-        "check_url": "https://github.com/ggml-org/whisper.cpp/actions/runs/43433945493/job/131919188834"
-      }
-    },
-    {
-      "job": "npu-amd-linux",
       "run_id": "44128307152",
       "job_id": "134198085871",
       "attempt": 1,
@@ -924,10 +872,61 @@
         "verdict": "passed",
         "check_url": "https://github.com/ggml-org/whisper.cpp/actions/runs/45797691158/job/139832471364"
       }
+    },
+    {
+      "job": "npu-amd-linux",
+      "run_id": "46379836127",
+      "job_id": "141716026928",
+      "attempt": 1,
+      "day": "2026-11-30",
+      "created_at": "2026-11-30T08:13:26Z",
+      "completed_at": "2026-11-30T08:14:19Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "9f255e3bcee6300e98c70815cb2b6ff95b30135a",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 9,
+      "runner": "ephemeral-devlab-x2-la03-s04-d04-141716026928",
+      "url": "https://github.com/ggml-org/whisper.cpp/actions/runs/46379836127/job/141716026928",
+      "pr": {
+        "number": 4218,
+        "url": "https://github.com/ggml-org/whisper.cpp/pull/4218",
+        "author": "compiler-segfault",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
+    },
+    {
+      "job": "npu-amd-windows",
+      "run_id": "46379836127",
+      "job_id": "141716026624",
+      "attempt": 1,
+      "day": "2026-11-30",
+      "created_at": "2026-11-30T08:13:26Z",
+      "completed_at": "2026-11-30T08:16:44Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "9f255e3bcee6300e98c70815cb2b6ff95b30135a",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 26,
+      "runner": "ephemeral-devlab-x2-la03-s05-d06-141716026624",
+      "url": "https://github.com/ggml-org/whisper.cpp/actions/runs/46379836127/job/141716026624",
+      "pr": {
+        "number": 4218,
+        "url": "https://github.com/ggml-org/whisper.cpp/pull/4218",
+        "author": "compiler-segfault",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
     }
   ],
   "scanned_runs": [
-    "43813934917#1@2026-11-16",
     "44128307152#1@2026-11-17",
     "44246573472#1@2026-11-18",
     "44330509546#1@2026-11-18",
@@ -944,6 +943,7 @@
     "45664257457#1@2026-11-25",
     "45772096401#1@2026-11-26",
     "45791671676#1@2026-11-26",
-    "45799534707#1@2026-11-26"
+    "45799534707#1@2026-11-26",
+    "46379836127#1@2026-11-30"
   ]
 }

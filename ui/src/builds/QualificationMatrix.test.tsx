@@ -135,3 +135,25 @@ it("does not reuse compact not-applicable labels for skipped or failed report ou
   expect(screen.getByRole("button", { name: "T1.1 · Collector hardware explanation" })).toBeInTheDocument();
   expect(screen.getByLabelText("Tier 1 · Skipped")).toBeInTheDocument();
 });
+
+it("lines every row up by shared check id and marks ids a repository does not run", async () => {
+  const llama = buildFixture({ build_id: "a", run_id: "1", report_url: undefined,
+    tier_verdicts: { tier0: "pass" }, results: { "T0.1": "pass", "T0.3": "pass" } });
+  const sdcpp = buildFixture({ build_id: "b", run_id: "2", tag: "master-1-abc1234", engine: "sdcpp", report_url: undefined,
+    source_url: "https://raw.githubusercontent.com/lemonade-sdk/stable-diffusion.cpp/" + "a".repeat(40) + "/qualification/index.json",
+    tier_verdicts: { tier0: "pass" }, results: { "T0.1": "pass", "T0.2": "skip", "T0.9": "pass" } });
+  render(<QualificationMatrix builds={[llama, sdcpp]} checks={["T0.1", "T0.2", "T0.3"]} selected={null} fetcher={vi.fn()} />);
+  const strips = [...document.querySelectorAll(".qualification-check-strip")];
+  expect(strips.map((strip) => [...strip.querySelectorAll(".qualification-check-block")].map((cell) => cell.getAttribute("data-outcome"))))
+    .toEqual([["pass", "not_in_suite", "pass", "not_in_suite"], ["pass", "skip", "not_in_suite", "pass"]]);
+  const gap = screen.getByRole("button", { name: "T0.3 · Not run by lemonade-sdk/stable-diffusion.cpp" });
+  fireEvent.focus(gap);
+  expect(await screen.findByRole("tooltip")).toHaveTextContent("lemonade-sdk/stable-diffusion.cpp does not run a check with this ID.");
+  expect(screen.getByRole("list", { name: "Check outcomes" })).toHaveTextContent("Not run by this repo");
+});
+
+it("counts an archive an earlier run already published", () => {
+  const build = buildFixture({ published: false, already_published: true, report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  expect(screen.getByRole("list", { name: "Package publishing by platform" })).toHaveTextContent("Linux · 1/1 published · 1 by an earlier run");
+});

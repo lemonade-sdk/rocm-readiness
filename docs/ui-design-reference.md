@@ -385,6 +385,7 @@ with its accessible name supplied by the owning cell, control or legend.
 | Skipped | ↷ | The job/check was explicitly skipped; collected evidence, not absence |
 | Not applicable | ∕ | The check does not apply |
 | No observation | — | No observation or qualification verdict was collected for this scope |
+| Not run by this repo | (empty, dashed outline) | A shared check ID the package's repository does not run; keeps every package's checks in the same columns |
 | Requested, no runs | □ | A requested job never ran; not a failed execution |
 | Nonbinary result | ○ | Collected activity has no binary verdict; consult evidence, not necessarily pending |
 | Running | ◷ | An observed run has not completed |

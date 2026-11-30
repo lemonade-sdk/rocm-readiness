@@ -26,10 +26,10 @@ BUILD_FIELDS = """
 source_id build_id engine tag artifact rocm_version channel os gfx_target hardware_validated gfx
 qualified version_qualified overall generated_at run_attempt tests blocked_by blocking_tests
 report_url run_url source_pointer results upstream_sha event run_id
-producer_build_id producer_rocm_version gfx_family tier0 tier1 build_result published
+producer_build_id producer_rocm_version gfx_family tier0 tier1 build_result published already_published
 """.split()
 OPTIONAL_BUILD_FIELDS = set(
-    "artifact results upstream_sha event run_id producer_build_id producer_rocm_version gfx_family tier0 tier1 build_result published".split()
+    "artifact results upstream_sha event run_id producer_build_id producer_rocm_version gfx_family tier0 tier1 build_result published already_published".split()
 )
 MEASUREMENT_FIELDS = """
 source_id source_pointer kind engine channel backend fork_id engine_repository engine_version
@@ -215,6 +215,10 @@ def _validate_build(row):
     _require(
         row["hardware_validated"] is None or type(row["hardware_validated"]) is bool,
         "invalid hardware_validated",
+    )
+    _require(
+        row.get("already_published") is None or type(row["already_published"]) is bool,
+        "invalid already_published",
     )
     _require(
         RAW_SOURCE_URL.fullmatch(row["source_url"]) is not None,
@@ -1122,6 +1126,8 @@ def write_dataset(
             "awaiting_evidence_count": 0,
         },
     }
+    if output.get("qualification_checks"):
+        index["qualification_checks"] = list(output["qualification_checks"])
     if releases:
         index["release_inventory"] = "release-inventory.json"
     if policy is not None:

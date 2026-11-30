@@ -13,6 +13,7 @@ supported for readiness-only inputs. The table below describes readiness feeds.
 | `/engines/*/id` | string, required, unique | Engine identity used by sources, builds and measurements. |
 | `/engines/*/label` | string, required by UI | Display label. |
 | `/engines/*/platforms` | array of strings, required by UI | Supported platform labels, e.g. `linux`, `windows`. |
+| `/qualification_checks` | array of unique `T<tier>.<n>` strings, optional | Check IDs shared by the qualification producers. An ID means the same check in every repository that runs it, so the dashboard lines up every package's checks in these columns. Retired IDs stay listed. |
 | `/sources` | array of source objects, required | Feeds and their selection rules. |
 | `/sources/*/id` | string, required, unique | Lowercase letters/digits/hyphens; first character alphanumeric. |
 | `/sources/*/engine` | string, required | Must name a configured engine. |

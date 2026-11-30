@@ -12,6 +12,7 @@ is **2** and the current package association contract is `attribution_version: 2
 | `/generated_at` | timestamp string, required | Collector attempt time, not the newest producer date. |
 | `/collection_status` | string, required | `complete` in a publishable dataset; local failed artifacts may say `degraded`. |
 | `/engines` | array of engine objects, required | Copies [configuration engine metadata](sources.md); catalog lists configured engines even when a version has no corresponding card. |
+| `/qualification_checks` | array of strings, optional | Copies [configuration shared check IDs](sources.md); absent when the configuration has none. |
 | `/sources` | array of source-state objects, required | Per-feed collection/provenance metadata below. |
 | `/reference_model` | JSON value, required | Configuration value copied unchanged; null when absent. |
 | `/default_version` | ROCm version string or null, required | Latest stable anchor for release-backed readiness. Other datasets use the first supplied version, or null when empty. |

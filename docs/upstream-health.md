@@ -102,7 +102,7 @@ these fields. Conformance verifies project labels and activity presentation agai
 collected summaries. Changes to visible copy belong in the collector, not React.
 
 Merging code to `main` triggers **Collect dashboard data** automatically. It can
-also be dispatched manually on `main` and runs daily at 11:00 UTC. PR runs validate
+also be dispatched manually on `main` and runs daily at 15:30 UTC. PR runs validate
 collection but never publish; only non-PR runs on `main` can publish the dataset.
 The UI deployment and data publication must both complete before the production
 site can display new presentation fields on reload.

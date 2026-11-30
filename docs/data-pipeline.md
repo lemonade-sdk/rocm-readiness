@@ -115,7 +115,7 @@ into build or model-measurement records.
 
 | Adapter | Function | Expected contents |
 | --- | --- | --- |
-| `qualification-v1` | `normalize_qualification()` | Stable `schema_version: 2` or nightly `schema_version: 1` and a `builds` array with build tags, ROCm versions, test results, and report links |
+| `qualification-v1` | `normalize_qualification()` | Stable `schema_version: 2` or `3` (same row layout; stable-diffusion.cpp moved to 3 when it renumbered its checks) or nightly `schema_version: 1` and a `builds` array with build tags, ROCm versions, test results, and report links |
 | `lemonade-leaderboard-v1` | `normalize_performance()` | `systems`, `by_model_scenario`, and `history`, containing hardware and model benchmark results |
 
 Choose the adapter by inspecting the producer JSON. Qualification format details:

@@ -1170,6 +1170,13 @@ main {
   background: color-mix(in srgb, var(--status-ink, var(--muted)) var(--status-tint, 16%), var(--subpanel));
   color: var(--status-ink, var(--muted));
 }
+/* A shared check id this package's repository does not run: an empty slot, not evidence. */
+.table-status[data-outcome="not_in_suite"] {
+  background: transparent;
+  outline: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+  outline-offset: -1px;
+  color: var(--muted);
+}
 .table-status-glyph { display: inline-block; width: 1rem; height: 1rem; flex-shrink: 0; vertical-align: middle; }
 
 .workspace-build-details {

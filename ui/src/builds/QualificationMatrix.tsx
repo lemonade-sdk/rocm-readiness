@@ -140,11 +140,25 @@ function PackageDetails({ heading, packages, coverageFetcher, run, performanceMe
 
 type CheckLink = { tier: string; check: string; revision: string | null };
 
-function PackageCell({ build, selected, fetcher, checkLink }: {
+type CheckColumns = Map<string, string[]>;
+
+/** Check ids per tier number: the shared ids plus any other id on the page, so every row lines up by id. */
+function checkColumns(shared: readonly string[], builds: Build[]): CheckColumns {
+  const columns = new Map<string, Set<string>>();
+  for (const id of [...shared, ...builds.flatMap((build) => Object.keys(build.results ?? {}))]) {
+    const number = /^T(\d+)\./i.exec(id)?.[1];
+    if (number) columns.set(number, (columns.get(number) ?? new Set()).add(id));
+  }
+  return new Map([...columns].map(([number, ids]) => [number, [...ids].sort((a, b) => checkOrder.compare(a, b))]));
+}
+
+function PackageCell({ build, selected, fetcher, checkLink, columns, owner }: {
   build: Build;
   selected: boolean;
   checkLink?: CheckLink;
   fetcher: Fetcher;
+  columns: CheckColumns;
+  owner: string;
 }) {
   const [inspect, setInspect] = useState(selected);
   const [report, setReport] = useState<Report>();
@@ -172,7 +186,8 @@ function PackageCell({ build, selected, fetcher, checkLink }: {
   }
   const tierIds = [...new Set([...tiers.map(([id]) => id), ...byTier.keys(),
     ...(report?.tiers.map((tier) => tier.id) ?? [])])];
-  const widestTier = Math.max(1, ...tierIds.map((id) =>
+  const layoutFor = (id: string) => columns.get(/^tier(\d+)$/i.exec(id)?.[1] ?? "");
+  const widestTier = Math.max(1, ...tierIds.map((id) => layoutFor(id)?.length ||
     report?.tiers.find((tier) => tier.id === id)?.checks.length || byTier.get(id)?.length || 0,
   ));
   return <div className="qualification-package"
@@ -185,13 +200,31 @@ function PackageCell({ build, selected, fetcher, checkLink }: {
           const checks = tier?.checks.length
             ? tier.checks
             : (byTier.get(id) ?? []).map(([id, status]) => ({ id, status, name: id, index: undefined, evidence: undefined }));
+          const layout = layoutFor(id);
+          const cells: ((typeof checks)[number] | { gap: string })[] = layout && checks.length ? [
+            ...layout.flatMap((column): ((typeof checks)[number] | { gap: string })[] => {
+              const found = checks.filter((check) => check.id === column);
+              return found.length ? found : [{ gap: column }];
+            }),
+            ...checks.filter((check) => !layout.includes(check.id)),
+          ] : checks;
           return <li key={id}>
             <code title={tier?.name} aria-label={`${id.replace(/^tier(\d+)$/i, "Tier $1")} · ${tierStatusLabel}`}>
               <span className="qualification-tier-short">{tierLabel(id)}</span>
               <span className="qualification-tier-long">{id.replace(/^tier(\d+)$/i, "Tier $1")}</span>
             </code>
             <div className="qualification-check-strip">
-              {checks.map((check) => {
+              {cells.map((check) => {
+                if ("gap" in check) {
+                  const gapLabel = `Not run by ${owner}`;
+                  return <Tooltip side key={`gap:${check.gap}`} floating contentClassName="qualification-popup qualification-check-popup"
+                    triggerClassName="table-status" label={`${check.gap} · ${gapLabel}`} content={<TooltipContent heading={check.gap} status={gapLabel}>
+                      <dl><dt>Tier</dt><dd>{tier?.name ?? id}</dd><dt>Package</dt><dd>{label}</dd></dl>
+                      <span>{owner} does not run a check with this ID.</span>
+                    </TooltipContent>}>
+                    <span className="table-status qualification-check-block" data-outcome="not_in_suite" aria-hidden="true"><BuildOutcomeIcon outcome="not_in_suite" /></span>
+                  </Tooltip>;
+                }
                 const state = outcome(check.status);
                 const suppliedLabel = qualificationOutcomeLabel(state, build.qualification_labels?.checks[check.id]);
                 const checkLabel = `${check.id} · ${suppliedLabel}`;
@@ -217,9 +250,10 @@ function PackageCell({ build, selected, fetcher, checkLink }: {
   </div>;
 }
 
-export function QualificationMatrix({ builds, engines = [], fetcher, selected, performanceMeasurements, openPackage, dataCommit, checkLink }: {
+export function QualificationMatrix({ builds, engines = [], checks = [], fetcher, selected, performanceMeasurements, openPackage, dataCommit, checkLink }: {
   builds: Build[];
   engines?: { id: string; label: string }[];
+  checks?: readonly string[];
   fetcher: Fetcher;
   selected: Build | null;
   openPackage?: boolean;
@@ -230,6 +264,8 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
   const phone = usePhoneLayout();
   const title = useId();
   const engineLabel = (id: string) => engines.find((engine) => engine.id === id)?.label ?? id;
+  const columns = checkColumns(checks, builds);
+  const owner = (build: Build) => buildRepository(build) ?? engineLabel(build.engine);
   const selectedId = selected ? buildIdentity(selected) : null;
   const reference = selected && checkLink?.revision ? pinnedReport(selected) : null;
   const revisionMismatch = checkLink?.revision && (typeof reference === "string" || reference?.commit !== checkLink.revision);
@@ -265,8 +301,10 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
         const matches = packages.filter((build) => build.os === os);
         if (!matches.length) return null;
         const known = matches.filter((build) => build.published != null);
-        const published = known.filter((build) => build.published).length;
+        const earlier = known.filter((build) => !build.published && build.already_published).length;
+        const published = known.filter((build) => build.published).length + earlier;
         return <li key={os}>{platformName(os)} · {known.length ? `${published}/${known.length} published` : "Publishing unreported"}
+          {earlier > 0 && ` · ${earlier} by an earlier run`}
           {known.length > 0 && known.length < matches.length && ` · ${matches.length - known.length} unreported`}
         </li>;
       })}
@@ -283,7 +321,7 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
             key={String(opens(matches))} initialOpen={opens(matches)} dataCommit={dataCommit} coverageFetcher={fetcher} />
         </div>}
         {matches.map((item) => <div key={buildIdentity(item)} className="qualification-archive">
-          <PackageCell build={item} fetcher={fetcher} selected={buildIdentity(item) === selectedId}
+          <PackageCell build={item} fetcher={fetcher} selected={buildIdentity(item) === selectedId} columns={columns} owner={owner(item)}
             checkLink={!revisionMismatch && buildIdentity(item) === selectedId ? checkLink : undefined} />
 
         </div>)}
@@ -292,14 +330,14 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
   }
 
   const checkLegend = <OutcomeLegend label="Check outcomes" className="qualification-check-legend"
-    items={(["pass", "fail", "warn", "skip", "not_applicable", "unreported"] as const).map((outcome) => ({ outcome }))} />;
+    items={(["pass", "fail", "warn", "skip", "not_applicable", "unreported", "not_in_suite"] as const).map((outcome) => ({ outcome }))} />;
 
   function mobileCards(packages: Build[], nightly: boolean) {
     return packages.map((build) => <article className="qualification-mobile-card" key={buildIdentity(build)} aria-label={`${build.tag ?? build.build_id} · ${platformName(build.os)}`}>
       <EvidenceRegion>
         <h5>{nightly && <>{build.tag ?? build.build_id} · </>}<PlatformIcon platform={build.os} /> {platformName(build.os)}</h5>
-        <p className="muted qualification-mobile-publishing">{build.published === true ? "Published" : build.published === false ? "Not published" : "Publishing unreported"}{nightly && ` · ${calendarDate(build.generated_at)}`}</p>
-        <PackageCell build={build} fetcher={fetcher} selected={buildIdentity(build) === selectedId}
+        <p className="muted qualification-mobile-publishing">{build.published === true ? "Published" : build.already_published ? "Published by an earlier run" : build.published === false ? "Not published" : "Publishing unreported"}{nightly && ` · ${calendarDate(build.generated_at)}`}</p>
+        <PackageCell build={build} fetcher={fetcher} selected={buildIdentity(build) === selectedId} columns={columns} owner={owner(build)}
           checkLink={!revisionMismatch && buildIdentity(build) === selectedId ? checkLink : undefined} />
         <div className="qualification-mobile-details"><PackageDetails heading={build.tag ?? build.build_id} packages={[build]}
           key={String(Boolean(openPackage && buildIdentity(build) === selectedId))}

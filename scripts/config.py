@@ -105,6 +105,8 @@ def load_config(config):
     }
     if "reference_model" in config:
         readiness["reference_model"] = copy.deepcopy(config["reference_model"])
+    if "qualification_checks" in config:
+        readiness["qualification_checks"] = copy.deepcopy(config["qualification_checks"])
     if isinstance(readiness_view, dict) and "stable_anchor" in readiness_view:
         readiness["readiness"] = {"stable_anchor": readiness_view["stable_anchor"]}
         if "nightly_limit" in readiness_view:

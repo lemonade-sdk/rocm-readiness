@@ -201,7 +201,7 @@ export function EngineBuilds({ session, history, params, fetcher, onNavigate, ve
       renderDay={(day, os) => {
         const packages = trendBuilds.filter((build) => buildDate(build) === day && build.os === os && build.channel === trendTrack);
         return packages.length ? <>
-          <QualificationMatrix builds={packages} engines={session.overview?.engines} fetcher={fetcher} selected={selected && packages.includes(selected) ? selected : null}
+          <QualificationMatrix builds={packages} engines={session.overview?.engines} checks={session.index.qualification_checks} fetcher={fetcher} selected={selected && packages.includes(selected) ? selected : null}
             openPackage={params.get("view") === "build" && !check}
             checkLink={tier && check ? { tier, check, revision: params.get("report_commit") } : undefined}
             dataCommit={session.pointer.data_commit} performanceMeasurements={performance.matches} />
@@ -216,6 +216,7 @@ export function EngineBuilds({ session, history, params, fetcher, onNavigate, ve
     </div> : <QualificationMatrix
       builds={rows}
       engines={session.overview?.engines}
+      checks={session.index.qualification_checks}
       fetcher={fetcher}
       selected={selected && rows.includes(selected) ? selected : null}
       openPackage={params.get("view") === "build" && !check}
@@ -244,7 +245,7 @@ function CheckBars({ build }: { build: Build }) {
     </> : <p className="muted">Individual check counts unavailable</p>}
     <dl>
       <dt>Build job</dt><dd>{build.build_result ?? "Unavailable"}</dd>
-      <dt>Publication</dt><dd>{build.published == null ? "Unavailable" : build.published ? "Shipped" : "Did not ship"}</dd>
+      <dt>Publication</dt><dd>{build.published == null ? "Unavailable" : build.published ? "Shipped" : build.already_published ? "Already shipped by an earlier run" : "Did not ship"}</dd>
       <dt>Hardware validation</dt><dd>{build.hardware_validated == null ? "Unavailable" : build.hardware_validated ? "Recorded" : "Not recorded"}</dd>
     </dl>
     <Link to={exactBuildHref(build, "build")}>Build evidence</Link>

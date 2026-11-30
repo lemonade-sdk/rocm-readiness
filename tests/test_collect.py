@@ -155,10 +155,23 @@ class QualificationTests(unittest.TestCase):
             "https://raw.githubusercontent.com/a/b/abc/qualification/reports/placeholder.json",
         )
 
+    def test_v3_keeps_already_published_and_rejects_non_boolean_values(self):
+        source = {"id": "sd", "engine": "sdcpp", "channel": "stable"}
+        data = fixture("llama.json")
+        data["schema_version"] = 3
+        data["builds"][0].update(published=False, already_published=True)
+        url = "https://raw.githubusercontent.com/a/b/abc/qualification/index.json"
+        row = normalize_qualification(source, data, url)[0]
+        self.assertFalse(row["published"])
+        self.assertTrue(row["already_published"])
+        data["builds"][0]["already_published"] = "yes"
+        with self.assertRaisesRegex(ValueError, "already_published"):
+            normalize_qualification(source, data, url)
+
     def test_rejects_unknown_schema_and_non_boolean_verdict(self):
         source = {"id": "x", "engine": "llamacpp", "channel": "stable", "os": None}
         data = fixture("llama.json")
-        data["schema_version"] = 3
+        data["schema_version"] = 4
         with self.assertRaisesRegex(ValueError, "schema_version"):
             normalize_qualification(source, data, "https://example.com/index.json")
         data["schema_version"] = 1

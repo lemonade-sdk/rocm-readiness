@@ -38,6 +38,17 @@ class ConfigurationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "stable_anchor"):
                     self.load(config)
 
+    def test_shared_check_ids_are_projected_and_validated(self):
+        config = json.loads((ROOT / "sources.json").read_text())
+        readiness, _ = self.load(config)
+        self.assertEqual(readiness["qualification_checks"][:3], ["T0.1", "T0.2", "T0.3"])
+        self.assertIn("T0.10", readiness["qualification_checks"])
+        for invalid in ("T0.1", ["T0.1", "T0.1"], ["tier0"], [1]):
+            with self.subTest(checks=invalid):
+                config["qualification_checks"] = invalid
+                with self.assertRaisesRegex(ValueError, "qualification_checks"):
+                    self.load(config)
+
     def test_v1_has_no_implicit_upstream(self):
         config = {"schema_version": 1, "engines": [], "sources": []}
         self.assertIsNone(self.load(config)[1])

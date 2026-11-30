@@ -6,6 +6,7 @@ export const tableOutcomes = {
   skip: { glyph: "↷", label: "Skipped" },
   not_applicable: { glyph: "∕", label: "Not applicable" },
   unreported: { glyph: "—", label: "No observation" },
+  not_in_suite: { glyph: "", label: "Not run by this repo" },
   not_run: { glyph: "□", label: "Requested, no runs" },
   pending: { glyph: "○", label: "Nonbinary result (see evidence)" },
   running: { glyph: "◷", label: "Running" },

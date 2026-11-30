@@ -112,6 +112,7 @@ const indexSchema = z.object({
   generated_at: time,
   default_version: z.string().nullable(),
   readiness: z.object({ stable_anchor: z.string().min(1) }).optional(),
+  qualification_checks: z.array(z.string().regex(/^T\d+\.\d+$/)).optional(),
   notifications: z.string().optional(),
   findings: z.array(findingSchema).optional(),
   sources: z
@@ -181,6 +182,7 @@ const buildSchema = z.preprocess((value) => {
   version_qualified: z.boolean().nullable().optional(),
   build_result: z.enum(["pass", "fail", "cancelled", "skipped", "unknown"]).nullable().optional(),
   published: z.boolean().nullable().optional(),
+  already_published: z.boolean().nullable().optional(),
   overall: z.string().nullable().optional(),
   hardware_validated: z.boolean().nullable().optional(),
   qualification_labels: z.object({

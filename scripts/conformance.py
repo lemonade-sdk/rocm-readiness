@@ -381,6 +381,12 @@ def validate_dataset(
             "engine catalog must equal sources.json /engines",
         )
         _check(
+            index.get("qualification_checks") == config.get("qualification_checks"),
+            "index.json",
+            "/qualification_checks",
+            "shared check IDs must equal sources.json /qualification_checks",
+        )
+        _check(
             set(source_map) == set(configs),
             "index.json",
             "/sources",

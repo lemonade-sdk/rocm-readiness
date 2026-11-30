@@ -48,6 +48,7 @@ else:
     from upstream import collect_upstream, validate_upstream_dataset
 
 ADAPTERS = {"qualification-v1", "lemonade-leaderboard-v1"}
+CHECK_ID = re.compile(r"T[0-9]+\.[0-9]+")
 METRICS = (
     "tps_mean",
     "tps_p95",
@@ -118,6 +119,14 @@ def validate_config(config):
                 for repo in repositories.values()
             ),
             "invalid readiness release repositories",
+        )
+    if "qualification_checks" in config:
+        checks = config["qualification_checks"]
+        require(
+            isinstance(checks, list)
+            and len(checks) == len(set(checks))
+            and all(isinstance(c, str) and CHECK_ID.fullmatch(c) for c in checks),
+            "invalid qualification_checks",
         )
     engines = config["engines"]
     engine_ids = [e["id"] for e in engines]
@@ -255,7 +264,7 @@ def normalize_qualification(source, data, url, policy=None):
         source,
         "",
         "schema_version",
-        type(schema_version) is int and schema_version in (1, 2),
+        type(schema_version) is int and schema_version in (1, 2, 3),
         "unsupported schema version",
     )
     _check(source, "", "builds", isinstance(data.get("builds"), list), "expected array")
@@ -346,7 +355,7 @@ def normalize_qualification(source, data, url, policy=None):
                 type(value) is int and value >= 0,
                 "invalid test count",
             )
-        for field in ("version_qualified", "hardware_validated", "published"):
+        for field in ("version_qualified", "hardware_validated", "published", "already_published"):
             _check(
                 source,
                 location,
@@ -851,6 +860,8 @@ def collect(
         "execution_evidence": [],
         "errors": [],
     }
+    if "qualification_checks" in config:
+        output["qualification_checks"] = list(config["qualification_checks"])
     if "readiness" in config:
         output["readiness"] = dict(config["readiness"])
     commits = {}

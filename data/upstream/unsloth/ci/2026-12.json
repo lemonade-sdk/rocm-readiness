@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "project": "unsloth",
+  "month": "2026-12",
+  "runs": [
+    {
+      "job": "rocm-image",
+      "run_id": "46583855011",
+      "job_id": "142424850326",
+      "attempt": 1,
+      "day": "2026-12-01",
+      "created_at": "2026-12-01T05:33:46Z",
+      "completed_at": "2026-12-01T05:51:28Z",
+      "event": "schedule",
+      "ref": "main",
+      "sha": "b2c38420964dda2388e43ad5a2a26beb648aaa52",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1001775372",
+      "url": "https://github.com/unslothai/unsloth/actions/runs/46583855011/job/142424850326"
+    },
+    {
+      "job": "rocm-smoke-test",
+      "run_id": "46583855011",
+      "job_id": "142442199410",
+      "attempt": 1,
+      "day": "2026-12-01",
+      "created_at": "2026-12-01T05:33:46Z",
+      "completed_at": "2026-12-01T06:15:58Z",
+      "event": "schedule",
+      "ref": "main",
+      "sha": "b2c38420964dda2388e43ad5a2a26beb648aaa52",
+      "status": "completed",
+      "conclusion": "skipped",
+      "state": "skipped",
+      "failed_step": null,
+      "queue_seconds": null,
+      "runner": null,
+      "url": "https://github.com/unslothai/unsloth/actions/runs/46583855011/job/142442199410"
+    },
+    {
+      "job": "rocm-studio-image",
+      "run_id": "46583855011",
+      "job_id": "142432023496",
+      "attempt": 1,
+      "day": "2026-12-01",
+      "created_at": "2026-12-01T05:33:46Z",
+      "completed_at": "2026-12-01T06:15:38Z",
+      "event": "schedule",
+      "ref": "main",
+      "sha": "b2c38420964dda2388e43ad5a2a26beb648aaa52",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 186,
+      "runner": "GitHub Actions 1001775518",
+      "url": "https://github.com/unslothai/unsloth/actions/runs/46583855011/job/142432023496"
+    }
+  ],
+  "scanned_runs": [
+    "46444736190#1@2026-11-30",
+    "46583855011#1@2026-12-01"
+  ]
+}

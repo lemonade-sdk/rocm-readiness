@@ -135,3 +135,23 @@ it("does not reuse compact not-applicable labels for skipped or failed report ou
   expect(screen.getByRole("button", { name: "T1.1 · Collector hardware explanation" })).toBeInTheDocument();
   expect(screen.getByLabelText("Tier 1 · Skipped")).toBeInTheDocument();
 });
+
+it("counts an archive an earlier run already published", () => {
+  const build = buildFixture({ published: false, already_published: true, report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  expect(screen.getByRole("list", { name: "Package publishing by platform" })).toHaveTextContent("Linux · 1/1 published · 1 by an earlier run");
+});
+
+it("tells phone readers an earlier run published the archive", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const build = buildFixture({ published: false, already_published: true, report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  expect(screen.getByRole("article", { name: `${build.tag} · Linux` })).toHaveTextContent("Published by an earlier run");
+});
+
+it("keeps unreported publishing unreported on phones", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const build = buildFixture({ published: null, already_published: true, report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  expect(screen.getByRole("article", { name: `${build.tag} · Linux` })).toHaveTextContent("Publishing unreported");
+});

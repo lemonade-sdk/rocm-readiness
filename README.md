@@ -28,7 +28,7 @@ with a different output directory to reuse the release inventory. PR checks
 use `--fresh` to rebuild from source. The preview includes source copies and
 diagnostics for inspection.
 
-Actions runs on PRs, main pushes, manual dispatch, and a daily schedule. Its
+Actions runs on PRs, main pushes, manual dispatch, and a twice-daily schedule. Its
 `readiness-data-*` artifacts are retained for 30 days. Main runs publish successful
 data; failed runs preserve the last good pointer and report errors in sync status.
 

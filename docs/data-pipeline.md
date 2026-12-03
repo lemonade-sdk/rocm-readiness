@@ -44,6 +44,7 @@ performance records are rebuilt from current producer snapshots.
 | Data | Repository / branch | Entry file |
 | --- | --- | --- |
 | llama.cpp stable qualification | [lemonade-sdk/llama.cpp · qualification-data](https://github.com/lemonade-sdk/llama.cpp/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/index.json) |
+| stable-diffusion.cpp stable qualification | [lemonade-sdk/stable-diffusion.cpp · qualification-data](https://github.com/lemonade-sdk/stable-diffusion.cpp/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/qualification-data/qualification/index.json) |
 | llama.cpp nightly qualification | [lemonade-sdk/llamacpp-rocm · qualification-data](https://github.com/lemonade-sdk/llamacpp-rocm/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/llamacpp-rocm/blob/qualification-data/qualification/index.json) |
 | Model performance | [lemonade-sdk/lemonade · benchmark-data](https://github.com/lemonade-sdk/lemonade/tree/benchmark-data) | [leaderboard.json](https://github.com/lemonade-sdk/lemonade/blob/benchmark-data/leaderboard.json) |
 
@@ -54,13 +55,13 @@ are collected for the stable fork.
 
 ## Qualification feed contracts
 
-Both producers maintain `.github/qualify-rocm/FEED.md` and mirror it as
+Each producer maintains `.github/qualify-rocm/FEED.md` and mirrors it as
 `qualification/SCHEMA.md` alongside the live index on the `qualification-data`
 branch. Consult the mirrored schema when inspecting a pinned feed revision.
 
-- Stable uses schema v2 with one archive per OS and ROCm SDK version. Each
-  archive covers multiple compiled GFX targets. [Stable FEED.md](https://github.com/lemonade-sdk/llama.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [Stable schema mirror](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/SCHEMA.md)
-- Nightly uses schema v1 with one archive per OS and configured GFX family.
+- Stable publishes one archive per OS and ROCm SDK version. Each
+  archive covers multiple compiled GFX targets. [llama.cpp FEED.md](https://github.com/lemonade-sdk/llama.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [llama.cpp schema mirror](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/SCHEMA.md) · [stable-diffusion.cpp FEED.md](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [stable-diffusion.cpp schema mirror](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/qualification-data/qualification/SCHEMA.md)
+- Nightly publishes one archive per OS and configured GFX family.
   Each run pins one exact TheRock SDK version, bundled in its archives. The
   target matrix determines the row count. [Nightly FEED.md](https://github.com/lemonade-sdk/llamacpp-rocm/blob/main/.github/qualify-rocm/FEED.md) · [Nightly schema mirror](https://github.com/lemonade-sdk/llamacpp-rocm/blob/qualification-data/qualification/SCHEMA.md)
 
@@ -115,7 +116,7 @@ into build or model-measurement records.
 
 | Adapter | Function | Expected contents |
 | --- | --- | --- |
-| `qualification-v1` | `normalize_qualification()` | Stable `schema_version: 2` or nightly `schema_version: 1` and a `builds` array with build tags, ROCm versions, test results, and report links |
+| `qualification-v1` | `normalize_qualification()` | Stable `schema_version` 1, 2 or 3, or nightly `schema_version` 1 or 2, and a `builds` array with build tags, ROCm versions, test results, and report links |
 | `lemonade-leaderboard-v1` | `normalize_performance()` | `systems`, `by_model_scenario`, and `history`, containing hardware and model benchmark results |
 
 Choose the adapter by inspecting the producer JSON. Qualification format details:

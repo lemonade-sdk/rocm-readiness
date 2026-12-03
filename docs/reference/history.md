@@ -16,8 +16,9 @@
 The table applies to `/builds/*` in a history file and `/engines/*/latest_builds/*`
 in an overview. Newly compacted records emit every field below, using null for
 missing optional values. Restored older records may omit `artifact`, `results`,
-`upstream_sha`, `event`, or `run_id`; their absence remains unknown. All other
-properties are required when restoring schema-v2 history.
+`upstream_sha`, `event`, `run_id`, or any producer field described under
+[Retention and identity](#retention-and-identity); their absence remains unknown.
+All other properties in the table are required when restoring schema-v2 history.
 
 | Field | Type / nullability | Source and transformation |
 | --- | --- | --- |
@@ -101,7 +102,9 @@ reuse prior in-scope history.
 while `rocm_version` retains the numeric SDK version used by package mapping. `gfx_family`
 identifies the archive family. `tier0`, `tier1`, `build_result`, and `published`
 preserve independent producer outcomes; absent build/publication evidence stays
-unknown. Test results may also be `not_applicable`.
+unknown. `already_published` is true when the run did not upload its archive
+because an archive of the same name was already in the release; `published` stays
+false on that row. Test results may also be `not_applicable`.
 
 Grouping follows `generated_at`, not collection time or the build tag. Builds
 are sorted descending by parsed timestamp, attempt number, source ID, and build
@@ -158,7 +161,7 @@ missing-hardware wording lives in its `NO_HARDWARE_LABEL` constant.
 
 A label is emitted only for Tier 1 `not_applicable` outcomes when the feed's
 `hardware_validated` is exactly `false`. Tier identifiers (`tier1`) and check
-identifiers (`T1.*`) establish scope. T0.11 `not_applicable`, skipped checks,
+identifiers (`T1.*`) establish scope. Tier 0 `not_applicable`, skipped checks,
 unknown hardware claims and other tiers retain their existing outcome vocabulary.
 Underlying result tokens, qualification verdicts, glyphs and colors do not change.
 

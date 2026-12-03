@@ -224,3 +224,48 @@ class ReleaseDiscoveryTests(unittest.TestCase):
             self.assertNotIn("qualified", older["release"]["archives"][0])
             self.assertIs(newer["release"]["archives"][0]["qualified"], True)
             self.assertIn("release-inventory.json", manifest(root))
+
+
+class UploadVerificationTests(unittest.TestCase):
+    def test_records_upload_time_and_missing_archives(self):
+        from scripts.release_inventory import verify_uploads
+
+        sources = [
+            {"id": "stable", "adapter": "qualification-v1", "repository": "o/r"},
+        ]
+
+        def row(tag, artifact, **publication):
+            return {"source_id": "stable", "tag": tag, "artifact": artifact, **publication}
+
+        shipped = row("b1", "a.zip", published=True)
+        rerun = row("b1", "a.zip", published=False, already_published=True)
+        lost = row("b1", "b.zip", published=True)
+        unshipped = row("b1", "c.zip", published=False, already_published=False)
+        deleted = row("b2", "a.zip", published=True)
+        unreadable = row("b3", "a.zip", published=True)
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            tag = url.rsplit("/", 1)[1]
+            if tag == "b2":
+                raise HTTPError(url, 404, "Not Found", None, None)
+            if tag == "b3":
+                raise HTTPError(url, 503, "Unavailable", None, None)
+            return {
+                "tag_name": tag,
+                "assets": [
+                    {"name": "a.zip", "state": "uploaded", "size": 1, "created_at": "2026-12-02T15:45:00Z"},
+                    {"name": "b.zip", "state": "starter", "size": 0, "created_at": "2026-12-02T15:46:00Z"},
+                ],
+            }
+
+        verify_uploads([shipped, rerun, lost, unshipped, deleted, unreadable], sources, fetch)
+
+        self.assertEqual(len(calls), 3)
+        for found in (shipped, rerun):
+            self.assertEqual((found["on_release"], found["uploaded_at"]), (True, "2026-12-02T15:45:00Z"))
+        for missing in (lost, deleted):
+            self.assertEqual((missing["on_release"], missing["uploaded_at"]), (False, None))
+        self.assertNotIn("on_release", unshipped)
+        self.assertNotIn("on_release", unreadable)

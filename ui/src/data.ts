@@ -181,6 +181,9 @@ const buildSchema = z.preprocess((value) => {
   version_qualified: z.boolean().nullable().optional(),
   build_result: z.enum(["pass", "fail", "cancelled", "skipped", "unknown"]).nullable().optional(),
   published: z.boolean().nullable().optional(),
+  already_published: z.boolean().nullable().optional(),
+  on_release: z.boolean().nullable().optional(),
+  uploaded_at: z.string().nullable().optional(),
   overall: z.string().nullable().optional(),
   hardware_validated: z.boolean().nullable().optional(),
   qualification_labels: z.object({

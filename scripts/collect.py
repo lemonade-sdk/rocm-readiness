@@ -18,7 +18,7 @@ if __package__:
     from .qualification_reports import collect_reports
     from .config import load_config
     from .readiness import release_policy, select_policy
-    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from .executions import collect_executions, select_latest
     from .attribution import attribute_stable, resolve_package
     from .conformance import validate_dataset
@@ -37,7 +37,7 @@ else:
     from qualification_reports import collect_reports
     from config import load_config
     from readiness import release_policy, select_policy
-    from release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from executions import collect_executions, select_latest
     from attribution import attribute_stable, resolve_package
     from conformance import validate_dataset
@@ -255,14 +255,14 @@ def normalize_qualification(source, data, url, policy=None):
         source,
         "",
         "schema_version",
-        type(schema_version) is int and schema_version in (1, 2),
+        type(schema_version) is int and schema_version in (1, 2, 3),
         "unsupported schema version",
     )
     _check(source, "", "builds", isinstance(data.get("builds"), list), "expected array")
     nightly = source.get("repository") == "lemonade-sdk/llamacpp-rocm"
     if nightly:
         _check(source, "", "repo", data.get("repo") == source["repository"])
-        _check(source, "", "schema_version", schema_version == 1)
+        _check(source, "", "schema_version", schema_version in (1, 2))
     rows, seen = [], set()
     for index, row in enumerate(data["builds"]):
         location = f"/builds/{index}"
@@ -346,7 +346,12 @@ def normalize_qualification(source, data, url, policy=None):
                 type(value) is int and value >= 0,
                 "invalid test count",
             )
-        for field in ("version_qualified", "hardware_validated", "published"):
+        for field in (
+            "version_qualified",
+            "hardware_validated",
+            "published",
+            "already_published",
+        ):
             _check(
                 source,
                 location,
@@ -1080,6 +1085,7 @@ def collect(
         ("executions", "measured_at"),
     ):
         output[field] = [row for row in output[field] if retained(row[date_key], now)]
+    verify_uploads(output["builds"], config["sources"], fetch)
     evidence = list(package_evidence or [])
     previous_measurements = []
     system_matches = None

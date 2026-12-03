@@ -1,5 +1,6 @@
 import { GitHubIcon } from "./GitHubIcon";
 import { calendarDate, producedAt } from "./overview/formatDate";
+import { publicationLabel } from "./builds/publication";
 import { Link } from "react-router";
 import { useMediaQuery } from "./mobile";
 import { useUtcToday } from "./overview/useUtcToday";
@@ -64,7 +65,7 @@ function BuildMark({ build, packages, measurementCounts, measurementStatus }: {
         {packages.length > 1 && <><dt>Packages</dt><dd>{packages.length}</dd></>}
         {outcome === "fail" && <><dt>Failure reason</dt><dd>{failureReasons.join("; ") || "Not reported"}</dd></>}
         <dt>Build job</dt><dd>{build.build_result ?? "Unreported"}</dd>
-        <dt>Publication</dt><dd>{build.published == null ? "Unreported" : build.published ? "Shipped in this run" : "Did not ship in this run"}</dd>
+        <dt>Publication</dt><dd>{publicationLabel(build, "Unreported")}</dd>
         <dt>Produced</dt><dd>{producedAt(build.generated_at)}</dd>
         <dt>Measured</dt><dd>{measurementCount ? `${measurementCount} benchmark ${measurementCount === 1 ? "measurement" : "measurements"}` : measurementStatus || "No matched measurements"}</dd>
       </dl>

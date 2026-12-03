@@ -102,6 +102,7 @@ class DatasetTests(unittest.TestCase):
             "upstream_sha": "c" * 40,
             "event": "schedule",
             "run_id": "123456789",
+            "already_published": True,
         }
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -324,6 +325,7 @@ class DatasetTests(unittest.TestCase):
             "blocked_by": {"blocked_by": ["tier0=fail", 1]},
             "blocking_tests": {"blocking_tests": ["T0.1", 1]},
             "hardware_validated": {"hardware_validated": "yes"},
+            "already_published": {"already_published": "yes"},
         }
         for name, changes in cases.items():
             with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:

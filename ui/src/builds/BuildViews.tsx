@@ -1,4 +1,5 @@
 import { calendarDate } from "../overview/formatDate";
+import { publicationLabel } from "./publication";
 import { useId, type ReactNode } from "react";
 import { useMediaQuery } from "../mobile";
 import { MobileFilters } from "../MobileFilters";
@@ -244,7 +245,7 @@ function CheckBars({ build }: { build: Build }) {
     </> : <p className="muted">Individual check counts unavailable</p>}
     <dl>
       <dt>Build job</dt><dd>{build.build_result ?? "Unavailable"}</dd>
-      <dt>Publication</dt><dd>{build.published == null ? "Unavailable" : build.published ? "Shipped" : "Did not ship"}</dd>
+      <dt>Publication</dt><dd>{publicationLabel(build, "Unavailable")}</dd>
       <dt>Hardware validation</dt><dd>{build.hardware_validated == null ? "Unavailable" : build.hardware_validated ? "Recorded" : "Not recorded"}</dd>
     </dl>
     <Link to={exactBuildHref(build, "build")}>Build evidence</Link>

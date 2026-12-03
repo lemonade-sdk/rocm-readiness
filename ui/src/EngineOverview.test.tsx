@@ -394,7 +394,7 @@ it("keeps qualification separate from an explicit build result and publication",
   fireEvent.focus(link);
   const tooltip = await screen.findByRole("dialog");
   expect(tooltip).toHaveTextContent("Build jobpass");
-  expect(tooltip).toHaveTextContent("Did not ship in this run");
+  expect(tooltip).toHaveTextContent("Not published");
   expect(tooltip).toHaveTextContent("Qualified with warnings");
   expect(link).toHaveClass("pass");
 });

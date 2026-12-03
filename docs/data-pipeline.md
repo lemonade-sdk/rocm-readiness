@@ -26,6 +26,12 @@ the selection. A discovery request failure fails the collection and preserves
 the last successful publication. A successful scan with fewer eligible nightlies
 publishes the available tracks.
 
+Separately, for every retained qualification row whose producer reports the
+archive as shipped, the collector fetches that tag's release from the producer
+repository, about one request per tag. The dashboard shows the archive's upload
+time from the release, or that the release no longer holds it. A failed lookup
+leaves those rows unverified and does not fail the collection.
+
 The dashboard selects the latest published release in the highest numeric
 stable minor track, then the latest published release in every
 available newer nightly minor track in numeric order. An older nightly can

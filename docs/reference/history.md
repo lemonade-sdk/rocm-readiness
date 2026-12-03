@@ -104,7 +104,11 @@ identifies the archive family. `tier0`, `tier1`, `build_result`, and `published`
 preserve independent producer outcomes; absent build/publication evidence stays
 unknown. `already_published` is true when the run did not upload its archive
 because an archive of the same name was already in the release; `published` stays
-false on that row. Test results may also be `not_applicable`.
+false on that row. For a row with `published` or `already_published` true, the
+collector reads the tag's GitHub release: `on_release` says whether the release
+holds the archive, and `uploaded_at` is when GitHub received it (null when it is
+missing). Both stay absent when the release could not be read. Test results may
+also be `not_applicable`.
 
 Grouping follows `generated_at`, not collection time or the build tag. Builds
 are sorted descending by parsed timestamp, attempt number, source ID, and build

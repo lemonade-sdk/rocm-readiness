@@ -18,7 +18,7 @@ if __package__:
     from .qualification_reports import collect_reports
     from .config import load_config
     from .readiness import release_policy, select_policy
-    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from .executions import collect_executions, select_latest
     from .attribution import attribute_stable, resolve_package
     from .conformance import validate_dataset
@@ -37,7 +37,7 @@ else:
     from qualification_reports import collect_reports
     from config import load_config
     from readiness import release_policy, select_policy
-    from release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from executions import collect_executions, select_latest
     from attribution import attribute_stable, resolve_package
     from conformance import validate_dataset
@@ -1085,6 +1085,7 @@ def collect(
         ("executions", "measured_at"),
     ):
         output[field] = [row for row in output[field] if retained(row[date_key], now)]
+    verify_uploads(output["builds"], config["sources"], fetch)
     evidence = list(package_evidence or [])
     previous_measurements = []
     system_matches = None

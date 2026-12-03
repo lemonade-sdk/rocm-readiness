@@ -10,6 +10,7 @@ import { qualificationOutcomeLabel } from "../overview/outcomes";
 import { OutcomeLegend } from "../overview/OutcomeLegend";
 import { Tooltip, TooltipContent } from "../overview/Tooltip";
 import { buildDate, buildIdentity } from "../overview/buildTimeline";
+import { publicationLabel, publicationSummary } from "./publication";
 import { checkOrder, pinnedReport, QualificationCheckEvidence, readQualificationReport, ReportEvidence } from "./BuildBrowser";
 import "./QualificationMatrix.css";
 import { usePhoneLayout } from "../mobile";
@@ -265,10 +266,7 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
         const matches = packages.filter((build) => build.os === os);
         if (!matches.length) return null;
         const known = matches.filter((build) => build.published != null);
-        const earlier = known.filter((build) => !build.published && build.already_published).length;
-        const published = known.filter((build) => build.published).length + earlier;
-        return <li key={os}>{platformName(os)} · {known.length ? `${published}/${known.length} published` : "Publishing unreported"}
-          {earlier > 0 && ` · ${earlier} by an earlier run`}
+        return <li key={os}>{platformName(os)} · {publicationSummary(matches)}
           {known.length > 0 && known.length < matches.length && ` · ${matches.length - known.length} unreported`}
         </li>;
       })}
@@ -300,7 +298,7 @@ export function QualificationMatrix({ builds, engines = [], fetcher, selected, p
     return packages.map((build) => <article className="qualification-mobile-card" key={buildIdentity(build)} aria-label={`${build.tag ?? build.build_id} · ${platformName(build.os)}`}>
       <EvidenceRegion>
         <h5>{nightly && <>{build.tag ?? build.build_id} · </>}<PlatformIcon platform={build.os} /> {platformName(build.os)}</h5>
-        <p className="muted qualification-mobile-publishing">{build.published === true ? "Published" : build.published === false ? (build.already_published ? "Published by an earlier run" : "Not published") : "Publishing unreported"}{nightly && ` · ${calendarDate(build.generated_at)}`}</p>
+        <p className="muted qualification-mobile-publishing">{publicationLabel(build)}{nightly && ` · ${calendarDate(build.generated_at)}`}</p>
         <PackageCell build={build} fetcher={fetcher} selected={buildIdentity(build) === selectedId}
           checkLink={!revisionMismatch && buildIdentity(build) === selectedId ? checkLink : undefined} />
         <div className="qualification-mobile-details"><PackageDetails heading={build.tag ?? build.build_id} packages={[build]}

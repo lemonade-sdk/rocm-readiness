@@ -163,6 +163,54 @@ def discover(repositories, nightly_limit, fetch, previous=None, *, today=None):
             confirmed.add((channel, tag))
 
 
+def verify_uploads(builds, sources, fetch):
+    """Check each archive a feed reports as shipped against its GitHub release.
+
+    Sets on_release, and uploaded_at to the asset's creation time when the
+    release holds the archive. A release that cannot be read leaves its rows
+    unchanged, so a lookup failure never reads as a missing archive.
+    """
+    repositories = {
+        source["id"]: source["repository"]
+        for source in sources
+        if source.get("adapter") == "qualification-v1" and source.get("repository")
+    }
+    claimed = {}
+    for row in builds:
+        repository = repositories.get(row["source_id"])
+        if (
+            repository
+            and row.get("tag")
+            and row.get("artifact")
+            and (row.get("published") or row.get("already_published"))
+        ):
+            claimed.setdefault((repository, row["tag"]), []).append(row)
+    for (repository, tag), rows in sorted(claimed.items()):
+        url = f"https://api.github.com/repos/{repository}/releases/tags/{quote(tag, safe='')}"
+        try:
+            release = fetch(url)
+            if release["tag_name"] != tag:
+                raise ValueError("GitHub returned an unexpected tag")
+            assets = {
+                asset["name"]: asset["created_at"]
+                for asset in release["assets"]
+                if asset["state"] == "uploaded" and asset["size"] > 0
+            }
+            if not all(STAMP.fullmatch(value) for value in assets.values()):
+                raise ValueError("invalid asset upload time")
+        except HTTPError as error:
+            if error.code != 404:
+                print(f"Release check unavailable: {url}: {error}", flush=True)
+                continue
+            assets = {}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            print(f"Release check unavailable: {url}: {error}", flush=True)
+            continue
+        for row in rows:
+            row["on_release"] = row["artifact"] in assets
+            row["uploaded_at"] = assets.get(row["artifact"])
+
+
 def match_archive(row, source, release, archive):
     return (
         source["repository"] == release["repository"]

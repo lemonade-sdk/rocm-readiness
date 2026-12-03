@@ -136,17 +136,26 @@ it("does not reuse compact not-applicable labels for skipped or failed report ou
   expect(screen.getByLabelText("Tier 1 · Skipped")).toBeInTheDocument();
 });
 
-it("counts an archive an earlier run already published", () => {
-  const build = buildFixture({ published: false, already_published: true, report_url: undefined });
+it("dates an archive an earlier run published by its release upload", () => {
+  const build = buildFixture({ published: false, already_published: true, on_release: true, uploaded_at: "2026-12-02T15:45:09Z", report_url: undefined });
   render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
-  expect(screen.getByRole("list", { name: "Package publishing by platform" })).toHaveTextContent("Linux · 1/1 published · 1 by an earlier run");
+  expect(screen.getByRole("list", { name: "Package publishing by platform" })).toHaveTextContent("Linux · Published Dec 2, 15:45 UTC");
 });
 
-it("tells phone readers an earlier run published the archive", () => {
+it("reports a shipped archive its release no longer holds", () => {
+  const builds = [
+    buildFixture({ published: true, on_release: true, uploaded_at: "2026-12-02T15:45:09Z" }),
+    buildFixture({ build_id: "b", gfx_family: "gfx1151", published: true, on_release: false, uploaded_at: null }),
+  ];
+  render(<QualificationMatrix builds={builds} selected={null} fetcher={vi.fn()} />);
+  expect(screen.getByRole("list", { name: "Package publishing by platform" })).toHaveTextContent("Linux · 1/2 published · last Dec 2, 15:45 UTC · 1 missing from release");
+});
+
+it("dates the release upload for phone readers", () => {
   vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
-  const build = buildFixture({ published: false, already_published: true, report_url: undefined });
+  const build = buildFixture({ published: false, already_published: true, on_release: true, uploaded_at: "2026-12-02T15:45:09Z", report_url: undefined });
   render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
-  expect(screen.getByRole("article", { name: `${build.tag} · Linux` })).toHaveTextContent("Published by an earlier run");
+  expect(screen.getByRole("article", { name: `${build.tag} · Linux` })).toHaveTextContent("Published Dec 2, 15:45 UTC");
 });
 
 it("keeps unreported publishing unreported on phones", () => {

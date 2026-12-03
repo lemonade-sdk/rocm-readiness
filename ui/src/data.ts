@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { buildDate } from "./overview/buildTimeline";
 
 export const POINTER_URL =
   "https://raw.githubusercontent.com/lemonade-sdk/rocm-readiness/main/data/latest.json";
@@ -43,10 +44,9 @@ const testsSchema = z
       value.missing !== undefined;
     return complete ? sum === value.total : sum <= value.total;
   }, "Check counts do not match the total");
-export const syncSchema = z.object({
+const collectionAttemptSchema = z.object({
   attempted_at: time,
   status: z.enum(["success", "failed"]),
-  last_successful_at: time.nullable(),
   errors: z.array(
     z.object({
       source_id: z.string(),
@@ -56,6 +56,30 @@ export const syncSchema = z.object({
     }),
   ),
 });
+export const syncSchema = collectionAttemptSchema.extend({
+  last_successful_at: time.nullable(),
+  attempts: z.array(collectionAttemptSchema.refine(
+    attempt => attempt.status !== "success" || attempt.errors.length === 0,
+    "Successful collection attempts cannot contain errors",
+  )).optional(),
+}).refine(sync => !sync.attempts?.some(
+  attempt => Date.parse(attempt.attempted_at) > Date.parse(sync.attempted_at),
+), "Recorded collection attempt cannot follow latest attempt");
+export type CollectionAttempt = z.infer<typeof collectionAttemptSchema>;
+/** CI decides which cells a finding explains; the UI only matches its scopes. */
+export const findingSchema = z.object({
+  id: z.string(),
+  kind: z.string(),
+  applies_to: z.literal("missing_observation"),
+  scopes: z.array(z.object({
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    source_id: z.string().optional(),
+  })).min(1),
+  finding: z.string().min(1),
+  status: z.string().min(1).optional(),
+  evidence: z.array(z.object({ label: z.string(), url: z.url({ protocol: /^https$/ }) })),
+});
+export type Finding = z.infer<typeof findingSchema>;
 const pointerSchema = z.object({
   schema_version: z.literal(1),
   data_commit: z
@@ -63,7 +87,9 @@ const pointerSchema = z.object({
     .regex(/^[a-f0-9]{40}$/)
     .nullable(),
   index_url: z.string().nullable(),
+  notifications_url: z.literal("https://raw.githubusercontent.com/lemonade-sdk/rocm-readiness/main/data/notifications.json").optional(),
   sync: syncSchema,
+  findings: z.array(findingSchema).optional(),
 });
 const httpsUrl = z.url({ protocol: /^https$/ });
 const releaseSchema = z.object({
@@ -86,6 +112,8 @@ const indexSchema = z.object({
   generated_at: time,
   default_version: z.string().nullable(),
   readiness: z.object({ stable_anchor: z.string().min(1) }).optional(),
+  notifications: z.string().optional(),
+  findings: z.array(findingSchema).optional(),
   sources: z
     .array(
       z.object({
@@ -113,6 +141,7 @@ const indexSchema = z.object({
       rocm_version: z.string().min(1),
       overview: z.string(),
       build_count: count,
+      build_days: z.array(z.iso.date()).optional(),
       release: releaseSchema.optional(),
     }),
   ),
@@ -152,6 +181,9 @@ const buildSchema = z.preprocess((value) => {
   version_qualified: z.boolean().nullable().optional(),
   build_result: z.enum(["pass", "fail", "cancelled", "skipped", "unknown"]).nullable().optional(),
   published: z.boolean().nullable().optional(),
+  already_published: z.boolean().nullable().optional(),
+  on_release: z.boolean().nullable().optional(),
+  uploaded_at: z.string().nullable().optional(),
   overall: z.string().nullable().optional(),
   hardware_validated: z.boolean().nullable().optional(),
   qualification_labels: z.object({
@@ -224,6 +256,7 @@ export type Session = {
   indexUrl: string;
   version: string | null;
   overview: Overview | null;
+  versionFilterErrors?: string[];
 };
 export type Fetcher = typeof fetch;
 
@@ -358,6 +391,37 @@ export async function loadVersion(
   return { ...session, version, overview };
 }
 
+/** The collector selects nightly SDKs only from major/minor tracks newer than stable. */
+export function isCurrentReadinessTrack(version: string, stable?: string) {
+  if (!stable || version === stable) return true;
+  const minorTrack = (value: string) => value.split(".").slice(0, 2).join(".");
+  return minorTrack(version).localeCompare(minorTrack(stable), "en", { numeric: true }) > 0;
+}
+
+/** Recover observation dates once per pinned legacy dataset when opening detail filters. */
+export async function withBuildDays(session: Session, fetcher: Fetcher, signal: AbortSignal): Promise<Session> {
+  if (session.versionFilterErrors || session.index.versions.every((row) => row.build_days !== undefined))
+    return session;
+  const errors: string[] = [];
+  const versions = await Promise.all(session.index.versions.map(async (row) => {
+    if (row.build_days !== undefined || !isCurrentReadinessTrack(row.rocm_version, session.index.readiness?.stable_anchor))
+      return row;
+    if (!row.build_count) return { ...row, build_days: [] };
+    try {
+      const scoped = row.rocm_version === session.version
+        ? session
+        : await loadVersion(session, row.rocm_version, fetcher, signal);
+      const builds = await loadHistory(scoped, fetcher, signal);
+      if (builds.length !== row.build_count) throw new Error("Build count does not match retained history");
+      return { ...row, build_days: [...new Set(builds.map(buildDate))].sort() };
+    } catch (error) {
+      errors.push(`ROCm ${row.rocm_version}: ${error instanceof Error ? error.message : "Unable to read build history"}`);
+      return row;
+    }
+  }));
+  return { ...session, index: { ...session.index, versions }, versionFilterErrors: errors };
+}
+
 export async function loadSession(
   version?: string,
   fetcher: Fetcher = fetch,
@@ -448,6 +512,7 @@ async function loadLocalSession(
       last_successful_at: index.generated_at,
       errors: [],
     },
+    findings: index.findings ?? [],
   };
   onPointer?.(pointer);
   const session: Session = {

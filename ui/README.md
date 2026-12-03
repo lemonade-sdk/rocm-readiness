@@ -53,6 +53,16 @@ Omitting a group includes all its values; legacy `&lens=<stack or target>` links
 
 ## Appearance
 
+Summary groups and calendar rows appear only when they contain source observations
+in the current 14 UTC calendar dates (today and the preceding 13 dates). Readiness
+uses build production dates; Upstream health uses dated job outcomes, including
+failed, skipped, cancelled and running results. Release metadata and zero-count
+cells alone do not keep an item visible. Visibility refreshes after UTC midnight.
+Collection and history errors remain visible. This display rule does not delete
+collected records or prevent opening retained historical evidence through detail
+links; items return automatically when new observations arrive. Upstream project
+metrics and badges continue to describe their declared collection window.
+
 All dashboard UI changes follow [Signal Deck](../docs/ui-design-reference.md), with
 ROCm documentation blues, a side rail for dashboard navigation and dataset
 provenance, and tables with distinct symbols for qualification and CI outcomes.
@@ -72,15 +82,17 @@ qualified llama.cpp archive. Full dated nightly SDK identifiers remain in each
 build's provenance; numeric SDK version identifiers remain unchanged for package mapping.
 
 Every collection rebuilds readiness from current producer snapshots, without
-carrying forward previous downstream records. Records present in those producer
-snapshots remain available within the selected tracks. The catalog is ordered
+carrying forward previous downstream records. Only the current UTC date and preceding 13 dates are published for build qualification,
+performance measurements and execution attempts. Expired records, unreferenced
+report snapshots and obsolete generated month files are removed on collection.
+Upstream Health uses the same 14-day retention window. The catalog is ordered
 numerically ascending, with stable first. The UI renders that catalog and uses
 `index.readiness.stable_anchor` to label stable. Older datasets without scope
 metadata retain an explicit legacy-scope notice.
 
 Page One nests engines and recorded channels under each version. There is no
-Page One version selector. One shared legend describes qualification marks; missing
-dates remain neutral gaps. Build timelines cover the last 14 UTC calendar dates.
+Page One version selector. A legend beneath each calendar describes qualification marks;
+missing dates use the shared neutral dash with accessible evidence. Build timelines cover the last 14 UTC calendar dates.
 
 Page One shows build qualification only. Benchmark execution inventories remain in
 the collected dataset, separate from qualification; the overview does not render
@@ -99,12 +111,22 @@ shows ROCm once, prominent stable-build or nightly GPU-family headings, and chec
 legends beneath each build/family group. The compact header keeps
 the current view title and a filter icon visible; filters and measurement sorting
 expand in place. At 540 CSS pixels and below, CI Activity uses expandable date cards with category selection and run evidence inside
-each card. Project metrics use square tiles in a responsive four/two-column grid. Qualification date rows expand their packages in place. CI jobs open individual dated outcome tables. Wider CI matrices retain horizontal scrolling,
-with selected evidence expanded below the matrix. Below 1280 CSS pixels, the Navigation button reveals
-workspace navigation above the content, regardless of orientation. Tables remain
-above the independent 640 CSS-pixel phone breakpoint; wider layouts retain the sidebar.
+each card. Project metrics use square tiles in a responsive four/two-column grid.
+Qualification date rows expand their packages in place. CI jobs open individual
+dated outcome tables. Wider CI matrices retain horizontal scrolling, with selected
+evidence expanded below the matrix. Below 1280 CSS pixels, the Navigation button
+opens a left-anchored workspace dropdown over the current page, regardless of
+orientation; it does not push content down and scrolls within short viewports.
+Clicking or tapping outside the dropdown dismisses it without blocking the
+selected control. Escape closes it and returns focus to the Navigation button.
+Tables remain above the independent 640 CSS-pixel phone breakpoint; wider layouts
+retain the sidebar.
 
-Detail views select only tracks in the supplied catalog and retain inline qualification evidence and
+When the dataset declares a stable anchor, the overview and detail version filters show
+only the latest stable track and newer nightly tracks with qualification builds in the current 14 UTC dates.
+Release-only tracks and tracks whose builds have aged out drop out of the filter. Legacy
+datasets derive the dates from pinned build history. Explicit version URLs still open the
+recorded scope, including historical evidence. Detail views retain inline qualification evidence and
 model-performance details. URLs retain
 the selected version, view, platform, model, hardware, workload and detail context.
 Internal navigation keeps the active dataset revision; reloading reads the latest
@@ -139,12 +161,13 @@ model, quantization and workload settings. Missing metadata remains unmatched.
 Package qualification requires exactly one matching retained build record.
 
 The overview reads all referenced monthly history files at one pinned revision.
-Only engines and channels with recorded builds render. Expected OS rows come
-from JSON metadata within populated groups. Each tile has a 14-day UTC calendar
+Only engines, channels and OS rows with builds in the current window render.
+Each tile has a 14-day UTC calendar
 ending today, with one selectable mark per build. Multiple same-day builds stay
 distinct. Explicit producer qualification determines pass/fail; missing verdicts
-are neutral evidence links, and dates without builds say “No data” without an
-outcome mark. Links open
+are neutral evidence links, and dates without builds use “—” (No observation).
+Hover, keyboard focus or touch reveals the scoped observation and assessment without
+assuming a daily schedule or track retirement. Links open
 exact-build details with OS/source context. Today's date is highlighted in the
 calendar header. Dates are grouped internally in UTC. Qualification does not
 establish actual artifact publication. Page 1
@@ -206,7 +229,8 @@ performed. Legacy history URL flags no longer alter the table.
 
 Build Qualification and Performance share Find build and Reset filters controls
 in the filter toolbar. Reset clears each view’s selected package/model/day and
-filter scope while keeping the ROCm version (and qualification date window).
+filter scope while keeping the ROCm version. Build Qualification always uses the
+current 14 UTC dates; legacy `through` parameters no longer move the window.
 Performance model-name links open all workloads for that model/package; metric
 bars retain exact-observation links and highlight their recorded workload.
 
@@ -226,5 +250,28 @@ All project views share the outcome registry, glyph component and legend compone
 used by Build Qualification. CI jobs show any recorded failure as Fail, distinguish
 skipped/requested/pending/missing evidence, and include their own legend. See the
 shared outcome conventions in `docs/ui-design-reference.md` before adding tables.
+
+### Persisted assessments and notification state
+
+Optional `index.notifications` references a pinned assessment preview.
+`latest.notifications_url` takes precedence and is restricted to this repository's
+live notification file. Failures are explicit; stale previews are not substituted.
+Older datasets remain readable without either field.
+
+Only exact-scope/date matches add a concise Finding sentence and Investigation row to existing
+status tooltips, with dispatch state and the exact issue link. Healthy tooltips
+retain their original evidence and navigation; no page-level panel, generic
+unknown-reason prose, or repeated delivery footnotes are added. Missing results
+use a compact `YYYY-MM-DD · Platform` title and observation/collection rows.
+An expected `applies_to: missing_observation` assessment can instead supply a
+configured retained-track explanation to empty cells; it never matches builds
+or another source/track/platform and never shows notification status.
+Preserve hover/focus/touch access and focus outlines without marker underlines.
+Outcome counts and Finding/Investigation/Evidence rows form one continuous
+label/value table, without an extra divider or gap between those groups.
+“Team notified” requires saved successful GitHub acceptance. Pending/failed
+creation and retry status remain in CI data/logs rather than the static tooltip.
+The browser never sends alerts. See [notification lifecycle](../docs/notifications.md)
+and the shared tooltip conventions in `docs/ui-design-reference.md`.
 
 When workspace navigation is collapsed, place its Navigation button at the leading edge of the header, before the ROCm Readiness identity. Keep the theme control on the right and the current page heading below on phones.

@@ -18,7 +18,7 @@ if __package__:
     from .qualification_reports import collect_reports
     from .config import load_config
     from .readiness import release_policy, select_policy
-    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from .release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from .executions import collect_executions, select_latest
     from .attribution import attribute_stable, resolve_package
     from .conformance import validate_dataset
@@ -27,21 +27,24 @@ if __package__:
         _load_previous,
         write_dataset,
         in_readiness_scope,
+        retained,
     )
-    from .validation import PipelineValidationError
+    from .validation import CollectionUnavailable, PipelineValidationError
     from .sync import load_last_success, publish_sync
+    from .findings import collection_findings
     from .upstream import collect_upstream, validate_upstream_dataset
 else:
     from qualification_reports import collect_reports
     from config import load_config
     from readiness import release_policy, select_policy
-    from release_inventory import INVENTORY, REPOSITORY, discover, qualify
+    from release_inventory import INVENTORY, REPOSITORY, discover, qualify, verify_uploads
     from executions import collect_executions, select_latest
     from attribution import attribute_stable, resolve_package
     from conformance import validate_dataset
-    from dataset import SYSTEM_FIELDS, _load_previous, write_dataset, in_readiness_scope
-    from validation import PipelineValidationError
+    from dataset import SYSTEM_FIELDS, _load_previous, write_dataset, in_readiness_scope, retained
+    from validation import CollectionUnavailable, PipelineValidationError
     from sync import load_last_success, publish_sync
+    from findings import collection_findings
     from upstream import collect_upstream, validate_upstream_dataset
 
 ADAPTERS = {"qualification-v1", "lemonade-leaderboard-v1"}
@@ -193,6 +196,58 @@ def _check(
         raise PipelineValidationError(source["id"], record, field, reason)
 
 
+def last_check(source, data, clock=None):
+    """Validate a producer's latest upstream check, which no build row records."""
+    check = data.get("last_check")
+    if check is None:
+        return None
+    _check(source, "/last_check", "record", isinstance(check, dict), "expected object")
+    _check(
+        source,
+        "/last_check",
+        "status",
+        check.get("status") in ("built", "unchanged"),
+        "expected built or unchanged",
+    )
+    try:
+        checked = timestamp(check.get("checked_at"))
+    except (AttributeError, TypeError, ValueError):
+        checked = None
+    _check(source, "/last_check", "checked_at", checked is not None, "expected timestamp")
+    _check(
+        source,
+        "/last_check",
+        "checked_at",
+        clock is None or checked <= clock,
+        "check timestamp is in the future",
+    )
+    result = {"status": check["status"], "checked_at": check["checked_at"]}
+    run = check.get("run_url")
+    prefix = f"https://github.com/{source.get('repository')}/actions/runs/"
+    if run is not None:
+        _check(
+            source,
+            "/last_check",
+            "run_url",
+            isinstance(run, str) and re.fullmatch(re.escape(prefix) + r"[1-9][0-9]*", run),
+            "expected the producer's workflow run URL",
+        )
+        result["run_url"] = run
+    sha = check.get("upstream_sha")
+    if sha is not None:
+        _check(
+            source,
+            "/last_check",
+            "upstream_sha",
+            isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{40}", sha),
+            "expected upstream commit SHA",
+        )
+        result["upstream_sha"] = sha
+    if isinstance(check.get("tag"), str) and check["tag"]:
+        result["tag"] = check["tag"]
+    return result
+
+
 def normalize_qualification(source, data, url, policy=None):
     _check(source, "", "document", isinstance(data, dict), "expected object")
     schema_version = data.get("schema_version")
@@ -200,14 +255,14 @@ def normalize_qualification(source, data, url, policy=None):
         source,
         "",
         "schema_version",
-        type(schema_version) is int and schema_version in (1, 2),
+        type(schema_version) is int and schema_version in (1, 2, 3),
         "unsupported schema version",
     )
     _check(source, "", "builds", isinstance(data.get("builds"), list), "expected array")
     nightly = source.get("repository") == "lemonade-sdk/llamacpp-rocm"
     if nightly:
         _check(source, "", "repo", data.get("repo") == source["repository"])
-        _check(source, "", "schema_version", schema_version == 1)
+        _check(source, "", "schema_version", schema_version in (1, 2))
     rows, seen = [], set()
     for index, row in enumerate(data["builds"]):
         location = f"/builds/{index}"
@@ -291,7 +346,12 @@ def normalize_qualification(source, data, url, policy=None):
                 type(value) is int and value >= 0,
                 "invalid test count",
             )
-        for field in ("version_qualified", "hardware_validated", "published"):
+        for field in (
+            "version_qualified",
+            "hardware_validated",
+            "published",
+            "already_published",
+        ):
             _check(
                 source,
                 location,
@@ -754,7 +814,7 @@ def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(text, encoding="utf-8")
+    temporary.write_bytes(text.encode("utf-8"))
     temporary.replace(path)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -799,6 +859,7 @@ def collect(
     if "readiness" in config:
         output["readiness"] = dict(config["readiness"])
     commits = {}
+    unexpected_errors = False
     for source in config["sources"]:
         sid = source["id"]
         state = {
@@ -825,6 +886,7 @@ def collect(
         fetch_url = None
         try:
             repo, ref = source["repository"], source["ref"]
+            state.update(repository=repo, ref=ref)
             key = (repo, ref)
             if key not in commits:
                 fetch_url = (
@@ -847,6 +909,9 @@ def collect(
                     source, data, url, None if dynamic else config.get("readiness")
                 )
                 state["schema_version"] = data["schema_version"]
+                check = last_check(source, data, clock)
+                if check:
+                    state["last_check"] = check
                 if dynamic:
                     state["rocm_tracks"] = sorted(
                         {row["rocm_version"] for row in rows},
@@ -887,7 +952,10 @@ def collect(
                 snapshot=snapshot, sha256=write_json(destination / snapshot, data)
             )
             latest = max((timestamp(row[date_key]) for row in rows), default=None)
-            age = (clock - latest).total_seconds() / 3600 if latest else None
+            # A producer check that found nothing to build keeps the feed current.
+            checked = timestamp(state["last_check"]["checked_at"]) if "last_check" in state else None
+            current = max(filter(None, (latest, checked)), default=None)
+            age = (clock - current).total_seconds() / 3600 if current else None
             require(age is None or age >= 0, "observation timestamp is in the future")
             state.update(
                 status=(
@@ -928,18 +996,27 @@ def collect(
                     sid, "", "source", f"{type(error).__name__}: {error}"
                 ).diagnostic
             if (
-                release_repositories
-                and source["adapter"] == "qualification-v1"
-                and (fetch_url or not isinstance(error, OSError))
+                release_repositories and (
+                    source["adapter"] == "qualification-v1"
+                    and (fetch_url or not isinstance(error, OSError))
+                    or source["adapter"] == "lemonade-leaderboard-v1"
+                    and (
+                        isinstance(error, (URLError, TimeoutError))
+                        or isinstance(error, PipelineValidationError) and diagnostic["source_id"] == sid
+                    )
+                )
             ):
                 state.update(status="awaiting_data", diagnostic=diagnostic)
                 print(
-                    f"{sid}: qualification unavailable: {diagnostic}",
+                    f"{sid}: source unavailable: {diagnostic}",
                     file=sys.stderr,
                     flush=True,
                 )
                 continue
             output["errors"].append(diagnostic)
+            unexpected_errors |= not (
+                fetch_url and isinstance(error, (URLError, TimeoutError))
+            )
             state.update(status="error", error=str(error), diagnostic=diagnostic)
             output["collection_status"] = "degraded"
             print(f"{sid}: ERROR {diagnostic}", file=sys.stderr, flush=True)
@@ -1002,11 +1079,20 @@ def collect(
             ),
             flush=True,
         )
+    for field, date_key in (
+        ("builds", "generated_at"),
+        ("measurements", "measured_at"),
+        ("executions", "measured_at"),
+    ):
+        output[field] = [row for row in output[field] if retained(row[date_key], now)]
+    verify_uploads(output["builds"], config["sources"], fetch)
     evidence = list(package_evidence or [])
     previous_measurements = []
     system_matches = None
-    if readiness_previous is not None:
-        _, prior_measurements, prior_systems = _load_previous(readiness_previous)
+    # Reuse attribution only for matching observations, independently of whether
+    # old readiness rows may be carried into the current snapshot.
+    if previous_data is not None:
+        _, prior_measurements, prior_systems = _load_previous(previous_data)
         current_systems = {
             (system["source_id"], system["id"]): system for system in output["systems"]
         }
@@ -1027,14 +1113,25 @@ def collect(
                 )
             )
 
+    # An inaccessible benchmark run cannot establish a package identity. Omit its
+    # observations while preserving independent, validated qualification builds.
+    unavailable = {} if release_repositories else None
     attribute_stable(
-        output, evidence, resolve_packages, previous_measurements, system_matches
+        output, evidence, resolve_packages, previous_measurements, system_matches,
+        unavailable=unavailable,
     )
     if output["executions"]:
         execution_output = {"measurements": output["executions"]}
-        attribute_stable(execution_output, output["package_evidence"], resolve_packages)
+        attribute_stable(
+            execution_output, output["package_evidence"], resolve_packages,
+            previous_measurements, system_matches, unavailable=unavailable,
+        )
         output["package_evidence"] = execution_output["package_evidence"]
-        output["executions"] = select_latest(output["executions"], per_version=True)
+        output["executions"] = select_latest(execution_output["measurements"], per_version=True)
+    for exclusion in (unavailable or {}).values():
+        source = next(s for s in output["sources"] if s["id"] == exclusion["source_id"])
+        source.setdefault("unavailable_benchmarks", []).append(exclusion)
+        print(f"Benchmark omitted: {exclusion['reason']}", file=sys.stderr, flush=True)
     for field in ("builds", "measurements", "executions"):
         output[field] = [
             row
@@ -1063,6 +1160,9 @@ def collect(
         {
             "schema_version": 1,
             "packages": output["package_evidence"],
+            "unavailable_benchmarks": [
+                entry for source in output["sources"] for entry in source.get("unavailable_benchmarks", [])
+            ],
         },
     )
     output["dataset"] = write_dataset(
@@ -1115,6 +1215,9 @@ def collect(
         last_success,
         output["errors"],
     )
+    output["dataset"]["findings"] = collection_findings(
+        output["dataset"]["sync"], output["dataset"].get("sources", [])
+    )
     write_json(destination / "index.json", output["dataset"])
     if output["collection_status"] == "complete":
         validate_dataset(
@@ -1133,6 +1236,7 @@ def collect(
         f"{stable['awaiting_evidence_count']} awaiting evidence",
         flush=True,
     )
+    output["unexpected_errors"] = unexpected_errors
     return output
 
 
@@ -1143,9 +1247,7 @@ def main():
     parser.add_argument(
         "--package-evidence",
         type=Path,
-        default=Path(__file__).resolve().parents[1]
-        / "provenance/llamacpp-stable-packages.json",
-        help="Verified package evidence used for stable performance backfill",
+        help="Optional verified package evidence for measurements in the retained window",
     )
     parser.add_argument(
         "--previous-data",
@@ -1166,7 +1268,11 @@ def main():
         last_success = load_last_success(args.output_dir, args.previous_data)
         write_json(args.output_dir / "errors.json", {"errors": []})
         errors_initialized = True
-        evidence = json.loads(args.package_evidence.read_text(encoding="utf-8"))
+        evidence = (
+            json.loads(args.package_evidence.read_text(encoding="utf-8"))
+            if args.package_evidence
+            else {"schema_version": 1, "packages": []}
+        )
         if (
             not isinstance(evidence, dict)
             or evidence.get("schema_version") != 1
@@ -1226,17 +1332,24 @@ def main():
                     "error": str(error),
                     "errors": errors,
                     "sync": sync,
+                    "findings": collection_findings(sync, []),
                     "versions": [],
                 },
             )
         except OSError as write_error:
             print(f"Could not write diagnostic index: {write_error}", file=sys.stderr)
+            return 1
+        handled = (
+            isinstance(error, (CollectionUnavailable, URLError, TimeoutError))
+            and errors == [diagnostic]
+        )
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(
                 os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8"
             ) as handle:
-                handle.write(f"## Data collection failed\n\n{error}\n")
-        return 1
+                heading = "Data collection unavailable (recorded)" if handled else "Data collection failed"
+                handle.write(f"## {heading}\n\n{error}\n")
+        return 0 if handled else 1
     lines = [
         "## Data collection",
         "",
@@ -1266,7 +1379,7 @@ def main():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
             handle.write(summary)
-    return 0 if output["collection_status"] == "complete" else 1
+    return 0 if not output["unexpected_errors"] else 1
 
 
 if __name__ == "__main__":

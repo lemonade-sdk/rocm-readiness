@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Tooltip, TooltipContent, tooltipTiming } from "./Tooltip";
 import { EvidenceRegion } from "./EvidenceRegion";
@@ -33,6 +33,27 @@ it("reflects selected check evidence in the card disclosure and collapses it fro
   fireEvent.click(summary);
   expect(summary).toHaveAttribute("aria-expanded", "false");
   expect(screen.queryByRole("region", { name: "Check T0.1" })).not.toBeInTheDocument();
+});
+
+it("keeps independent phone disclosures separate from package evidence", () => {
+  vi.stubGlobal("matchMedia", vi.fn().mockImplementation(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+  render(<EvidenceRegion>
+    <Tooltip mobilePrimary label="Package evidence" content="Package metadata">Evidence &amp; configuration</Tooltip>
+    <Tooltip mobileIndependent label="Performance evidence" content="Performance chart">Performance</Tooltip>
+  </EvidenceRegion>);
+  const evidence = screen.getByRole("button", { name: "Package evidence" });
+  const performance = screen.getByRole("button", { name: "Performance evidence" });
+  fireEvent.click(performance);
+  expect(performance).toHaveAttribute("aria-expanded", "true");
+  expect(evidence).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(evidence);
+  expect(evidence).toHaveAttribute("aria-expanded", "true");
+  expect(performance).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(evidence);
+  expect(evidence).toHaveAttribute("aria-expanded", "false");
+  expect(performance).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(performance);
+  expect(performance).toHaveAttribute("aria-expanded", "false");
 });
 
 it("keeps phone evidence expanded when using other page controls", () => {
@@ -90,9 +111,9 @@ it("anchors an interactive popup with an arrow and supports outside dismissal", 
   const popup = await screen.findByRole("dialog", { name: "Package details" });
   expect(popup.querySelector(".tooltip-arrow")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Linux report" })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Close popup" }));
+  expect(within(popup).queryByRole("button", { name: "Close popup" })).not.toBeInTheDocument();
+  fireEvent.keyDown(document, { key: "Escape" });
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-  expect(screen.getByRole("button", { name: "Package details" })).toHaveFocus();
   fireEvent.click(screen.getByRole("button", { name: "Package details" }));
   await screen.findByRole("dialog");
   fireEvent.pointerDown(document.body);
@@ -104,6 +125,17 @@ it("defaults to shared evidence rows and explicitly supports custom visualizatio
   expect(container.querySelector(".structured-tooltip-body")).toHaveAttribute("data-format", "details");
   rerender(<TooltipContent heading="Model performance" format="custom"><figure>Comparison chart</figure></TooltipContent>);
   expect(container.querySelector(".structured-tooltip-body")).toHaveAttribute("data-format", "custom");
+});
+
+it("supports an interactive hover card without a close button while retaining Escape", async () => {
+  render(<Tooltip interactive hoverCard label="Daily evidence" content={<a href="#activity">View activity</a>}>Day</Tooltip>);
+  const trigger = screen.getByRole("button", { name: "Daily evidence" });
+  fireEvent.focus(trigger);
+  const popup = await screen.findByRole("dialog", { name: "Daily evidence" });
+  expect(within(popup).getByRole("link", { name: "View activity" })).toBeVisible();
+  expect(within(popup).queryByRole("button", { name: "Close popup" })).not.toBeInTheDocument();
+  fireEvent.keyDown(trigger, { key: "Escape" });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 });
 
 it("uses only the styled tooltip by default", async () => {

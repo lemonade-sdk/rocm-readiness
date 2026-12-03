@@ -6,7 +6,9 @@ import subprocess
 import sys
 import unittest
 from unittest.mock import patch
+from urllib.error import URLError
 
+from scripts.attribution import EvidenceUnavailable
 from scripts.collect import collect, normalize_qualification, normalize_performance
 from scripts.validation import PipelineValidationError
 
@@ -153,10 +155,51 @@ class QualificationTests(unittest.TestCase):
             "https://raw.githubusercontent.com/a/b/abc/qualification/reports/placeholder.json",
         )
 
+    def test_v3_keeps_already_published_and_rejects_non_boolean_values(self):
+        source = {"id": "sd", "engine": "sdcpp", "channel": "stable"}
+        data = fixture("llama.json")
+        data["schema_version"] = 3
+        data["builds"][0].update(published=False, already_published=True)
+        url = "https://raw.githubusercontent.com/a/b/abc/qualification/index.json"
+        row = normalize_qualification(source, data, url)[0]
+        self.assertFalse(row["published"])
+        self.assertTrue(row["already_published"])
+        data["builds"][0]["already_published"] = "yes"
+        with self.assertRaisesRegex(ValueError, "already_published"):
+            normalize_qualification(source, data, url)
+
+    def test_nightly_accepts_schema_1_and_2_only(self):
+        repository = "lemonade-sdk/llamacpp-rocm"
+        source = {
+            "id": "n",
+            "engine": "llamacpp",
+            "channel": "nightly",
+            "repository": repository,
+        }
+        data = fixture("llama.json")
+        data["repo"] = repository
+        data["builds"][0].update(
+            build_id="40501231559.1-ubuntu-gfx1151",
+            rocm_version="10.3.0a20261027",
+            published=False,
+            already_published=False,
+        )
+        url = "https://raw.githubusercontent.com/a/b/abc/qualification/index.json"
+        for version in (1, 2):
+            with self.subTest(schema_version=version):
+                data["schema_version"] = version
+                row = normalize_qualification(source, data, url)[0]
+                self.assertEqual(row["build_id"], "40501231559.1-ubuntu-gfx1151@1")
+                self.assertEqual(row["rocm_version"], "10.3.0")
+                self.assertFalse(row["already_published"])
+        data["schema_version"] = 3
+        with self.assertRaisesRegex(ValueError, "schema_version"):
+            normalize_qualification(source, data, url)
+
     def test_rejects_unknown_schema_and_non_boolean_verdict(self):
         source = {"id": "x", "engine": "llamacpp", "channel": "stable", "os": None}
         data = fixture("llama.json")
-        data["schema_version"] = 3
+        data["schema_version"] = 4
         with self.assertRaisesRegex(ValueError, "schema_version"):
             normalize_qualification(source, data, "https://example.com/index.json")
         data["schema_version"] = 1
@@ -535,6 +578,38 @@ class CollectionTests(unittest.TestCase):
                 "https://api.github.com/repos/a/b/commits/", diagnostic["reason"]
             )
 
+    def test_cli_handles_source_access_but_not_invalid_data_or_output_write_failure(self):
+        from scripts.collect import main
+
+        for failure, expected in [(URLError("offline"), 0), (ValueError("invalid JSON"), 1)]:
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                config = self.config()
+                (root / "sources.json").write_text(json.dumps(config))
+
+                def injected(config, destination, **kwargs):
+                    def fetch(url):
+                        raise failure
+                    return collect(config, destination, fetch=fetch, now="2026-10-29T12:00:00Z")
+
+                with patch("sys.argv", [
+                    "collect", "--sources", str(root / "sources.json"),
+                    "--output-dir", str(root / "data"),
+                ]), patch("scripts.collect.collect", side_effect=injected):
+                    self.assertEqual(main(), expected)
+                sync = json.loads((root / "data/sync.json").read_text())["sync"]
+                self.assertEqual(sync["status"], "failed")
+                self.assertTrue(sync["errors"])
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "sources.json").write_text(json.dumps(self.config()))
+            with patch("sys.argv", [
+                "collect", "--sources", str(root / "sources.json"),
+                "--output-dir", str(root / "data"),
+            ]), patch("scripts.collect.write_json", side_effect=OSError("disk full")):
+                self.assertEqual(main(), 1)
+
     def test_malformed_root_evidence_file_overwrites_stale_complete(self):
         from scripts.collect import main
 
@@ -786,6 +861,35 @@ class CollectionTests(unittest.TestCase):
             self.assertEqual(output["sources"][0]["status"], "empty")
             self.assertIsNone(output["sources"][0]["latest_observation_at"])
 
+    def test_upstream_check_contributes_to_source_freshness(self):
+        data = fixture("llama.json")
+        data["builds"][0]["generated_at"] = "2026-10-20T12:00:00Z"
+        data["last_check"] = {
+            "status": "unchanged",
+            "checked_at": "2026-10-27T15:00:00Z",
+        }
+
+        def fetch(url):
+            return {"sha": "a" * 40} if "/commits/" in url else data
+
+        with tempfile.TemporaryDirectory() as folder:
+            output = collect(
+                self.config(), Path(folder), fetch, now="2026-10-27T16:00:00Z"
+            )
+            source = output["sources"][0]
+            self.assertEqual(source["status"], "fresh")
+            self.assertEqual(source["latest_observation_at"], "2026-10-20T12:00:00+00:00")
+            self.assertEqual(source["age_hours"], 1.0)
+            self.assertEqual(source["last_check"]["status"], "unchanged")
+
+        data["last_check"]["checked_at"] = "2026-10-24T00:00:00Z"
+        with tempfile.TemporaryDirectory() as folder:
+            output = collect(
+                self.config(), Path(folder), fetch, now="2026-10-27T16:00:00Z"
+            )
+            self.assertEqual(output["sources"][0]["status"], "stale")
+            self.assertEqual(output["sources"][0]["age_hours"], 88.0)
+
     def test_failed_normalization_does_not_leak_partial_records(self):
         data = fixture("llama.json")
         data["builds"].append({"build_id": "bad"})
@@ -852,19 +956,17 @@ class StableIntegrationTests(unittest.TestCase):
         original_collect = collect
 
         def injected(config, destination, **kwargs):
+            kwargs["now"] = "2026-10-29T12:00:00Z"
             return original_collect(config, destination, fetch=fetch, **kwargs)
 
         def denied(*args, **kwargs):
-            raise PermissionError("logs unavailable")
+            raise EvidenceUnavailable("benchmark job evidence access failed (HTTP 404)")
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             output = root / "data"
             publish_sync(output, "2026-10-01T00:00:00Z", "success", None, [])
             (root / "sources.json").write_text(json.dumps(config))
-            (root / "evidence.json").write_text(
-                json.dumps({"schema_version": 1, "packages": []})
-            )
             with patch(
                 "sys.argv",
                 [
@@ -873,13 +975,11 @@ class StableIntegrationTests(unittest.TestCase):
                     str(root / "sources.json"),
                     "--output-dir",
                     str(output),
-                    "--package-evidence",
-                    str(root / "evidence.json"),
                 ],
             ), patch("scripts.collect.collect", side_effect=injected), patch(
                 "scripts.collect.resolve_package", side_effect=denied
             ):
-                self.assertEqual(main(), 1)
+                self.assertEqual(main(), 0)
             index = json.loads((output / "index.json").read_text())
             error = json.loads((output / "errors.json").read_text())["errors"][0]
             self.assertEqual(index["collection_status"], "degraded")

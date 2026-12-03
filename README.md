@@ -4,7 +4,7 @@
 
 A data pipeline for ROCm engine qualification and model performance. GitHub Actions
 collects producer feeds and publishes JSON under `main/data/`. It includes stable
-ROCm llama.cpp builds and their benchmark results.
+ROCm builds of llama.cpp and stable-diffusion.cpp, and llama.cpp benchmark results.
 
 The dashboard has two views of that dataset. **ROCm readiness** shows each
 engine's builds and model performance for a ROCm version, with stable and
@@ -28,7 +28,7 @@ with a different output directory to reuse the release inventory. PR checks
 use `--fresh` to rebuild from source. The preview includes source copies and
 diagnostics for inspection.
 
-Actions runs on PRs, main pushes, manual dispatch, and a daily schedule. Its
+Actions runs on PRs, main pushes, manual dispatch, and a twice-daily schedule. Its
 `readiness-data-*` artifacts are retained for 30 days. Main runs publish successful
 data; failed runs preserve the last good pointer and report errors in sync status.
 
@@ -36,6 +36,7 @@ data; failed runs preserve the last good pointer and report errors in sync statu
 - [Data pipeline](docs/data-pipeline.md): source setup, adapters, channels, and package mappings.
 - [Upstream health](docs/upstream-health.md): sources.json, collection rules, the upstream badge and local runs.
 - [Data publication](docs/data-publication.md): runtime files and ROCm directory names.
+- [Build-issue notifications](docs/notifications.md): post-collection build alerts, delivery state, and safe setup.
 - [JSON reference](docs/reference/README.md): field contracts, source mappings, and validation.
 - [Dashboard UI](ui/README.md): local browser preview, static build and UI checks.
 - [Signal Deck design language](docs/ui-design-reference.md) governs dashboard UI changes.

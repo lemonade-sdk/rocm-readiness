@@ -26,6 +26,12 @@ the selection. A discovery request failure fails the collection and preserves
 the last successful publication. A successful scan with fewer eligible nightlies
 publishes the available tracks.
 
+Separately, for every retained qualification row whose producer reports the
+archive as shipped, the collector fetches that tag's release from the producer
+repository, about one request per tag. The dashboard shows the archive's upload
+time from the release, or that the release no longer holds it. A failed lookup
+leaves those rows unverified and does not fail the collection.
+
 The dashboard selects the latest published release in the highest numeric
 stable minor track, then the latest published release in every
 available newer nightly minor track in numeric order. An older nightly can
@@ -44,6 +50,7 @@ performance records are rebuilt from current producer snapshots.
 | Data | Repository / branch | Entry file |
 | --- | --- | --- |
 | llama.cpp stable qualification | [lemonade-sdk/llama.cpp · qualification-data](https://github.com/lemonade-sdk/llama.cpp/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/index.json) |
+| stable-diffusion.cpp stable qualification | [lemonade-sdk/stable-diffusion.cpp · qualification-data](https://github.com/lemonade-sdk/stable-diffusion.cpp/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/qualification-data/qualification/index.json) |
 | llama.cpp nightly qualification | [lemonade-sdk/llamacpp-rocm · qualification-data](https://github.com/lemonade-sdk/llamacpp-rocm/tree/qualification-data) | [qualification/index.json](https://github.com/lemonade-sdk/llamacpp-rocm/blob/qualification-data/qualification/index.json) |
 | Model performance | [lemonade-sdk/lemonade · benchmark-data](https://github.com/lemonade-sdk/lemonade/tree/benchmark-data) | [leaderboard.json](https://github.com/lemonade-sdk/lemonade/blob/benchmark-data/leaderboard.json) |
 
@@ -54,13 +61,13 @@ are collected for the stable fork.
 
 ## Qualification feed contracts
 
-Both producers maintain `.github/qualify-rocm/FEED.md` and mirror it as
+Each producer maintains `.github/qualify-rocm/FEED.md` and mirrors it as
 `qualification/SCHEMA.md` alongside the live index on the `qualification-data`
 branch. Consult the mirrored schema when inspecting a pinned feed revision.
 
-- Stable uses schema v2 with one archive per OS and ROCm SDK version. Each
-  archive covers multiple compiled GFX targets. [Stable FEED.md](https://github.com/lemonade-sdk/llama.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [Stable schema mirror](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/SCHEMA.md)
-- Nightly uses schema v1 with one archive per OS and configured GFX family.
+- Stable publishes one archive per OS and ROCm SDK version. Each
+  archive covers multiple compiled GFX targets. [llama.cpp FEED.md](https://github.com/lemonade-sdk/llama.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [llama.cpp schema mirror](https://github.com/lemonade-sdk/llama.cpp/blob/qualification-data/qualification/SCHEMA.md) · [stable-diffusion.cpp FEED.md](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/lemonade/.github/qualify-rocm/FEED.md) · [stable-diffusion.cpp schema mirror](https://github.com/lemonade-sdk/stable-diffusion.cpp/blob/qualification-data/qualification/SCHEMA.md)
+- Nightly publishes one archive per OS and configured GFX family.
   Each run pins one exact TheRock SDK version, bundled in its archives. The
   target matrix determines the row count. [Nightly FEED.md](https://github.com/lemonade-sdk/llamacpp-rocm/blob/main/.github/qualify-rocm/FEED.md) · [Nightly schema mirror](https://github.com/lemonade-sdk/llamacpp-rocm/blob/qualification-data/qualification/SCHEMA.md)
 
@@ -71,6 +78,14 @@ Stable attached reports call their verdict `promoted`. Nightly attached
 reports use `qualified`.
 
 ## What we retain
+
+Published readiness records cover the current UTC date and preceding 13 dates,
+using build `generated_at` and measurement/execution `measured_at`. Previous-data
+reuse cannot extend this window. Only report snapshots referenced by retained
+builds remain; obsolete generated history, performance and execution files are
+removed after rebuilding their summaries. Release asset metadata remains available,
+while qualification links to expired builds are removed. Upstream CI records and
+scanned-run checkpoints use the same 14-day window.
 
 | Source | File ingested | Data retained |
 | --- | --- | --- |
@@ -107,7 +122,7 @@ into build or model-measurement records.
 
 | Adapter | Function | Expected contents |
 | --- | --- | --- |
-| `qualification-v1` | `normalize_qualification()` | Stable `schema_version: 2` or nightly `schema_version: 1` and a `builds` array with build tags, ROCm versions, test results, and report links |
+| `qualification-v1` | `normalize_qualification()` | Stable `schema_version` 1, 2 or 3, or nightly `schema_version` 1 or 2, and a `builds` array with build tags, ROCm versions, test results, and report links |
 | `lemonade-leaderboard-v1` | `normalize_performance()` | `systems`, `by_model_scenario`, and `history`, containing hardware and model benchmark results |
 
 Choose the adapter by inspecting the producer JSON. Qualification format details:
@@ -155,11 +170,12 @@ with its qualification build. Older measurements keep their verified tag/package
 when the producer index no longer lists that build.
 Missing or conflicting package evidence fails collection.
 
-The committed [provenance/llamacpp-stable-packages.json](../provenance/llamacpp-stable-packages.json)
-is read by the collector for historical stable mappings when rebuilding from
-scratch. Normal runs can also reuse
-mappings in the previous published dataset.
+Package mappings come from current benchmark-job evidence or matching observations
+in the previous dataset. An optional `--package-evidence` file can supply verified
+mappings for retained observations. A permanent historical bootstrap file is not
+required.
 
 CI saves source copies and a generated `provenance/packages.json` diagnostic copy
-in its artifact. Artifacts expire after 30 days; the
-committed mappings and evidence embedded in published measurements survive them.
+in its artifact. These diagnostic copies are excluded from the published portal
+dataset. Artifacts expire after 14 days; attribution evidence embedded in retained
+measurements remains available with those measurements.

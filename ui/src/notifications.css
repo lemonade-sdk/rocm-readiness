@@ -1,0 +1,4 @@
+.cell-explanation, .assessment-explanation { overflow-wrap: anywhere; }
+.structured-tooltip-body:has(> .cell-explanation) { row-gap: 0; }
+.assessment-explanation .assessment-status { display: inline; }
+.assessment-links { display: flex; flex-wrap: wrap; gap: .75rem; }

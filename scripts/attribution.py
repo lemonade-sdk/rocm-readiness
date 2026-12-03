@@ -6,12 +6,13 @@ import hashlib
 import json
 import re
 import subprocess
+import time
 from urllib.parse import urlparse
 
 if __package__:
-    from .validation import PipelineValidationError
+    from .validation import CollectionUnavailable, PipelineValidationError
 else:
-    from validation import PipelineValidationError
+    from validation import CollectionUnavailable, PipelineValidationError
 
 PACKAGE = re.compile(
     r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/releases/download/"
@@ -229,13 +230,38 @@ def _matches(row, evidence):
     )
 
 
+class EvidenceUnavailable(OSError):
+    """GitHub could not provide the requested benchmark evidence."""
+
+
 def _gh(args):
-    process = subprocess.run(
-        ["gh", *args], capture_output=True, text=True, timeout=60, check=False
-    )
+    for attempt in range(3):
+        try:
+            process = subprocess.run(
+                ["gh", *args], capture_output=True, text=True, timeout=60, check=False
+            )
+        except subprocess.TimeoutExpired as error:
+            raise EvidenceUnavailable("benchmark job evidence access timed out") from error
+        transient = re.search(r"\bHTTP (500|502|503|504)\b", process.stderr)
+        if process.returncode == 0 or not transient or attempt == 2:
+            break
+        time.sleep(2 ** attempt)
     if process.returncode:
         http_status = re.search(r"HTTP [0-9]{3}", process.stderr)
-        raise OSError(
+        transport_error = re.search(
+            r"dial tcp|TLS handshake timeout|i/o timeout|connection reset by peer|"
+            r"error connecting to api\.github\.com",
+            process.stderr,
+        )
+        error_type = (
+            EvidenceUnavailable
+            if transport_error or (
+                http_status and int(http_status[0].split()[1]) in
+                (401, 403, 404, 408, 410, 429, 500, 502, 503, 504)
+            )
+            else OSError
+        )
+        raise error_type(
             f"benchmark job evidence access failed (exit {process.returncode}"
             + (f", {http_status[0]}" if http_status else "")
             + "); authenticated GitHub log access may be required"
@@ -517,7 +543,8 @@ def resolve_package(row, run=_gh):
 
 
 def attribute_stable(
-    output, evidence, resolve=None, previous_measurements=(), system_matches=None
+    output, evidence, resolve=None, previous_measurements=(), system_matches=None, *,
+    unavailable=None,
 ):
     _require(isinstance(evidence, list), "package evidence must be an array")
     records = []
@@ -615,7 +642,8 @@ def attribute_stable(
     for previous in previous_measurements:
         key = tuple(previous.get(field) for field in identity_fields)
         prior.setdefault(key, []).append(previous)
-    for row in output["measurements"]:
+    omitted = set()
+    for pos, row in enumerate(output["measurements"]):
         if not (row["engine"] == "llamacpp" and row["backend"] == "rocm"):
             continue
         key = (row.get("run_url"), row.get("engine_version"), row.get("fork_id"))
@@ -701,6 +729,10 @@ def attribute_stable(
                     ]
                 continue
         if not candidates and resolve is not None:
+            source_key = (row["source_id"], *key)
+            if unavailable is not None and source_key in unavailable:
+                omitted.add(pos)
+                continue
             try:
                 item = resolve(row)
                 validate_evidence(item)
@@ -717,12 +749,27 @@ def attribute_stable(
                 TypeError,
                 subprocess.TimeoutExpired,
             ) as error:
-                raise PipelineValidationError(
+                error_type = (
+                    CollectionUnavailable
+                    if isinstance(error, EvidenceUnavailable)
+                    else PipelineValidationError
+                )
+                failure = error_type(
                     row["source_id"],
                     row["source_pointer"],
                     "package_evidence",
                     f"run={row.get('run_id')} engine={row.get('engine_version')}: {error}",
-                ) from error
+                )
+                if unavailable is not None and isinstance(failure, CollectionUnavailable):
+                    unavailable[source_key] = {
+                        "run_url": key[0],
+                        "engine_version": key[1],
+                        "fork_id": key[2],
+                        **failure.diagnostic,
+                    }
+                    omitted.add(pos)
+                    continue
+                raise failure from error
         if not candidates:
             raise PipelineValidationError(
                 row["source_id"],
@@ -764,4 +811,8 @@ def attribute_stable(
             row["attribution"]["runtime_evidence"] = copy.deepcopy(
                 item["runtime_evidence"]
             )
+    if omitted:
+        output["measurements"] = [
+            row for pos, row in enumerate(output["measurements"]) if pos not in omitted
+        ]
     output["package_evidence"] = records

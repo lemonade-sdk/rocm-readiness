@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { upstreamFetch } from "../src/upstream/fixtures";
 
 // Baseline table/popup scenarios use desktop dimensions; responsive cases override this.
 test.use({ viewport: { width: 1440, height: 1000 } });
@@ -65,7 +66,7 @@ test("overview build marks open qualification and the exact package popup", asyn
   const popup = page.getByRole("dialog");
   await expect(popup.getByText("linux-build", { exact: true })).toBeVisible();
   await expect(popup.getByRole("link", { name: /View record source/ })).toHaveAttribute("href", historyFixture().builds[0].report_url);
-  await popup.getByRole("button", { name: "Close popup" }).click();
+  await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Build Qualification", exact: true }).click();
   await expect(page.getByRole("button", { name: "Linux", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Windows", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -202,8 +203,8 @@ test("keeps usable data when ingestion fails or a refresh request fails", async 
   );
   await page.goto("./");
   await expect(
-    page.getByText("Latest ingestion failed", { exact: true }),
-  ).toBeVisible();
+    page.getByText("Dashboard data couldn’t be updated", { exact: true }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "ROCm Readiness" }),
   ).toBeVisible();
@@ -221,6 +222,58 @@ test("keeps usable data when ingestion fails or a refresh request fails", async 
     page.getByRole("heading", { name: "ROCm Readiness" }),
   ).toBeVisible();
 });
+
+for (const theme of ["light", "dark"] as const) {
+  for (const width of [390, 1440]) {
+    test(`shows a published finding only in the empty cells it names at ${width}px in ${theme}`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.emulateMedia({ colorScheme: theme });
+      const finding = {
+        id: "collection_failed:benchmark", kind: "collection_failed", applies_to: "missing_observation",
+        scopes: [{ date: "2026-11-02", source_id: "llamacpp-stable-qualification" }],
+        finding: "No new dashboard data: Lemonade’s published benchmark links to a GitHub run the dashboard couldn’t read (HTTP 404).",
+        evidence: [
+          { label: "Lemonade benchmark leaderboard", url: "https://github.com/lemonade-sdk/lemonade/blob/0123456789abcdef0123456789abcdef01234567/leaderboard.json" },
+          { label: "Benchmark run", url: "https://github.com/lemonade-sdk/lemonade/actions/runs/44854194006" },
+        ],
+      };
+      const fixture = upstreamFetch({
+        "https://raw.githubusercontent.com/lemonade-sdk/rocm-readiness/main/data/latest.json": { ...pointer, findings: [finding] },
+      });
+      await page.route("https://raw.githubusercontent.com/**", async route => {
+        const response = await fixture(route.request().url());
+        await route.fulfill({ status: response.status, body: await response.text(), contentType: "application/json" });
+      });
+      for (const track of ["readiness", "upstream"]) {
+        await page.goto(track === "upstream" ? "./?track=upstream" : "./");
+        await expect(page.getByRole("heading", { level: 1, name: track === "upstream" ? "Upstream Overview" : "ROCm Readiness", exact: true })).toBeVisible();
+        await expect(page.getByText("Dashboard data couldn’t be updated", { exact: true })).toHaveCount(0);
+        const oldLabel = track === "upstream" ? "2026-10-26: No observation" : "2026-10-28 UTC · ROCm 10.1 stable · Linux · No observation";
+        const dayLabel = track === "upstream" ? "2026-11-02: No observation" : "2026-11-02 UTC · ROCm 10.1 stable · Linux · No observation";
+        const controls = track === "upstream" ? page.getByRole("region", { name: "llama.cpp activity calendar", exact: true }) : page;
+        await controls.getByRole("button", { name: oldLabel, exact: true }).first().click();
+        const oldEvidence = page.getByRole(width <= 540 ? "region" : "dialog", { name: oldLabel, exact: true });
+        await expect(oldEvidence).toBeVisible();
+        await expect(oldEvidence).not.toContainText("No new dashboard data:");
+        await page.keyboard.press("Escape");
+        await controls.getByRole("button", { name: dayLabel, exact: true }).first().click();
+        const evidence = page.getByRole(width <= 540 ? "region" : "dialog", { name: dayLabel, exact: true });
+        await expect(evidence).toBeVisible();
+        if (track === "upstream") {
+          await expect(evidence).not.toContainText("No new dashboard data:");
+          await expect(evidence.getByRole("link", { name: /^Benchmark run/ })).toHaveCount(0);
+        } else {
+          await expect(evidence.getByRole("term")).toHaveText(["Finding", "Evidence"]);
+          await expect(evidence).toContainText(finding.finding);
+          await expect(evidence.getByRole("link", { name: /^Lemonade benchmark leaderboard/ })).toHaveAttribute("href", finding.evidence[0].url);
+          await expect(evidence.getByRole("link", { name: /^Benchmark run/ })).toHaveAttribute("href", finding.evidence[1].url);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.screenshot({ path: testInfo.outputPath(`${track}-empty-day-finding.png`), fullPage: true });
+      }
+    });
+  }
+}
 
 test("recovers from an initial malformed pointer and represents empty data", async ({
   page,
@@ -362,13 +415,13 @@ for (const theme of ["light", "dark"] as const) {
   }
 }
 
-test("reset and date-scope removal preserve an implicitly selected historical window", async ({ page }) => {
+test("reset and date-scope removal return to the current fourteen-day window", async ({ page }) => {
   await page.goto("./?view=engine&version=10.1&day=2026-10-01&focus=day");
   await page.getByRole("button", { name: "Clear Date: October 1, 2026", exact: true }).click();
-  await expect(page).toHaveURL(/through=2026-10-01/);
+  await expect(page).not.toHaveURL(/through=/);
   await expect(page).not.toHaveURL(/day=/);
   await page.goto("./?view=engine&version=10.1&day=2026-10-01&focus=day");
   await page.getByRole("button", { name: "Reset filters", exact: true }).click();
-  await expect(page).toHaveURL(/through=2026-10-01/);
+  await expect(page).not.toHaveURL(/through=/);
   await expect(page).not.toHaveURL(/day=/);
 });

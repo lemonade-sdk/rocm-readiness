@@ -6,6 +6,20 @@ from scripts import readiness
 
 
 class PublishedSelectionTests(unittest.TestCase):
+    def test_only_latest_stable_is_selected_even_when_older_tracks_still_ship(self):
+        releases = [
+            {"channel": "stable", "version": version, "published_at": day + "T12:00:00Z", "tag": tag}
+            for version, day, tag in [
+                ("10.0", "2026-09-01", "b1"),
+                ("10.1", "2026-10-10", "b2"),
+                ("10.0", "2026-11-24", "b4"),
+                ("10.1", "2026-11-24", "b4"),
+                ("10.2", "2026-11-21", "b3"),
+            ]
+        ]
+        selected = readiness.select_releases(releases, None)
+        self.assertEqual(readiness.release_policy(selected), {"stable_anchor": "10.2", "tracks": ["10.2"]})
+
     def test_selects_latest_publication_in_each_available_track(self):
         def release(channel, version, day, tag):
             return dict(
@@ -138,6 +152,14 @@ class ReleaseDiscoveryTests(unittest.TestCase):
         config = CurrentTracksTests().config()
         config["readiness"].pop("nightly_limit")
         config["readiness"]["release_repositories"] = self.repositories
+        from tests.test_collect import fixture
+        performance = fixture("performance-source.json")
+        performance.update(
+            id="performance", channel="from-fork", engine="llamacpp",
+            repository="lemonade-sdk/lemonade", ref="benchmark-data",
+            path="leaderboard.json", stale_after_hours=72, execution_details=True,
+        )
+        config["sources"].append(performance)
         extra = self.release("b1366", "10.4.0a20261104", 4)
         stable_report = {
             "name": "qualification-llama-b12109-bin-ubuntu-rocm-10.1-x64.json",
@@ -150,6 +172,8 @@ class ReleaseDiscoveryTests(unittest.TestCase):
             nightly = f"/{self.nightly_repo}/" in url
             if "/commits/" in url:
                 return {"sha": "a" * 40}
+            if url.endswith("leaderboard.json"):
+                return {"history": [], "by_model_scenario": {}, "systems": []}
             if url.endswith("qualification/index.json"):
                 if nightly:
                     raise HTTPError(url, 404, "missing feed", None, None)
@@ -192,9 +216,56 @@ class ReleaseDiscoveryTests(unittest.TestCase):
             self.assertEqual(newest["release"]["tag"], "b1366")
             self.assertIs(stable["release"]["archives"][0]["qualified"], True)
             self.assertEqual(output["sources"][1]["status"], "awaiting_data")
+            self.assertEqual(output["sources"][2]["status"], "awaiting_data")
+            self.assertEqual(output["sources"][2]["diagnostic"]["source_id"], "performance")
             self.assertEqual(stable["release"]["tag"], "b12109")
             self.assertEqual(older["release"]["version"], "10.2.0a20261022")
             self.assertEqual(older["build_count"], 0)
             self.assertNotIn("qualified", older["release"]["archives"][0])
             self.assertIs(newer["release"]["archives"][0]["qualified"], True)
             self.assertIn("release-inventory.json", manifest(root))
+
+
+class UploadVerificationTests(unittest.TestCase):
+    def test_records_upload_time_and_missing_archives(self):
+        from scripts.release_inventory import verify_uploads
+
+        sources = [
+            {"id": "stable", "adapter": "qualification-v1", "repository": "o/r"},
+        ]
+
+        def row(tag, artifact, **publication):
+            return {"source_id": "stable", "tag": tag, "artifact": artifact, **publication}
+
+        shipped = row("b1", "a.zip", published=True)
+        rerun = row("b1", "a.zip", published=False, already_published=True)
+        lost = row("b1", "b.zip", published=True)
+        unshipped = row("b1", "c.zip", published=False, already_published=False)
+        deleted = row("b2", "a.zip", published=True)
+        unreadable = row("b3", "a.zip", published=True)
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            tag = url.rsplit("/", 1)[1]
+            if tag == "b2":
+                raise HTTPError(url, 404, "Not Found", None, None)
+            if tag == "b3":
+                raise HTTPError(url, 503, "Unavailable", None, None)
+            return {
+                "tag_name": tag,
+                "assets": [
+                    {"name": "a.zip", "state": "uploaded", "size": 1, "created_at": "2026-12-02T15:45:00Z"},
+                    {"name": "b.zip", "state": "starter", "size": 0, "created_at": "2026-12-02T15:46:00Z"},
+                ],
+            }
+
+        verify_uploads([shipped, rerun, lost, unshipped, deleted, unreadable], sources, fetch)
+
+        self.assertEqual(len(calls), 3)
+        for found in (shipped, rerun):
+            self.assertEqual((found["on_release"], found["uploaded_at"]), (True, "2026-12-02T15:45:00Z"))
+        for missing in (lost, deleted):
+            self.assertEqual((missing["on_release"], missing["uploaded_at"]), (False, None))
+        self.assertNotIn("on_release", unshipped)
+        self.assertNotIn("on_release", unreadable)

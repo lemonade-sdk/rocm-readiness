@@ -10,6 +10,7 @@ import { qualificationOutcomeLabel } from "../overview/outcomes";
 import { OutcomeLegend } from "../overview/OutcomeLegend";
 import { Tooltip, TooltipContent } from "../overview/Tooltip";
 import { buildDate, buildIdentity } from "../overview/buildTimeline";
+import { publicationLabel } from "./publication";
 import { checkOrder, pinnedReport, QualificationCheckEvidence, readQualificationReport, ReportEvidence } from "./BuildBrowser";
 import "./QualificationMatrix.css";
 import { usePhoneLayout } from "../mobile";
@@ -110,22 +111,22 @@ function PackageDetails({ heading, packages, coverageFetcher, run, performanceMe
                 ? <a href={`https://github.com/${repository}/releases/tag/${encodeURIComponent(build.tag)}`} target="_blank" rel="noreferrer">{build.tag}</a>
                 : build.tag ?? "Unreported"}</dd>
               <dt>Produced</dt><dd>{producedAt(build.generated_at)}</dd>
+              <dt>Publication</dt><dd>{publicationLabel(build, "Unreported")}</dd>
               {build.upstream_sha && <><dt>Upstream SHA</dt><dd>{build.engine === "llamacpp" ? <a href={`https://github.com/ggml-org/llama.cpp/commit/${encodeURIComponent(build.upstream_sha)}`} target="_blank" rel="noreferrer"><code title={build.upstream_sha}>{build.upstream_sha.slice(0, 12)}</code></a> : <code title={build.upstream_sha}>{build.upstream_sha.slice(0, 12)}</code>}</dd></>}
               {!run && build.run_id && repository && <><dt>Workflow run</dt><dd><a href={`https://github.com/${repository}/actions/runs/${encodeURIComponent(build.run_id)}`} target="_blank" rel="noreferrer">{build.run_id}</a></dd></>}
               {build.artifact && <><dt>Archive</dt><dd>{archiveHref(build) ? <a href={archiveHref(build)} target="_blank" rel="noreferrer">{build.artifact}</a> : build.artifact}</dd></>}
               <dt>Qualification record</dt><dd>{typeof reference !== "string"
                 ? <a href={reference.url} target="_blank" rel="noreferrer">View record source</a> : "Unavailable"}</dd>
               {!sharedSource && build.source_url && <><dt>Data source</dt><dd><a href={build.source_url} target="_blank" rel="noreferrer">View data source</a></dd></>}
+              {coverageFetcher && <><dt>Compiled GPU targets</dt><dd>
+                {targets?.length ? <ul className="qualification-target-list" aria-label="Compiled GPU targets">
+                  {targets.map((target) => <li key={target}><code>{target}</code></li>)}
+                </ul> : <span className="muted">{!evidence ? "Loading…" : targets ? "None recorded" :
+                  build.gfx?.present != null ? `${build.gfx.present} compiled · exact list unavailable` : "Unavailable"}</span>}
+              </dd></>}
+              {coverageFetcher && build.hardware_validated && build.gfx_target &&
+                <><dt>Runtime validated on</dt><dd><code>{build.gfx_target}</code></dd></>}
             </dl>
-            {coverageFetcher && <div className="qualification-compiled-targets">
-              <h5>Compiled GPU targets</h5>
-              {targets?.length ? <ul aria-label="Compiled GPU targets">
-                {targets.map((target) => <li key={target}><code>{target}</code></li>)}
-              </ul> : <span className="muted">{!evidence ? "Loading…" : targets ? "None recorded" :
-                build.gfx?.present != null ? `${build.gfx.present} compiled · exact list unavailable` : "Unavailable"}</span>}
-            </div>}
-            {coverageFetcher && build.hardware_validated && build.gfx_target &&
-              <p className="qualification-runtime muted">Runtime validated on <code>{build.gfx_target}</code></p>}
             {report ? <ReportEvidence report={report} summaryOnly /> : evidence && typeof reference !== "string" &&
               <p className="muted">Pinned producer summary unavailable.</p>}
           </li>;
@@ -218,8 +219,9 @@ function PackageCell({ build, selected, fetcher, checkLink }: {
   </div>;
 }
 
-export function QualificationMatrix({ builds, fetcher, selected, performanceMeasurements, openPackage, dataCommit, checkLink }: {
+export function QualificationMatrix({ builds, engines = [], fetcher, selected, performanceMeasurements, openPackage, dataCommit, checkLink }: {
   builds: Build[];
+  engines?: { id: string; label: string }[];
   fetcher: Fetcher;
   selected: Build | null;
   openPackage?: boolean;
@@ -229,6 +231,7 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
 }) {
   const phone = usePhoneLayout();
   const title = useId();
+  const engineLabel = (id: string) => engines.find((engine) => engine.id === id)?.label ?? id;
   const selectedId = selected ? buildIdentity(selected) : null;
   const reference = selected && checkLink?.revision ? pinnedReport(selected) : null;
   const revisionMismatch = checkLink?.revision && (typeof reference === "string" || reference?.commit !== checkLink.revision);
@@ -258,20 +261,6 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
     </Tooltip>;
   }
 
-  function publishing(packages: Build[]) {
-    return <ul className="qualification-publishing" aria-label="Package publishing by platform">
-      {platforms.map((os) => {
-        const matches = packages.filter((build) => build.os === os);
-        if (!matches.length) return null;
-        const known = matches.filter((build) => build.published != null);
-        const published = known.filter((build) => build.published).length;
-        return <li key={os}>{platformName(os)} · {known.length ? `${published}/${known.length} published` : "Publishing unreported"}
-          {known.length > 0 && known.length < matches.length && ` · ${matches.length - known.length} unreported`}
-        </li>;
-      })}
-    </ul>;
-  }
-
   function platformCells(members: Build[], details: boolean) {
     return platforms.map((os) => {
       const matches = members.filter((item) => item.os === os);
@@ -297,7 +286,6 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
     return packages.map((build) => <article className="qualification-mobile-card" key={buildIdentity(build)} aria-label={`${build.tag ?? build.build_id} · ${platformName(build.os)}`}>
       <EvidenceRegion>
         <h5>{nightly && <>{build.tag ?? build.build_id} · </>}<PlatformIcon platform={build.os} /> {platformName(build.os)}</h5>
-        <p className="muted qualification-mobile-publishing">{build.published === true ? "Published" : build.published === false ? "Not published" : "Publishing unreported"}{nightly && ` · ${calendarDate(build.generated_at)}`}</p>
         <PackageCell build={build} fetcher={fetcher} selected={buildIdentity(build) === selectedId}
           checkLink={!revisionMismatch && buildIdentity(build) === selectedId ? checkLink : undefined} />
         <div className="qualification-mobile-details"><PackageDetails heading={build.tag ?? build.build_id} packages={[build]}
@@ -327,13 +315,13 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
           {versionRuns.filter(([, packages]) => packages[0].channel === "stable").map(([key, packages]) => {
             const build = packages[0];
             return <section className="qualification-mobile-release" key={key} aria-label={`Build ${build.tag ?? build.build_id}`}>
-              <header className="qualification-mobile-group-heading"><h4>{build.tag ?? build.build_id}</h4><p>{build.engine === "llamacpp" ? "llama.cpp" : build.engine} · Stable · {calendarDate(build.generated_at)}</p></header>
+              <header className="qualification-mobile-group-heading"><h4>{build.tag ?? build.build_id}</h4><p>{engineLabel(build.engine)} · Stable · {calendarDate(build.generated_at)}</p></header>
               {mobileCards(packages, false)}
               {checkLegend}
             </section>;
           })}
           {[...families].sort(([a], [b]) => checkOrder.compare(a, b)).map(([family, packages]) => <section className="qualification-mobile-release" key={family} aria-label={`GPU family ${family}`}>
-            <header className="qualification-mobile-group-heading"><h4>{family}</h4><p>{[...new Set(packages.map((build) => build.engine === "llamacpp" ? "llama.cpp" : build.engine))].join(", ")} · {[...new Set(packages.map((build) => build.channel === "nightly" ? "Nightly" : build.channel))].join(", ")}</p></header>
+            <header className="qualification-mobile-group-heading"><h4>{family}</h4><p>{[...new Set(packages.map((build) => engineLabel(build.engine)))].join(", ")} · {[...new Set(packages.map((build) => build.channel === "nightly" ? "Nightly" : build.channel))].join(", ")}</p></header>
             {mobileCards(packages, true)}
             {checkLegend}
           </section>)}
@@ -357,7 +345,6 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
             <tbody>{[...runs].map(([key, packages]) => <tr key={key}>
               <th scope="row">
                 <PackageDetails heading={packages[0].tag ?? "Unreported"} packages={packages} key={String(opens(packages))} initialOpen={opens(packages)} dataCommit={dataCommit} coverageFetcher={fetcher} run={packages[0]} performanceMeasurements={performanceMeasurements} />
-                {publishing(packages)}
               </th>
               {platformCells(packages, false)}
             </tr>)}</tbody>
@@ -377,7 +364,6 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
             <header className="qualification-release-heading">
               <span className="qualification-heading-label">Build</span>
               <h3>{runDetails(build)}</h3>
-              {publishing(packages)}
             </header>
             <div className="qualification-table-scroll" role="region" aria-label={`Packages for ${release}`} tabIndex={0}>
               <table className="qualification-table" data-multiple-platforms={platforms.length > 1 || undefined}>
@@ -397,7 +383,7 @@ export function QualificationMatrix({ builds, fetcher, selected, performanceMeas
                   {[...families].sort(([a], [b]) => checkOrder.compare(a, b)).map(([family, members]) =>
                     <tr key={family}>
                       {showFamilies && <th scope="row">
-                        {family ? <PackageDetails heading={family} packages={members} key={String(opens(members))} initialOpen={opens(members)} dataCommit={dataCommit} coverageFetcher={fetcher} performanceMeasurements={performanceMeasurements} /> : "Shared archive"}
+                        <span className="qualification-family-label">{family ? <PackageDetails heading={family} packages={members} key={String(opens(members))} initialOpen={opens(members)} dataCommit={dataCommit} coverageFetcher={fetcher} performanceMeasurements={performanceMeasurements} /> : "Shared archive"}</span>
                       </th>}
                       {platformCells(members, showFamilies && !family)}
                     </tr>

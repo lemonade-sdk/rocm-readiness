@@ -1,6 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { useMediaQuery } from "../mobile";
+import { useUtcToday } from "../overview/useUtcToday";
+import { observationDays } from "../overview/observationWindow";
 import { EvidenceRegion } from "../overview/EvidenceRegion";
 import { EvidenceBody } from "../overview/EvidenceDisclosure";
 import { MobileFilters } from "../MobileFilters";
@@ -9,6 +12,7 @@ import type { Fetcher, Session } from "../data";
 import { Tooltip, TooltipContent } from "../overview/Tooltip";
 import { BuildOutcomeIcon } from "../overview/BuildOutcomeIcon";
 import { OutcomeLegend } from "../overview/OutcomeLegend";
+import { CellExplanation } from "../notifications";
 import { calendarMonthGroups, isCalendarMonthBoundary } from "../overview/buildTimeline";
 import {
   CATEGORIES,
@@ -178,8 +182,8 @@ const activityStates = {
   bad: { label: "Below 80% passed" },
   stall: { label: "Requested, no runs" },
   skip: { label: "Skipped" },
-  idle: { label: "No collected evidence" },
-  none: { label: "No pass or fail result" },
+  idle: { label: "No observation" },
+  none: { label: "Running / other recorded result" },
 } as const;
 
 const activityOutcomes = { good: "pass", warn: "warn", bad: "fail", stall: "not_run", skip: "skip", idle: "unreported", none: "pending" } as const;
@@ -236,15 +240,59 @@ export function Ticks({
 }
 
 function describe(day: string, cell: Cell | undefined) {
-  if (!cell) return `${day}: no collected evidence`;
+  if (!cell) return `${day}: No observation`;
   const ran = cell.passed + cell.failed + cell.other + cell.running;
   if (!ran)
     return cell.stalled
       ? `${day}: ${cell.stalled} requested, none ran`
       : cell.skipped
         ? `${day}: ${cell.skipped} skipped`
-        : `${day}: no collected evidence`;
-  return `${day}: ${cell.passed} passed, ${cell.failed} failed of ${ran} runs`;
+        : `${day}: No observation`;
+  return `${day}: ${cell.passed} passed, ${cell.failed} failed of ${ran} runs${cell.running ? `, ${cell.running} running` : ""}${cell.other ? `, ${cell.other} other results` : ""}`;
+}
+
+function allResultsPassed(cell: Cell) {
+  return cell.passed > 0 &&
+    cell.failed + cell.other + cell.stalled + cell.skipped + cell.running === 0;
+}
+
+function ActivitySummary({ cell }: { cell: Cell }) {
+  if (cellState(cell) === "idle") return null;
+  return <dl className="up-run-summary up-tooltip-details">
+    <div className="up-tooltip-detail"><dt>Passed</dt><dd>{cell.passed}</dd></div>
+    <div className="up-tooltip-detail"><dt>Failed</dt><dd>{cell.failed}</dd></div>
+    <div className="up-tooltip-detail"><dt>Total runs</dt><dd>{cell.passed + cell.failed + cell.running + cell.other}</dd></div>
+    {cell.running > 0 && <div className="up-tooltip-detail"><dt>Running</dt><dd>{cell.running}</dd></div>}
+    {cell.other > 0 && <div className="up-tooltip-detail"><dt>Other results</dt><dd>{cell.other}</dd></div>}
+    {cell.skipped > 0 && <div className="up-tooltip-detail"><dt>Skipped</dt><dd>{cell.skipped}</dd></div>}
+    {cell.stalled > 0 && <div className="up-tooltip-detail"><dt>Requested, no runs</dt><dd>{cell.stalled}</dd></div>}
+  </dl>;
+}
+
+function ActivityNavigation({ to }: { to: string }) {
+  return <dl><dt>Activity</dt><dd><Link to={to}>View CI activity</Link></dd></dl>;
+}
+
+function UpstreamExplanation({ project, jobs, day }: { project: Project; jobs: Job[]; day: string }) {
+  const cell = sumCells(jobs, day);
+  if (allResultsPassed(cell)) return null;
+  const state = cellState(cell);
+  const observation = state === "idle" ? "No run collected for this date."
+    : state === "skip" ? "Skipped; no test verdict."
+    : state === "stall" ? "Requested; no run observed."
+    : state === "none" ? `${cell.running} running; ${cell.other} other results.`
+    : undefined;
+  return <CellExplanation observation={observation} missingObservation={state === "idle"} scope={jobs.map((job) => ({
+    repository: project.repository, source_id: `${project.id}-upstream`, workflow: job.workflow,
+    job: job.id, platform: job.os, target: job.target, date: day,
+  }))} />;
+}
+
+function hasRecentObservation(job: Job, days: readonly string[]) {
+  return days.some((day) => {
+    const cell = job.daily[day];
+    return cell && cell.passed + cell.failed + cell.other + cell.running + cell.skipped + cell.stalled > 0;
+  });
 }
 
 /* ---- home: one card per project ------------------------------------------------ */
@@ -258,10 +306,16 @@ function ProjectGrid({
   params: URLSearchParams;
   onNavigate: (next: URLSearchParams) => void;
 }) {
+  const days = observationDays(useUtcToday());
+  const projects = overview.projects.filter((project) =>
+    !project.coverage.complete || project.coverage.error || project.jobs.some((job) => hasRecentObservation(job, days)),
+  );
   return (
     <section aria-label="Upstream projects" className="up-home">
+      {!projects.length && <p>No upstream observations in the last 14 days.</p>}
       <div className="up-cards">
-        {overview.projects.map((project) => {
+        {projects.map((project) => {
+          const jobs = project.jobs.filter((job) => hasRecentObservation(job, days));
           return (
             <article
               key={project.id}
@@ -283,10 +337,9 @@ function ProjectGrid({
                 </h2>
                 <ProjectLabels project={project} />
               </div>
-              {!project.jobs.length && <p className="muted">
-                No conclusion about upstream support can be drawn from the configured coverage.
-              </p>}
-              {project.jobs.length > 0 && <ProjectActivity project={project} jobs={project.jobs} days={windowDays(overview, 14)} params={params} />}
+              {project.coverage.error ? <CollectionFailure error={project.coverage.error} />
+                : !project.coverage.complete && <p className="up-collection-status" role="status">Collection incomplete — oldest days may be missing</p>}
+              {jobs.length > 0 && <ProjectActivity project={project} jobs={jobs} days={days} params={params} />}
 
             </article>
           );
@@ -369,7 +422,7 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
         scale={dayScale} selected={selected} onPick={onPick} renderDay={renderDay} />)}</div>
       <OutcomeLegend label="Daily CI activity legend" className="calendar-legend" items={[
         { outcome: "pass", label: "Passed", mark: "bar" }, { outcome: "fail", label: "Failed", mark: "bar" },
-        { outcome: "pending", label: "Running / other", mark: "bar" }, { outcome: "not_run" }, { outcome: "skip" }, { outcome: "unreported", label: "No collected evidence" },
+        { outcome: "pending", label: "Running / other", mark: "bar" }, { outcome: "not_run" }, { outcome: "skip" }, { outcome: "unreported", label: "No observation" },
       ]} />
     </section>;
   }
@@ -385,6 +438,8 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
               {categories.map((category) => {
                 const cell = sumCells(jobs.filter((job) => job.category === category), day);
                 const state = cellState(cell), text = describe(day, cell);
+                const healthy = allResultsPassed(cell);
+                const activityHref = `?${query(params, { view: "ci", project: project.id, lens: null, stack: null, target: null, platform: null, day, activity: `cat:${category}` })}`;
                 return <td key={category} className={onPick ? "up-vertical-bar-cell" : "table-status"} data-outcome={activityOutcomes[state]}>
                   {onPick ? <Tooltip interactive label={text} triggerClassName="up-vertical-day-trigger" contentClassName="up-run-tooltip"
                     isOpen={selected?.key === `cat:${category}` && selected.day === day}
@@ -396,19 +451,23 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
                       {cell.other + cell.running > 0 && <span className="qualification-segment unknown" style={{ width: `${100 * (cell.other + cell.running) / scale}%` }} />}
                       {!totalRuns(cell) && <ActivityMark state={state} />}
                     </span>
-                  </Tooltip> : <Tooltip label={text} triggerClassName="up-tick"
-                    to={`?${query(params, { view: "ci", project: project.id, lens: null, stack: null, target: null, platform: null, day, activity: `cat:${category}` })}`}
-                    content={text}><ActivityMark state={state} /></Tooltip>}
+                  </Tooltip> : <Tooltip interactive hoverCard label={text} triggerClassName="up-tick"
+                    to={healthy ? activityHref : undefined}
+                    content={<TooltipContent heading={day} status={activityStates[state].label}>
+                      <ActivitySummary cell={cell} />
+                      <UpstreamExplanation project={project} jobs={jobs.filter((job) => job.category === category)} day={day} />
+                      <ActivityNavigation to={activityHref} />
+                    </TooltipContent>}><ActivityMark state={state} /></Tooltip>}
                 </td>;
               })}
             </tr>)}</tbody>
           </table>
         </div>
-      </EvidenceRegion>
       <OutcomeLegend label="Daily CI activity legend" className="calendar-legend" items={onPick ? [
         { outcome: "pass", label: "Passed", mark: "bar" }, { outcome: "fail", label: "Failed", mark: "bar" },
-        { outcome: "pending", label: "Running / other", mark: "bar" }, { outcome: "not_run" }, { outcome: "skip" }, { outcome: "unreported", label: "No collected evidence" },
+        { outcome: "pending", label: "Running / other", mark: "bar" }, { outcome: "not_run" }, { outcome: "skip" }, { outcome: "unreported", label: "No observation" },
       ] : (Object.keys(activityStates) as (keyof typeof activityStates)[]).map((state) => ({ outcome: activityOutcomes[state], label: activityStates[state].label }))} />
+      </EvidenceRegion>
     </section>;
   }
   return (
@@ -454,6 +513,8 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
                   const cell = sumCells(group, day);
                   const state = cellState(cell);
                   const text = describe(day, cell);
+                  const healthy = allResultsPassed(cell);
+                  const activityHref = `?${query(params, { view: "ci", project: project.id, lens: null, stack: null, target: null, platform: null, day, activity: `cat:${category}` })}`;
                   return (
                     <td key={day} data-outcome={activityOutcomes[state]} className={`${onPick ? "up-daily-cell" : "table-status"}${isCalendarMonthBoundary(last14, index) ? " month-boundary" : ""}`}>
                       {onPick ? (
@@ -473,9 +534,13 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
                           </span>
                         </Tooltip>
                       ) : (
-                        <Tooltip side floating label={text} triggerClassName="up-tick"
-                          to={`?${query(params, { view: "ci", project: project.id, lens: null, stack: null, target: null, platform: null, day, activity: `cat:${category}` })}`}
-                          content={<TooltipContent heading={day} status={activityStates[state].label}><span>{text}</span></TooltipContent>}>
+                        <Tooltip side floating interactive hoverCard label={text} triggerClassName="up-tick"
+                          to={healthy ? activityHref : undefined}
+                          content={<TooltipContent heading={day} status={activityStates[state].label}>
+                            <ActivitySummary cell={cell} />
+                            <UpstreamExplanation project={project} jobs={group} day={day} />
+                            <ActivityNavigation to={activityHref} />
+                          </TooltipContent>}>
                           <ActivityMark state={state} />
                         </Tooltip>
                       )}
@@ -488,16 +553,28 @@ function ProjectActivity({ project, jobs, days, params, onPick, selected, render
         </tbody>
       </table>
     </div>
-    </EvidenceRegion>
     <OutcomeLegend label="Daily CI activity legend" className="calendar-legend"
       items={onPick ? [
         { outcome: "pass", label: "Passed", mark: "bar" },
         { outcome: "fail", label: "Failed", mark: "bar" },
         { outcome: "pending", label: "Running / other", mark: "bar" },
         { outcome: "not_run" }, { outcome: "skip" },
-        { outcome: "unreported", label: "No collected evidence" },
+        { outcome: "unreported", label: "No observation" },
       ] : (Object.keys(activityStates) as (keyof typeof activityStates)[]).map((state) => ({ outcome: activityOutcomes[state], label: activityStates[state].label }))} />
+    </EvidenceRegion>
     </section>
+  );
+}
+
+function CollectionFailure({ error }: { error: string }) {
+  return (
+    <div className="notice error" role="alert" onClick={(event) => event.stopPropagation()}>
+      <p>Collection failed. The displayed results may be incomplete.</p>
+      <details>
+        <summary>Technical details</summary>
+        <p>{error}</p>
+      </details>
+    </div>
   );
 }
 
@@ -571,7 +648,8 @@ function ProjectPage({
   const requestedPlatform = params.get("platform");
   const platform = requestedPlatform && platforms.includes(requestedPlatform as "linux" | "windows") ? requestedPlatform : null;
   const jobs = scopedJobs.filter((job) => platform === null || job.os === platform);
-  const days14 = windowDays(overview, 14);
+  const days14 = observationDays(useUtcToday());
+  const calendarJobs = jobs.filter((job) => hasRecentObservation(job, days14));
   const allDays = windowDays(overview);
   const [runs, setRuns] = useState<{
     rows: Run[] | null;
@@ -707,15 +785,15 @@ function ProjectPage({
         <div className="up-activity-analysis">
           <section className="up-panel" aria-label="Daily activity">
             <h2>Daily activity <span className="muted">Branch {project.default_branch} · last 14 days · UTC</span></h2>
-            {jobs.length === 0 ? <p className="muted">No configured jobs match these filters.</p> : !jobs.some((job) => days14.some((day) => job.daily[day])) && <p className="muted">No collected runs on the default branch in the last 14 days.</p>}
-            <ProjectActivity project={project} jobs={jobs} days={days14} params={params}
+            {jobs.length === 0 ? <p className="muted">No configured jobs match these filters.</p> : !calendarJobs.length && <p className="muted">No collected runs on the default branch in the last 14 days.</p>}
+            <ProjectActivity project={project} jobs={calendarJobs} days={days14} params={params}
               selected={open} onPick={(category, day) => pick(`cat:${category}`, day, [])}
               renderDay={(category, day) => <DayPanel project={project}
                 jobs={jobs.filter((job) => job.category === category)} day={day}
                 runs={runs}
                 onClose={() => setOpen(null)} />} />
             {open?.key.startsWith("cat:") &&
-              (!days14.includes(open.day) || !jobs.some((job) => `cat:${job.category}` === open.key)) && (
+              (!days14.includes(open.day) || !calendarJobs.some((job) => `cat:${job.category}` === open.key)) && (
               <DayPanel project={project} jobs={jobs.filter((job) => `cat:${job.category}` === open.key)}
                 day={open.day} runs={runs}
                 onClose={() => setOpen(null)} />
@@ -763,8 +841,8 @@ function ProjectPage({
         </div>
       </div>
       <section className="up-panel up-jobs" aria-label="CI jobs">
-        <h2>CI jobs <span className="muted">{jobs.length} jobs · {days14.length} days · UTC</span></h2>
-        {vertical ? <div className="up-mobile-jobs">{jobs.map((job) => {
+        <h2>CI jobs <span className="muted">{calendarJobs.length} jobs · {days14.length} days · UTC</span></h2>
+        {vertical ? <div className="up-mobile-jobs">{calendarJobs.map((job) => {
           const key = `job:${job.id}`;
           const passed = days14.reduce((total, day) => total + (job.daily[day]?.passed ?? 0), 0);
           const failed = days14.reduce((total, day) => total + (job.daily[day]?.failed ?? 0), 0);
@@ -802,7 +880,7 @@ function ProjectPage({
               <tr>{days14.map((day, index) => <th key={day} scope="col" aria-label={`${day} UTC`}
                 className={isCalendarMonthBoundary(days14, index) ? "month-boundary" : undefined}><time dateTime={day}>{Number(day.slice(8))}</time></th>)}</tr>
             </thead>
-            <tbody>{jobs.map((job) => {
+            <tbody>{calendarJobs.map((job) => {
               const key = `job:${job.id}`;
               const passed = days14.reduce((total, day) => total + (job.daily[day]?.passed ?? 0), 0);
               const failed = days14.reduce((total, day) => total + (job.daily[day]?.failed ?? 0), 0);
@@ -847,9 +925,9 @@ function ProjectPage({
         </EvidenceRegion>}
         <OutcomeLegend label="CI job outcomes" className="calendar-legend" items={[
           { outcome: "pass" }, { outcome: "fail" }, { outcome: "skip" },
-          { outcome: "not_run" }, { outcome: "unreported", label: "No collected evidence" }, { outcome: "pending" },
+          { outcome: "not_run" }, { outcome: "unreported", label: "No observation" }, { outcome: "pending" },
         ]} />
-        {open?.key.startsWith("job:") && !days14.includes(open.day) && jobs.some((job) => `job:${job.id}` === open.key) &&
+        {open?.key.startsWith("job:") && (!days14.includes(open.day) || !calendarJobs.some((job) => `job:${job.id}` === open.key)) && jobs.some((job) => `job:${job.id}` === open.key) &&
           <DayPanel project={project} jobs={jobs.filter((job) => `job:${job.id}` === open.key)} day={open.day}
             runs={runs} onClose={() => setOpen(null)} />}
       </section>
@@ -875,14 +953,14 @@ const runResults = {
   failed: { outcome: "fail", label: "Failed" },
   skipped: { outcome: "skip", label: "Skipped" },
   stalled: { outcome: "not_run", label: "Requested, no runs" },
-  running: { outcome: "pending", label: "Running" },
+  running: { outcome: "running", label: "Running" },
   other: { outcome: "pending", label: "Other result" },
 } as const;
 
 function RunResult({ state, conclusion }: { state: Run["state"]; conclusion?: string | null }) {
   const labels: Record<string, string> = { cancelled: "Cancelled", timed_out: "Timed out", neutral: "Neutral", action_required: "Action required", stale: "Stale" };
   const result = runResults[state];
-  return <><BuildOutcomeIcon outcome={result.outcome} />{state === "other" ? labels[conclusion ?? ""] ?? result.label : result.label}</>;
+  return <><BuildOutcomeIcon outcome={conclusion === "cancelled" ? "cancelled" : result.outcome} />{state === "other" ? labels[conclusion ?? ""] ?? result.label : result.label}</>;
 }
 
 function LatestJobDetails({ job }: { job: Job }) {
@@ -934,6 +1012,7 @@ function DayPanel({
           {cell.running > 0 && <div className="up-tooltip-detail"><dt>Running</dt><dd>{cell.running}</dd></div>}
           {cell.other > 0 && <div className="up-tooltip-detail"><dt>Other results</dt><dd>{cell.other}</dd></div>}
         </dl>
+        <UpstreamExplanation project={project} jobs={jobs} day={day} />
       {runs.error ? (
         <p className="bad">{runs.error}</p>
       ) : !runs.rows ? (
@@ -964,15 +1043,7 @@ function DayPanel({
             </li>
           ))}
         </ul></div>
-      ) : (
-        <p className="muted">
-          {cell.skipped && !cell.stalled
-            ? "Skipped by the job's own condition."
-            : cell.stalled
-              ? "Requested, and no machine took it."
-              : "No collected evidence for this day."}
-        </p>
-      )}
+      ) : cell.passed + cell.failed > 0 ? <p className="muted">No run details collected.</p> : null}
       </TooltipContent>
     </div>
   );

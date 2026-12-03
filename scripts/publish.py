@@ -12,6 +12,8 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 if __package__:
+    from .diagnosis import validate_cache
+    from .notifications import validate_document, validate_state
     from .execution_dataset import validate_execution_file
     from .dataset import (
         _load_previous,
@@ -19,9 +21,12 @@ if __package__:
         _validate_comparison,
         _systems_for,
     )
-    from .sync import load_last_success
+    from .sync import load_last_success, retain_attempts
+    from .findings import collection_findings
     from .upstream import validate_upstream_dataset
 else:
+    from diagnosis import validate_cache
+    from notifications import validate_document, validate_state
     from execution_dataset import validate_execution_file
     from dataset import (
         _load_previous,
@@ -29,7 +34,8 @@ else:
         _validate_comparison,
         _systems_for,
     )
-    from sync import load_last_success
+    from sync import load_last_success, retain_attempts
+    from findings import collection_findings
     from upstream import validate_upstream_dataset
 
 
@@ -150,6 +156,19 @@ def manifest(root, allow_legacy=False):
             from conformance import validate_dataset
         validate_dataset(root, check_live_pointer=False)
     paths = {"index.json"}
+    if "notifications" in index:
+        if index["notifications"] != "notifications.json":
+            raise ValueError("invalid notifications path")
+        validate_document(read_json(checked(root, "notifications.json")))
+        paths.add("notifications.json")
+    for filename, validate in (
+        ("notifications.json", validate_document),
+        ("notification-state.json", validate_state),
+        ("diagnosis-cache.json", validate_cache),
+    ):
+        if (root / filename).exists():
+            validate(read_json(checked(root, filename)))
+            paths.add(filename)
     if "release_inventory" in index:
         paths.add(index["release_inventory"])
     for item in index["versions"]:
@@ -487,9 +506,16 @@ def publish(
                 ],
             }
 
+        handled_failure = False
         try:
             sync = valid_sync(dataset)
-            if collection_result != "success" and (
+            if prior_sync and datetime.fromisoformat(
+                sync["attempted_at"].replace("Z", "+00:00")
+            ) < datetime.fromisoformat(
+                prior_sync["attempted_at"].replace("Z", "+00:00")
+            ):
+                raise ValueError("stale sync attempt predates the published status")
+            if (collection_result != "success" or sync["status"] == "failed") and (
                 sync["status"] != "failed"
                 or (
                     prior_sync
@@ -502,14 +528,9 @@ def publish(
                 )
             ):
                 raise ValueError("fresh failure metadata unavailable")
-            if prior_sync and datetime.fromisoformat(
-                sync["attempted_at"].replace("Z", "+00:00")
-            ) < datetime.fromisoformat(
-                prior_sync["attempted_at"].replace("Z", "+00:00")
-            ):
-                raise ValueError("stale sync attempt predates the published status")
             if sync["status"] == "failed":
                 sync = {**sync, "last_successful_at": last_success}
+                handled_failure = collection_result == "success"
         except (ValueError, KeyError, TypeError, OSError) as error:
             if collection_result != "success":
                 error = f"collection job {collection_result}; fresh failure metadata unavailable: {error}"
@@ -523,9 +544,42 @@ def publish(
             except (ValueError, KeyError, TypeError, OSError) as error:
                 success = False
                 sync = failure(error)
+        sync = retain_attempts(sync, prior_sync)
+
+        def live_findings(index_path):
+            try:
+                catalog = read_json(index_path).get("sources", [])
+            except (ValueError, OSError, AttributeError):
+                catalog = []
+            return collection_findings(sync, catalog if isinstance(catalog, list) else [])
+
+        findings = live_findings(
+            dataset / "index.json" if success else root / "data/index.json"
+        )
         if success:
             git(root, "switch", "-c", "dashboard-data")
             data_root = root / "data"
+            live_notifications = {}
+            for filename, validate in (
+                ("notifications.json", validate_document),
+                ("notification-state.json", validate_state),
+                ("diagnosis-cache.json", validate_cache),
+            ):
+                if (data_root / filename).exists():
+                    try:
+                        live_notifications[filename] = validate(
+                            read_json(checked(data_root, filename))
+                        )
+                    except (ValueError, TypeError, KeyError, OSError):
+                        print(
+                            f"Invalid notification sidecar {filename}; "
+                            "producer publication continues, notification recovery required.",
+                            file=sys.stderr,
+                        )
+                        if filename != "diagnosis-cache.json":
+                            live_notifications["notification-state.json"] = {
+                                "schema_version": 1, "incidents": {}, "blocked": True,
+                            }
             if data_root.exists():
                 if not data_root.is_dir():
                     raise ValueError("unsafe data directory")
@@ -535,11 +589,15 @@ def publish(
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if relative == "index.json":
                     index = read_json(dataset / relative)
+                    index["sync"] = sync
+                    index["findings"] = findings
                     for source in index.get("sources", []):
                         source.pop("snapshot", None)
                     write(target, index)
                 else:
                     shutil.copyfile(checked(dataset, relative), target)
+            for filename, document in live_notifications.items():
+                write(data_root / filename, document)
             write(data_root / "sync.json", {"schema_version": 1, "sync": sync})
             git(root, "add", "-f", "-A", "--", "data")
             git(root, "commit", "--allow-empty", "-qm", "Stage dashboard data")
@@ -556,7 +614,12 @@ def publish(
             "data_commit": prior["data_commit"],
             "index_url": prior["index_url"],
             "sync": sync,
+            "findings": findings,
         }
+        if (root / "data/notifications.json").is_file():
+            latest["notifications_url"] = (
+                f"https://raw.githubusercontent.com/{repository}/main/data/notifications.json"
+            )
         if (root / "data/sync.json").is_symlink():
             raise ValueError("unsafe sync status file")
         write(root / "data/latest.json", latest)
@@ -582,7 +645,8 @@ def publish(
             resolved,
             f"HEAD:{ref}",
         )
-        return success
+        # A recorded acquisition failure is a published result, not a CI defect.
+        return success or handled_failure
     finally:
         tmp.cleanup()
 

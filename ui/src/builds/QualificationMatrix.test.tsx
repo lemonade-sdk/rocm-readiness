@@ -135,3 +135,39 @@ it("does not reuse compact not-applicable labels for skipped or failed report ou
   expect(screen.getByRole("button", { name: "T1.1 · Collector hardware explanation" })).toBeInTheDocument();
   expect(screen.getByLabelText("Tier 1 · Skipped")).toBeInTheDocument();
 });
+
+it("dates an archive an earlier run published by its release upload", () => {
+  const build = buildFixture({ published: false, already_published: true, on_release: true, uploaded_at: "2026-12-02T15:45:09Z", report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={build} openPackage fetcher={vi.fn()} />);
+  const popup = screen.getByRole("dialog");
+  expect(within(popup).getByText("Publication", { selector: "dt" }).nextElementSibling).toHaveTextContent("Published Dec 2, 15:45 UTC");
+  expect(screen.queryByText(/earlier run/)).not.toBeInTheDocument();
+});
+
+it("reports a shipped archive its release no longer holds", () => {
+  const build = buildFixture({ published: true, on_release: false, uploaded_at: null });
+  render(<QualificationMatrix builds={[build]} selected={build} openPackage fetcher={vi.fn()} />);
+  const popup = screen.getByRole("dialog");
+  expect(within(popup).getByText("Publication", { selector: "dt" }).nextElementSibling).toHaveTextContent("Missing from release");
+});
+
+it("shows the release upload in phone package details without duplicating it on the card", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const build = buildFixture({ published: false, already_published: true, on_release: true, uploaded_at: "2026-12-02T15:45:09Z", report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  const card = screen.getByRole("article", { name: `${build.tag} · Linux` });
+  expect(card).not.toHaveTextContent("Published Dec 2, 15:45 UTC");
+  fireEvent.click(within(card).getByRole("button", { name: `Package details for ${build.tag}` }));
+  const details = within(card).getByRole("region", { name: `Package details for ${build.tag}` });
+  expect(within(details).getByText("Publication", { selector: "dt" }).nextElementSibling).toHaveTextContent("Published Dec 2, 15:45 UTC");
+});
+
+it("shows unreported publication in phone package details", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const build = buildFixture({ published: null, already_published: true, report_url: undefined });
+  render(<QualificationMatrix builds={[build]} selected={null} fetcher={vi.fn()} />);
+  const card = screen.getByRole("article", { name: `${build.tag} · Linux` });
+  fireEvent.click(within(card).getByRole("button", { name: `Package details for ${build.tag}` }));
+  const details = within(card).getByRole("region", { name: `Package details for ${build.tag}` });
+  expect(within(details).getByText("Publication", { selector: "dt" }).nextElementSibling).toHaveTextContent("Unreported");
+});

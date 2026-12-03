@@ -4,7 +4,7 @@ This reader deliberately does not call the dataset writer or its selection helpe
 Diagnostics name the output file, JSON pointer and independent mapping evidence.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 import hashlib
 import math
@@ -25,6 +25,7 @@ if __package__:
     from .upstream import validate_upstream_dataset
     from .validation import PipelineValidationError
     from .qualification_outcomes import qualification_labels
+    from .findings import finding_errors
 else:
     from config import load_config
     from readiness import release_policy, select_releases
@@ -38,6 +39,7 @@ else:
     from upstream import validate_upstream_dataset
     from validation import PipelineValidationError
     from qualification_outcomes import qualification_labels
+    from findings import finding_errors
 
 RAW = re.compile(
     r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/([a-f0-9]{40})/[^?#]+"
@@ -317,6 +319,20 @@ def validate_dataset(
                 "index.json",
                 f"/sources/{pos}/latest_observation_at",
             )
+        if "last_check" in source:
+            check = source["last_check"]
+            _check(
+                isinstance(check, dict)
+                and {"status", "checked_at"} <= set(check)
+                <= {"status", "checked_at", "run_url", "upstream_sha", "tag"}
+                and check["status"] in ("built", "unchanged")
+                and all(isinstance(value, str) for value in check.values()),
+                "index.json",
+                f"/sources/{pos}/last_check",
+                "expected the producer's latest check status",
+                key,
+            )
+            _time(check["checked_at"], "index.json", f"/sources/{pos}/last_check/checked_at")
         if "include_forks" in source:
             _check(
                 isinstance(source["include_forks"], list)
@@ -621,11 +637,21 @@ def validate_dataset(
     needs_execution = (
         require_execution_evidence
         and config is not None
-        and any(s.get("execution_details") for s in config["sources"])
+        and any(
+            s.get("execution_details") and source_map[s["id"]]["status"] != "awaiting_data"
+            for s in config["sources"]
+        )
     )
     if needs_execution or (root / "provenance/executions.json").exists():
         raw_execution = read("provenance/executions.json")
         package_execution = read("provenance/packages.json")
+        _check(
+            package_execution.get("unavailable_benchmarks", []) == [
+                entry for source in sources for entry in source.get("unavailable_benchmarks", [])
+            ],
+            "provenance/packages.json", "/unavailable_benchmarks",
+            "unavailable execution evidence must match published source diagnostics",
+        )
     version_names = [row.get("rocm_version") for row in versions]
     policy = index.get("readiness")
     configured_policy = config.get("readiness") if config is not None else None
@@ -754,7 +780,7 @@ def validate_dataset(
     if raw_execution is not None:
         try:
             expected_execution_versions = validate_execution_completeness(
-                [], raw_execution, package_execution, None
+                [], raw_execution, package_execution, None, generated_at=index["generated_at"]
             )
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             _fail("index.json", "/versions", str(error))
@@ -836,6 +862,7 @@ def validate_dataset(
         )
         history = sequence(overview.get("history"), overview_path, "/history")
         builds, months = [], []
+        build_days = set()
         for hpos, chunk_entry in enumerate(history):
             month = chunk_entry.get("month")
             _check(
@@ -901,6 +928,7 @@ def validate_dataset(
                     row["source_id"],
                 )
                 instant = _time(row.get("generated_at"), path, ptr + "/generated_at")
+                build_days.add(instant.astimezone(timezone.utc).date().isoformat())
                 _check(
                     instant.strftime("%Y-%m") == month,
                     path,
@@ -1088,6 +1116,13 @@ def validate_dataset(
             f"/versions/{vpos}/build_count",
             f"count must equal {len(builds)} retained identities in {overview_path} history",
         )
+        if "build_days" in entry:
+            _check(
+                entry["build_days"] == sorted(build_days),
+                "index.json",
+                f"/versions/{vpos}/build_days",
+                "build days must match the unique UTC production dates in retained history",
+            )
         if "release_inventory" in index:
             release = entry["release"]
             for archive in release["archives"]:
@@ -1437,6 +1472,7 @@ def validate_dataset(
                         read("provenance/executions.json"),
                         read("provenance/packages.json"),
                         version,
+                        generated_at=index["generated_at"],
                     )
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 _fail(epath, "/attempts", str(error))
@@ -1474,7 +1510,7 @@ def validate_dataset(
         elif raw_execution is not None:
             try:
                 validate_execution_completeness(
-                    [], raw_execution, package_execution, version
+                    [], raw_execution, package_execution, version, generated_at=index["generated_at"]
                 )
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 _fail(overview_path, "/execution", str(error))
@@ -1695,11 +1731,13 @@ def validate_dataset(
     def sync(value, path, prefix="/sync"):
         _check(
             isinstance(value, dict)
-            and set(value)
-            == {"attempted_at", "status", "last_successful_at", "errors"},
+            and set(value) in (
+                {"attempted_at", "status", "last_successful_at", "errors"},
+                {"attempted_at", "status", "last_successful_at", "errors", "attempts"},
+            ),
             path,
             prefix,
-            "sync requires exact attempt/status/last-success/errors fields",
+            "sync requires attempt/status/last-success/errors and optional attempts",
         )
         _time(value["attempted_at"], path, prefix + "/attempted_at")
         if value["last_successful_at"] is not None:
@@ -1713,7 +1751,8 @@ def validate_dataset(
         errors = sequence(value["errors"], path, prefix + "/errors")
         _check(
             all(
-                set(err) == {"source_id", "record", "field", "reason"}
+                isinstance(err, dict)
+                and set(err) == {"source_id", "record", "field", "reason"}
                 and all(isinstance(x, str) for x in err.values())
                 for err in errors
             ),
@@ -1728,6 +1767,23 @@ def validate_dataset(
                 prefix,
                 "successful attempts have no errors and set last_successful_at to attempted_at",
             )
+        if "attempts" in value:
+            for i, attempt in enumerate(sequence(value["attempts"], path, prefix + "/attempts")):
+                location = f"{prefix}/attempts/{i}"
+                _check(
+                    isinstance(attempt, dict)
+                    and set(attempt) == {"attempted_at", "status", "errors"},
+                    path, location, "attempt requires timestamp/status/errors",
+                )
+                sync({
+                    **attempt,
+                    "last_successful_at": attempt["attempted_at"] if attempt["status"] == "success" else None,
+                }, path, location)
+                _check(
+                    datetime.fromisoformat(attempt["attempted_at"].replace("Z", "+00:00"))
+                    <= datetime.fromisoformat(value["attempted_at"].replace("Z", "+00:00")),
+                    path, location, "recorded attempt cannot follow latest attempt",
+                )
 
     if "sync" in index:
         sync(index["sync"], "index.json")
@@ -1750,6 +1806,12 @@ def validate_dataset(
             "/sync/last_successful_at",
             "live status must retain the successful dataset timestamp",
         )
+    def findings(value, path):
+        for pointer, reason in finding_errors(value):
+            _fail(path, "/findings" + pointer, reason)
+
+    if "findings" in index:
+        findings(index["findings"], "index.json")
     if "upstream" in index:
         paths.update(validate_upstream_dataset(root, index["upstream"]))
     if check_live_pointer and (root / "latest.json").exists():
@@ -1782,6 +1844,8 @@ def validate_dataset(
             "published live pointer must include attempt status",
         )
         sync(latest["sync"], "latest.json")
+        if "findings" in latest:
+            findings(latest["findings"], "latest.json")
         _check(
             live_sync is None or latest["sync"] == live_sync,
             "latest.json",

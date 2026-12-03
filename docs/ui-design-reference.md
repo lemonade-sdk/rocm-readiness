@@ -72,12 +72,16 @@ neutral tint, and retain the existing status foregrounds in both themes.
   headings and subordinate build metadata. Put the check legend beneath each
   build/family group's platform cards, with clear spacing between groups.
 - Collapse the navigation rail below 1280 CSS pixels, regardless of height or
-  orientation. The header Navigation button reveals the same workspace/view
-  hierarchy above the content. Use nested lists with modest indentation:
+  orientation. The header Navigation button opens a left-anchored dropdown over
+  the current page; opening it does not move the content. Constrain it to the
+  viewport and allow its contents to scroll in short viewports. Use nested lists
+  with modest indentation and no vertical tree lines:
   workspace → Overview → Build Qualification → Performance, and Upstream health
   → Overview → CI Activity. Keep touch rows at least 44 CSS pixels high. Selection
   closes navigation, including selecting the current page. Escape closes it and
-  returns focus to the Navigation button.
+  returns focus to the Navigation button. Clicking or tapping outside the dropdown
+  also closes it without interrupting the target's action or moving focus back
+  to the Navigation button.
   At 1280 CSS pixels and above, retain the sidebar.
   Keep tables above the independent 640 CSS-pixel phone breakpoint.
 - Check light/dark themes at 320/390/430 phone widths, 768/834/1024 portrait tablet
@@ -85,6 +89,11 @@ neutral tint, and retain the existing status foregrounds in both themes.
   text wrapping, URL-restored evidence and resizing as well as visual fit.
 
 ### Shared layout conventions
+
+Overview engine and project groups have 2rem of space on each side of their
+shared divider, including below calendar legends. ROCm version groups use a
+larger 2.5rem separation and a matching divider. Use the shared line color in
+both themes, with no trailing divider after the final group.
 
 Link arrows come from CSS with a subdued opacity. Do not append arrow glyphs to
 link text or add duplicate arrow elements. External links use the shared external
@@ -159,7 +168,9 @@ view. Keep the heading prominent and retain all attempt, success and error detai
   text beside it. Keep headings and table labels available to assistive tools.
 - End the default ROCm Readiness calendars on the current UTC date, even
   when there are no builds that day. Mark today's date with stronger neutral type.
-  Build Qualification also opens historical windows through paging or a date link.
+  Build Qualification uses the same current 14 UTC dates. Date links narrow that
+  window; historical paging controls are omitted. Keep GPU-family names and their
+  performance controls together on one line in a sufficiently wide column.
 - Group consecutive UTC dates under a spanning month name. Show only the day
   number in each column and carry a subtle divider through the month boundary.
   Apply this pattern to Readiness Overview and Upstream CI calendars. Preserve the full UTC date in the accessible labels.
@@ -183,7 +194,8 @@ view. Keep the heading prominent and retain all attempt, success and error detai
   to its outcome block.
   Use Floating UI for anchored tooltips and interactive package popups, with an
   arrow to the trigger, viewport-aware positioning, keyboard and touch access,
-  Escape and outside dismissal, and a visible close control for interactive panels.
+  and Escape and outside dismissal. Desktop tooltips have no close control.
+  Put navigation links and supplementary facts in labeled detail rows, not below the table.
   Table evidence popups open to the right and flip left when space requires it;
   keep them beside the row so readers can scan vertically between triggers.
   Keep the tooltip open while the pointer or keyboard focus is within its trigger
@@ -205,6 +217,16 @@ view. Keep the heading prominent and retain all attempt, success and error detai
   hardware and timestamp context and link to that exact observation.
   Windows/Linux toggles can show either platform or paired bars. Gray out
   unmeasured platforms with an Unavailable hover label. Keep VRAM out of this preview.
+  On mobile, stack models and metric groups vertically with full-width horizontal
+  graph tracks. Keep Windows and Linux bars together under each metric, identify
+  each bar with its OS icon, and retain values and independent metric scales.
+  Separate the performance trigger from adjacent evidence controls with spacing
+  only. Performance controls must not have a left selection stripe or vertical
+  divider. Retain their disclosure chevron, reflecting the expanded state,
+  accessible name, and keyboard focus indicator.
+  Performance and Evidence & configuration disclosures have independent expanded
+  states. Opening or closing either must not change the other's chevron or panel;
+  the evidence control may still reflect and collapse qualification check details.
   Show the same matched-performance glyph on qualification build/family labels,
   and selected build headings. Only verified package matches
   establish the indicator. Pair OS packages only within the same qualification
@@ -247,7 +269,14 @@ Do not use rounded project containers or generic View details controls. Project
 headings are neutral primary-text links to that project's CI Activity page; do not
 repeat navigation beneath the calendar. Keep repository/fork information and
 collection notices in CI Activity. Overview keeps aligned project metrics and
-clickable daily activity, retaining unknown/incomplete evidence semantics. CI Activity reuses Build Qualification's grouped filter controls and selected
+clickable daily activity, retaining unknown/incomplete evidence semantics. Summary
+groups and calendar rows require a source observation within today and the prior
+13 UTC dates. Hide inactive readiness versions, engines, channels and platforms,
+and inactive upstream projects and job rows. Unsuccessful observations count as
+data. Retain visible project-specific collection/history errors even without
+recent observations; an upstream collection failure may therefore remain on Overview. Retained detail
+links and project-wide collection metrics keep their existing scope.
+CI Activity reuses Build Qualification's grouped filter controls and selected
 states: Project, Platform, Stack, and Target. Stack and Target are independent inclusive
 toggle groups: all included values use the filled selected state, without an
 Everything AMD control. Retain at least one value per group and keep both groups
@@ -257,7 +286,8 @@ switching sidebar pages. Overview day links open the exact UTC date and category
 in CI Activity; retain that selection in the URL through reload and browser history. Keep
 legacy project-only URLs working. List source repositories directly in the compact project summary, without a
 repository disclosure or breadcrumb. Show incomplete collection as quiet project
-metadata while retaining collection failures as alerts. Keep Overview as the rate-band summary. CI Activity uses the same
+metadata while retaining project-specific collection failures as alerts. Keep
+Overview as the rate-band summary. CI Activity uses the same
 month groups, typography, table rules and scroll behavior, but uses Qualification trend’s stacked outcome bars for each
 category, with a common run-count scale. Show the total through bar height, with
 pass/failure segments proportional to their counts.
@@ -325,15 +355,14 @@ Project findings use neutral, low-contrast notices with a restrained alert symbo
 reserve failure colors for specific outcome evidence. Run tooltips use the shared
 structured header and body, with a date, outcome counts and grouped run/evidence
 links. Keep the selected day fixed: no previous/next controls inside tooltips.
-Follow [Decision 0001: Shared evidence tooltip format](design-decisions/0001-evidence-tooltips.md).
 Qualification check tooltips establish the default: compact headers, a consistent
 label column, left-aligned values and fine dividers beneath each detail row.
 Use shared `TooltipContent` formatting instead of page-specific alignment rules.
 Each CI run has a small job/time heading and explicit labeled result, log, failed
 step, commit and pull-request fields. Model performance explicitly uses the custom
 body format for comparison graphs while retaining the same tooltip shell.
-Use the shared popup close control, with a close button on standalone saved-day
-fallbacks. Match qualification evidence links with inherited text color, dotted
+Desktop popups close on pointer leave, Escape or an outside press; keep a close
+button only on phone evidence panels and standalone saved-day fallbacks. Match qualification evidence links with inherited text color, dotted
 underlines and a small external navigation mark.
 
 ## Shared outcome icons and legends
@@ -343,23 +372,30 @@ Use [the shared outcome registry](../ui/src/overview/outcomes.ts),
 [OutcomeLegend](../ui/src/overview/OutcomeLegend.tsx) for new evidence tables and
 charts. Do not introduce local glyph maps or handwritten legend markup. This
 applies to every project, including empty and partially collected projects.
+Render status symbols as the shared inline SVGs: a centered 24 × 24 viewBox,
+2.3-unit rounded strokes and a consistent 1rem display box. Circular outcomes
+share an 8-unit radius. Inherit the status color; keep each icon decorative
+with its accessible name supplied by the owning cell, control or legend.
 
 | Outcome | Glyph | Meaning |
 | --- | --- | --- |
 | Pass | ✓ | Recorded results passed |
 | Warn | ! | Recorded warning; explain its meaning in the evidence |
 | Fail | × | At least one recorded failure |
-| Skipped | – | The job/check was explicitly skipped |
+| Skipped | ↷ | The job/check was explicitly skipped; collected evidence, not absence |
 | Not applicable | ∕ | The check does not apply |
-| Unreported | ? | Evidence is unavailable or unreported |
+| No observation | — | No observation or qualification verdict was collected for this scope |
 | Requested, no runs | □ | A requested job never ran; not a failed execution |
-| Pending / undecided | ○ | Collected activity has no final pass/fail verdict |
+| Nonbinary result | ○ | Collected activity has no binary verdict; consult evidence, not necessarily pending |
+| Running | ◷ | An observed run has not completed |
+| Cancelled | ⊘ | The source explicitly recorded cancellation |
 
 Use the same compact wrapping legend layout beneath each related table or chart.
 Cell legends show the same tinted block and glyph as their cells; stacked-bar
 legends use matching outcome swatches. Keep skipped, unreported, pending and
-requested-but-unrun evidence neutral. Do not reuse the skipped dash for missing
-evidence, or the not-applicable slash for running jobs. Give icons accessible
+requested-but-unrun evidence neutral. The neutral em dash replaces both the former
+readiness “No data” text and upstream question mark. Skips use a distinct turn arrow;
+never reuse the not-applicable slash for running jobs. Give icons accessible
 labels through the cell, control or tooltip, and keep the legend labels visible.
 
 Domain labels may clarify what an outcome means, without changing its glyph or
@@ -367,8 +403,42 @@ color role. Package qualification uses the established check labels. Coverage
 uses “Observed” and “Not observed / unreported,” with unknown evidence remaining
 neutral. Upstream Overview retains explicitly labeled pass-rate bands; these are
 aggregates, not individual job verdicts. In the CI jobs table, any recorded
-failure renders Fail, while running/other undecided results render Pending.
+failure renders Fail; mixed running/other aggregates use the nonbinary symbol and
+explicit “Running / other recorded result” wording. Individual evidence distinguishes
+running, cancellation and other source conclusions.
 No project gets its own icon set, legend layout or tooltip format.
+
+Place a domain-specific legend directly below every overview calendar. Readiness
+labels refer to qualification; upstream bands refer to decided-run pass rates.
+No decided tests is unavailable, never 0% passing. Do not add impossible graph states.
+No-observation controls support hover, focus and touch through shared evidence
+surfaces. Put UTC date and track/job/platform in the heading and use the shared
+label/value grid for one concise Finding and its Evidence links. Keep refresh
+timestamps and technical source metadata out of this compact explanation.
+Observed state remains separate from assessment classification
+(expected/normal, explained abnormal, unexplained). Absence does not prove a daily
+schedule, retirement, hardware outage or hidden workflow condition.
+
+When a refresh fails, explain the missing update in the shared tooltip for an
+empty observation on the failed attempt’s UTC date. Use one Finding sentence to
+name the source that blocked publication and one Evidence row for its links.
+Do not add Dashboard update, Observation, Collected, attempt, Reason, measurement
+or software-build rows. That source can explain a gap in dashboard coverage across projects. A finding about
+a particular job still requires evidence for that job. Keep the top of the page
+clear and preserve recorded outcomes on days that have observations. When no
+specific cause is available, keep the Finding concise and explicit about the
+unavailable update; omit an Evidence row when no source links are available.
+
+Every Upstream Overview day outcome uses the same aligned Activity row with a
+“View CI activity” link to its exact project, category and date, including healthy
+and empty days. Desktop evidence closes when the pointer leaves the trigger and
+popup, or keyboard focus leaves them; retain Escape dismissal and omit a Close
+button. Phones use explicit inline disclosures, whose trigger closes the evidence.
+
+Only exact-scope persisted assessments supply causes and investigation URLs.
+Collection incompleteness must not be relabeled producer inactivity. Team-notified
+wording requires persisted GitHub `sent`; acceptance does not imply reading or
+acknowledgment. Show unavailable notification data honestly.
 
 Use the declarative heading **Failing steps on main** for the failure ranking.
 
@@ -388,6 +458,14 @@ and collection window, rather than using the present-tense “tests not running�
 
 Overview pages keep the calendars prominent: omit publication-summary lines beneath
 readiness calendars and per-project aggregate metric lines on Upstream Overview.
+Put incident notification status and its investigation link inside the matching
+status element's hover/focus/touch evidence; do not add a page-level incident panel.
+Keep healthy recorded outcomes unchanged and use the same evidence layout and
+activity navigation for every outcome. Findings show direct cause text
+without a confidence prefix. Use one Finding sentence and an
+Investigation row in the shared grid only for relevant abnormal results, without generic
+fallback copy or repeated footnotes. Missing titles use `YYYY-MM-DD · Platform`.
+Calendar markers have no link-like underline; preserve accessible names and focus.
 CI Activity retains detailed project metrics. Upstream status labels use plain text
 and a small square status marker, without pill backgrounds. DevLab detail triggers
 have no dotted underline; retain hover details and visible keyboard focus.

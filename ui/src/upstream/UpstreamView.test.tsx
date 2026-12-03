@@ -1,12 +1,16 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../App";
 import { fixtureFetch, indexUrl } from "../fixtures";
 import { cellState, keepJob, loadUpstream, type UpstreamOverview } from "./data";
 import { upstreamFetch, upstreamOverview } from "./fixtures";
 import { loadSession } from "../data";
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-10-29T12:00:00Z"));
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 it("expands phone daily evidence inside its own dated row", async () => {
   vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
@@ -39,6 +43,86 @@ function mount(entry = "/?track=upstream", fetcher = upstreamFetch()) {
   );
 }
 
+it("uses the shared label/value summary for a healthy upstream observation", async () => {
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  data.projects[0].jobs[0].daily["2026-10-27"].passed = 2;
+  data.projects[0].jobs[0].daily["2026-10-27"].failed = 0;
+  mount("/?track=upstream", upstreamFetch({
+    [new URL("upstream/overview.json", indexUrl).href]: data,
+  }));
+  const calendar = await screen.findByRole("region", { name: "llama.cpp activity calendar" });
+  const mark = within(calendar).getByLabelText("2026-10-27: 2 passed, 0 failed of 2 runs");
+  fireEvent.mouseEnter(mark);
+  const tooltip = await screen.findByRole("dialog");
+  expect(within(tooltip).getByText("2026-10-27", { exact: true })).toBeVisible();
+  expect(tooltip.querySelector(".up-run-summary")?.textContent).toBe("Passed2Failed0Total runs2");
+  expect(tooltip.querySelector(".cell-explanation")).toBeNull();
+  expect(within(tooltip).queryByText(/reason is not established|Snapshot collected|notification|Collected CI outcomes/)).not.toBeInTheDocument();
+  expect(mark).toHaveAttribute("href", expect.stringContaining("day=2026-10-27"));
+  expect(within(tooltip).getByText("Activity", { selector: "dt" })).toBeVisible();
+  expect(within(tooltip).getByRole("link", { name: "View CI activity" })).toHaveAttribute("href", expect.stringContaining("activity=cat%3Atests"));
+  expect(within(tooltip).queryByRole("button", { name: "Close popup" })).not.toBeInTheDocument();
+});
+
+it("keeps an idle overview day concise with an aligned activity link", async () => {
+  mount();
+  const calendar = await screen.findByRole("region", { name: "llama.cpp activity calendar" });
+  fireEvent.focus(within(calendar).getByRole("button", { name: "2026-10-26: No observation" }));
+  const popup = await screen.findByRole("dialog");
+  expect(popup.querySelector(".up-run-summary")).toBeNull();
+  expect(within(popup).getByText("Activity", { selector: "dt" })).toBeVisible();
+  const navigation = within(popup).getByRole("link", { name: "View CI activity" });
+  expect(navigation.closest("dd")).not.toBeNull();
+  expect(navigation).toHaveAttribute("href", expect.stringContaining("day=2026-10-26"));
+  expect(within(popup).queryByRole("button", { name: "Close popup" })).not.toBeInTheDocument();
+});
+
+it("opens a healthy phone day as inline evidence with the same activity link and dismissal", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  data.projects[0].jobs[0].daily["2026-10-27"].failed = 0;
+  mount("/?track=upstream", upstreamFetch({ [new URL("upstream/overview.json", indexUrl).href]: data }));
+  const calendar = await screen.findByRole("region", { name: "llama.cpp activity calendar" });
+  const trigger = within(calendar).getByRole("button", { name: "2026-10-27: 3 passed, 0 failed of 3 runs" });
+  fireEvent.click(trigger);
+  const evidence = screen.getByRole("region", { name: "2026-10-27: 3 passed, 0 failed of 3 runs" });
+  expect(within(evidence).getByText("Activity", { selector: "dt" })).toBeVisible();
+  expect(within(evidence).getByRole("link", { name: "View CI activity" })).toHaveAttribute("href", expect.stringContaining("day=2026-10-27"));
+  fireEvent.keyDown(evidence, { key: "Escape" });
+  expect(screen.queryByRole("region", { name: "2026-10-27: 3 passed, 0 failed of 3 runs" })).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+});
+
+it("shows structured outcome counts when no failure assessment is available", async () => {
+  mount();
+  const calendar = await screen.findByRole("region", { name: "llama.cpp activity calendar" });
+  fireEvent.focus(within(calendar).getByRole("button", { name: "2026-10-27: 3 passed, 1 failed of 4 runs" }));
+  const popup = await screen.findByRole("dialog");
+  const summary = popup.querySelector(".up-run-summary")!;
+  expect(summary).not.toBeNull();
+  expect(within(summary as HTMLElement).getAllByRole("term").map(item => item.textContent)).toEqual(["Passed", "Failed", "Total runs"]);
+  expect(within(summary as HTMLElement).getAllByRole("definition").map(item => item.textContent)).toEqual(["3", "1", "4"]);
+  expect(within(popup).queryByText("2026-10-27: 3 passed, 1 failed of 4 runs", { exact: true })).not.toBeInTheDocument();
+  expect(within(popup).getByRole("link", { name: "View CI activity" })).toHaveAttribute("href", expect.stringContaining("day=2026-10-27"));
+  expect(within(popup).getByText("Activity", { selector: "dt" })).toBeVisible();
+  expect(within(popup).queryByRole("button", { name: "Close popup" })).not.toBeInTheDocument();
+});
+
+it("retains non-verdict outcomes in the overview summary", async () => {
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  data.projects[0].jobs[0].daily["2026-10-27"] = {
+    passed: 3, failed: 1, running: 2, other: 1, skipped: 4, stalled: 5, slow: 0,
+  };
+  mount("/?track=upstream", upstreamFetch({ [new URL("upstream/overview.json", indexUrl).href]: data }));
+  const calendar = await screen.findByRole("region", { name: "llama.cpp activity calendar" });
+  fireEvent.focus(within(calendar).getByRole("button", { name: "2026-10-27: 3 passed, 1 failed of 7 runs, 2 running, 1 other results" }));
+  const popup = await screen.findByRole("dialog");
+  const summary = popup.querySelector(".up-run-summary")!;
+  expect(summary).not.toBeNull();
+  expect(within(summary as HTMLElement).getAllByRole("term").map(item => item.textContent)).toEqual(["Passed", "Failed", "Total runs", "Running", "Other results", "Skipped", "Requested, no runs"]);
+  expect(within(summary as HTMLElement).getAllByRole("definition").map(item => item.textContent)).toEqual(["3", "1", "7", "2", "1", "4", "5"]);
+});
+
 it("shows one card per project with its computed upstream badge", async () => {
   mount();
   const card = (
@@ -48,13 +132,7 @@ it("shows one card per project with its computed upstream badge", async () => {
   expect(await screen.findByRole("tooltip")).toHaveTextContent("gfx1201");
   expect(card.querySelector(".up-status-labels [title]")).toBeNull();
   fireEvent.keyDown(within(card).getByRole("button", { name: /^upstream$/ }), { key: "Escape" });
-  const vllm = screen
-    .getByRole("heading", { name: "vLLM" })
-    .closest("article")!;
-  expect(within(vllm).getByText("unconfigured")).toBeInTheDocument();
-  expect(
-    within(vllm).getByText("No conclusion about upstream support can be drawn from the configured coverage."),
-  ).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "vLLM" })).not.toBeInTheDocument();
   // Overview keeps the calendar prominent; metrics live in CI Activity.
   expect(screen.queryByRole("group", { name: "CI metrics" })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Upstream health" })).toHaveAttribute(
@@ -134,7 +212,7 @@ it("flags a platform that ships without an AMD hardware test", async () => {
   mount("/?track=upstream&project=llamacpp");
   const platforms = await screen.findByRole("region", { name: "Platforms" });
   const windows = within(platforms).getByRole("row", { name: /Windows/ });
-  expect(windows).toHaveTextContent("?");
+  expect(windows.querySelector('svg[data-outcome="unreported"]')).toHaveAttribute("aria-hidden", "true");
 });
 
 it("explains a dataset published before the upstream view existed", async () => {
@@ -320,8 +398,8 @@ it('does not describe uncollected runs as absent in incomplete project details',
   expect(screen.getByText(/No collected runs/)).toBeInTheDocument();
   expect(screen.getByText(/No collected failing-step details/)).toBeInTheDocument();
   const perDay = screen.getByRole('region', { name: 'Daily activity' });
-  fireEvent.click(within(perDay).getByRole('button', { name: /2026-10-27: no collected evidence/ }));
-  expect(await screen.findByText('No collected evidence for this day.')).toBeInTheDocument();
+  expect(within(perDay).queryByRole('button', { name: /2026-10-27: No observation/ })).not.toBeInTheDocument();
+  expect(screen.getByText(/Collection incomplete.*oldest days may be missing/)).toBeVisible();
   expect(screen.getByRole('table', { name: 'CI jobs' })).toBeInTheDocument();
   expect(screen.queryByText(/never ran/)).not.toBeInTheDocument();
 });
@@ -425,7 +503,8 @@ it("opens overview activity on the selected UTC day with platform filters", asyn
   mount();
   const card = (await screen.findByRole("heading", { name: "llama.cpp" })).closest("article")!;
   expect(screen.queryByText(/Upstream means a test/)).not.toBeInTheDocument();
-  fireEvent.click(within(card).getByRole("link", { name: "2026-10-27: 3 passed, 1 failed of 4 runs" }));
+  fireEvent.focus(within(card).getByRole("button", { name: "2026-10-27: 3 passed, 1 failed of 4 runs" }));
+  fireEvent.click(await screen.findByRole("link", { name: "View CI activity" }));
   expect(await screen.findByRole("region", { name: "Runs on 2026-10-27" })).toBeInTheDocument();
   const platforms = screen.getByRole("group", { name: "Platform" });
   expect(within(platforms).getByRole("button", { name: "Linux" })).toHaveAttribute("aria-pressed", "true");
@@ -481,8 +560,8 @@ it("shows exact daily pass and failure counts and opens run evidence in a popup"
   expect(await within(popup).findByRole("link", { name: "Job log at 10:00 UTC · failed" })).toBeInTheDocument();
   expect(within(popup).queryByRole("button", { name: "Previous day" })).not.toBeInTheDocument();
   expect(within(popup).queryByRole("button", { name: "Next day" })).not.toBeInTheDocument();
-  fireEvent.click(within(popup).getByRole("button", { name: "Close popup" }));
-  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  fireEvent.keyDown(document, { key: "Escape" });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 });
 
 it("keeps one daily failure visible even when more than 95 percent passed", async () => {
@@ -579,11 +658,11 @@ it.each(["llamacpp", "unsloth", "whispercpp"])("uses shared job outcomes and leg
   const table = await screen.findByRole("table", { name: "CI jobs" });
   const failure = within(table).getByRole("button", { name: "gpu-rocm · 2026-10-27: 19 passed, 1 failed of 20 runs" });
   expect(failure.closest("td")).toHaveAttribute("data-outcome", "fail");
-  expect(failure).toHaveTextContent("×");
+  expect(failure.querySelector('svg[data-outcome="fail"]')).toHaveAttribute("aria-hidden", "true");
   const skipped = within(table).getByRole("button", { name: "models-check vulkan-amd · 2026-10-28: 8 skipped" });
-  expect(skipped).toHaveTextContent("–");
+  expect(skipped.querySelector('svg[data-outcome="skip"]')).toHaveAttribute("aria-hidden", "true");
   const legend = screen.getByRole("list", { name: "CI job outcomes" });
-  expect(within(legend).getByText("Skipped").closest("li")).toHaveTextContent(/–.*Skipped/);
+  expect(within(legend).getByText("Skipped").closest("li")?.querySelector('svg[data-outcome="skip"]')).toBeInTheDocument();
 });
 
 it("formats CI job metadata as labeled qualification-style details", async () => {
@@ -721,16 +800,13 @@ it("explains upstream filter scopes and shows OS icons", async () => {
   expect(screen.queryByRole("button", { name: "About Platform" })).not.toBeInTheDocument();
 });
 
-for (const [start, end, shortMonth, fullMonth] of [
-  ["2026-10-31", "2026-11-13", "Oct", "October 2026"],
-  ["2026-10-19", "2026-11-01", "Nov", "November 2026"],
+for (const [today, shortMonth, fullMonth] of [
+  ["2026-11-13", "Oct", "October 2026"],
+  ["2026-11-01", "Nov", "November 2026"],
 ]) {
   it(`abbreviates a one-day month group (${shortMonth}) in both CI calendars`, async () => {
-    mount("/?track=upstream&view=ci&project=llamacpp", upstreamFetch({
-      [new URL("upstream/overview.json", indexUrl).href]: {
-        ...upstreamOverview, window: { start, end, days: 14 },
-      },
-    }));
+    vi.setSystemTime(new Date(`${today}T12:00:00Z`));
+    mount("/?track=upstream&view=ci&project=llamacpp", upstreamFetch());
     await screen.findByRole("heading", { name: "llama.cpp", level: 2 });
     const headings = screen.getAllByRole("columnheader", { name: fullMonth });
     expect(headings).toHaveLength(2);
@@ -744,3 +820,45 @@ for (const [start, end, shortMonth, fullMonth] of [
     }
   });
 }
+
+it("hides stale and empty projects but retains incomplete collection notices", async () => {
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  const template = data.projects[0];
+  data.projects = [
+    { ...template, id: "stale", label: "Stale project", jobs: template.jobs.map(job => ({ ...job, daily: { "2026-10-15": { passed: 1, failed: 0, other: 0, running: 0, skipped: 0, stalled: 0, slow: 0 } } })) },
+    { ...template, id: "failed-collection", label: "Collection problem", jobs: [], coverage: { complete: false, error: "API unavailable" } },
+    { ...template, id: "active", label: "Active project" },
+  ];
+  mount("/?track=upstream", upstreamFetch({ [new URL("upstream/overview.json", indexUrl).href]: data }));
+  await screen.findByRole("heading", { name: "Active project" });
+  expect(screen.queryByRole("heading", { name: "Stale project" })).not.toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Collection problem" })).toBeVisible();
+  expect(screen.getByText("Collection failed. The displayed results may be incomplete.")).toBeVisible();
+  fireEvent.click(screen.getByText("Technical details"));
+  expect(screen.getByText("API unavailable")).toBeVisible();
+});
+
+it("filters CI job rows by positive observations across the current UTC cutoff", async () => {
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  const template = data.projects[0].jobs[0];
+  const empty = { passed: 0, failed: 0, other: 0, running: 0, skipped: 0, stalled: 0, slow: 0 };
+  data.projects[0].jobs = [
+    ...(["passed", "failed", "other", "running", "skipped", "stalled"] as const).map(state => ({ ...template, id: state, label: state, daily: { "2026-10-16": { ...empty, [state]: 1 } } })),
+    { ...template, id: "stale", label: "Stale job", daily: { "2026-10-15": { ...empty, passed: 1 } } },
+    { ...template, id: "future", label: "Future job", daily: { "2026-10-30": { ...empty, passed: 1 } } },
+    { ...template, id: "zero", label: "Zero job", daily: { "2026-10-29": { ...empty, slow: 1 } } },
+  ];
+  mount("/?track=upstream&view=ci&project=llamacpp", upstreamFetch({ [new URL("upstream/overview.json", indexUrl).href]: data }));
+  const table = await screen.findByRole("table", { name: "CI jobs" });
+  for (const state of ["passed", "failed", "other", "running", "skipped", "stalled"]) expect(within(table).getByRole("button", { name: state })).toBeVisible();
+  for (const label of ["Stale job", "Future job", "Zero job"]) expect(within(table).queryByText(label)).not.toBeInTheDocument();
+});
+
+it("uses today's window instead of the collection date for upstream visibility", async () => {
+  const data = structuredClone(upstreamOverview) as UpstreamOverview;
+  data.projects = [data.projects[0]];
+  data.projects[0].jobs = [{ ...data.projects[0].jobs[0], daily: { "2026-10-15": { passed: 1, failed: 0, other: 0, running: 0, skipped: 0, stalled: 0, slow: 0 } } }];
+  mount("/?track=upstream", upstreamFetch({ [new URL("upstream/overview.json", indexUrl).href]: data }));
+  expect(await screen.findByText("No upstream observations in the last 14 days.")).toBeVisible();
+  expect(screen.queryByRole("heading", { name: "llama.cpp" })).not.toBeInTheDocument();
+});

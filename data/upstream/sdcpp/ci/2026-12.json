@@ -1184,6 +1184,58 @@
         "verdict": "no_result",
         "check_url": null
       }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "47365904205",
+      "job_id": "145155480649",
+      "attempt": 1,
+      "day": "2026-12-04",
+      "created_at": "2026-12-04T15:32:14Z",
+      "completed_at": null,
+      "event": "push",
+      "ref": "master",
+      "sha": "f02c9ba96fed13c56401bee13ef59dc37a47dd88",
+      "status": "queued",
+      "conclusion": null,
+      "state": "stalled",
+      "failed_step": null,
+      "queue_seconds": null,
+      "runner": null,
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/47365904205/job/145155480649",
+      "pr": {
+        "number": 2518,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2518",
+        "author": "jasperblues",
+        "verdict": "passed",
+        "check_url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/47357566385/job/145126068378"
+      }
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "47365904205",
+      "job_id": "145155481256",
+      "attempt": 1,
+      "day": "2026-12-04",
+      "created_at": "2026-12-04T15:32:14Z",
+      "completed_at": null,
+      "event": "push",
+      "ref": "master",
+      "sha": "f02c9ba96fed13c56401bee13ef59dc37a47dd88",
+      "status": "in_progress",
+      "conclusion": null,
+      "state": "running",
+      "failed_step": null,
+      "queue_seconds": 1,
+      "runner": "GitHub Actions 1000043668",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/47365904205/job/145155481256",
+      "pr": {
+        "number": 2518,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2518",
+        "author": "jasperblues",
+        "verdict": "passed",
+        "check_url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/47357566385/job/145126068381"
+      }
     }
   ],
   "scanned_runs": [

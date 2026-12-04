@@ -59,7 +59,66 @@
       "queue_seconds": 186,
       "runner": "GitHub Actions 1001775518",
       "url": "https://github.com/unslothai/unsloth/actions/runs/46583855011/job/142432023496"
+    },
+    {
+      "job": "rocm-image",
+      "run_id": "47248622399",
+      "job_id": "144758303059",
+      "attempt": 1,
+      "day": "2026-12-04",
+      "created_at": "2026-12-04T02:03:38Z",
+      "completed_at": "2026-12-04T02:28:56Z",
+      "event": "push",
+      "ref": "v0.1.927-beta",
+      "sha": "5555b43f1cafcf4b7aa0fee58d87160bbee27ab5",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1001803647",
+      "url": "https://github.com/unslothai/unsloth/actions/runs/47248622399/job/144758303059"
+    },
+    {
+      "job": "rocm-smoke-test",
+      "run_id": "47248622399",
+      "job_id": "144779798656",
+      "attempt": 1,
+      "day": "2026-12-04",
+      "created_at": "2026-12-04T02:03:38Z",
+      "completed_at": "2026-12-04T02:52:48Z",
+      "event": "push",
+      "ref": "v0.1.927-beta",
+      "sha": "5555b43f1cafcf4b7aa0fee58d87160bbee27ab5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "state": "skipped",
+      "failed_step": null,
+      "queue_seconds": null,
+      "runner": null,
+      "url": "https://github.com/unslothai/unsloth/actions/runs/47248622399/job/144779798656"
+    },
+    {
+      "job": "rocm-studio-image",
+      "run_id": "47248622399",
+      "job_id": "144769484691",
+      "attempt": 1,
+      "day": "2026-12-04",
+      "created_at": "2026-12-04T02:03:38Z",
+      "completed_at": "2026-12-04T02:52:30Z",
+      "event": "push",
+      "ref": "v0.1.927-beta",
+      "sha": "5555b43f1cafcf4b7aa0fee58d87160bbee27ab5",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 1,
+      "runner": "GitHub Actions 1001803994",
+      "url": "https://github.com/unslothai/unsloth/actions/runs/47248622399/job/144769484691"
     }
   ],
-  "scanned_runs": []
+  "scanned_runs": [
+    "47248622399#1@2026-12-04"
+  ]
 }

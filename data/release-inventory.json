@@ -4,12 +4,12 @@
     "stable": {
       "repository": "lemonade-sdk/llama.cpp",
       "tag": "b13095",
-      "full_scan": "2026-12-02"
+      "full_scan": "2026-12-09"
     },
     "nightly": {
       "repository": "lemonade-sdk/llamacpp-rocm",
       "tag": "b1402",
-      "full_scan": "2026-12-02"
+      "full_scan": "2026-12-09"
     }
   },
   "releases": [

@@ -2702,6 +2702,58 @@
         "verdict": "no_result",
         "check_url": null
       }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "48547376715",
+      "job_id": "149154994385",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T12:36:42Z",
+      "completed_at": "2026-12-10T13:11:14Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "50caf6d45204e2abf81c257c2eb625309afc3b3a",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 3,
+      "runner": "GitHub Actions 1000044345",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48547376715/job/149154994385",
+      "pr": {
+        "number": 2569,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2569",
+        "author": "sreeram-11",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "48547376715",
+      "job_id": "149154994343",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T12:36:42Z",
+      "completed_at": "2026-12-10T12:55:07Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "50caf6d45204e2abf81c257c2eb625309afc3b3a",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000044341",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48547376715/job/149154994343",
+      "pr": {
+        "number": 2569,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2569",
+        "author": "sreeram-11",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
     }
   ],
   "scanned_runs": [
@@ -2778,6 +2830,7 @@
     "48334553899#1@2026-12-09",
     "48349796466#1@2026-12-09",
     "48375731149#1@2026-12-09",
-    "48379071067#1@2026-12-09"
+    "48379071067#1@2026-12-09",
+    "48547376715#1@2026-12-10"
   ]
 }

@@ -3,7 +3,7 @@
   "heads": {
     "stable": {
       "repository": "lemonade-sdk/llama.cpp",
-      "tag": "b13185",
+      "tag": "b13190",
       "full_scan": "2026-12-09"
     },
     "nightly": {
@@ -33860,6 +33860,66 @@
           "name": "llama-b13185-bin-win-rocm-10.0-x64.zip",
           "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13185/llama-b13185-bin-win-rocm-10.0-x64.zip",
           "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13185/qualification-llama-b13185-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13190",
+      "version": "10.1",
+      "published_at": "2026-12-11T16:08:47Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13190",
+      "archives": [
+        {
+          "name": "llama-b13190-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13190-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13190",
+      "version": "10.2",
+      "published_at": "2026-12-11T16:08:47Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13190",
+      "archives": [
+        {
+          "name": "llama-b13190-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13190-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13190",
+      "version": "7.14",
+      "published_at": "2026-12-11T16:08:47Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13190",
+      "archives": [
+        {
+          "name": "llama-b13190-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13190-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/llama-b13190-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13190/qualification-llama-b13190-bin-win-rocm-7.14-x64.json"
         }
       ]
     },

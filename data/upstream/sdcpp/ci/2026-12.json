@@ -2754,15 +2754,113 @@
         "verdict": "not_triggered",
         "check_url": null
       }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "48612166945",
+      "job_id": "149387154945",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T18:06:09Z",
+      "completed_at": "2026-12-10T18:40:54Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "207065c8c6ca764dcfacfe70cdb0940eb1d5b2ef",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 3,
+      "runner": "GitHub Actions 1000044357",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48612166945/job/149387154945",
+      "pr": {
+        "number": 2570,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2570",
+        "author": "sreeram-11",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "48612166945",
+      "job_id": "149387154545",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T18:06:09Z",
+      "completed_at": "2026-12-10T18:07:58Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "207065c8c6ca764dcfacfe70cdb0940eb1d5b2ef",
+      "status": "completed",
+      "conclusion": "failure",
+      "state": "failed",
+      "failed_step": "ccache",
+      "queue_seconds": 3,
+      "runner": "GitHub Actions 1000044363",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48612166945/job/149387154545",
+      "pr": {
+        "number": 2570,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2570",
+        "author": "sreeram-11",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "48620229577",
+      "job_id": "149416160695",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T18:46:45Z",
+      "completed_at": "2026-12-10T19:21:26Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "9e2415c1b05ae79ca0edea86c9c443e50426aaa8",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000044389",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48620229577/job/149416160695",
+      "pr": {
+        "number": 2577,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2577",
+        "author": "leejet",
+        "verdict": "no_result",
+        "check_url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48615827047/job/149400593028"
+      }
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "48620229577",
+      "job_id": "149416160559",
+      "attempt": 1,
+      "day": "2026-12-10",
+      "created_at": "2026-12-10T18:46:45Z",
+      "completed_at": "2026-12-10T18:59:31Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "9e2415c1b05ae79ca0edea86c9c443e50426aaa8",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000044383",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48620229577/job/149416160559",
+      "pr": {
+        "number": 2577,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2577",
+        "author": "leejet",
+        "verdict": "passed",
+        "check_url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48615827047/job/149400593093"
+      }
     }
   ],
   "scanned_runs": [
-    "46029116148#1@2026-11-27",
-    "46036191779#1@2026-11-27",
-    "46039046547#1@2026-11-27",
-    "46042918417#1@2026-11-27",
-    "46056370999#1@2026-11-27",
-    "46065665455#1@2026-11-27",
     "46128339869#1@2026-11-28",
     "46133933855#1@2026-11-28",
     "46135852514#1@2026-11-28",
@@ -2831,6 +2929,8 @@
     "48349796466#1@2026-12-09",
     "48375731149#1@2026-12-09",
     "48379071067#1@2026-12-09",
-    "48547376715#1@2026-12-10"
+    "48547376715#1@2026-12-10",
+    "48612166945#1@2026-12-10",
+    "48620229577#1@2026-12-10"
   ]
 }

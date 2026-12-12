@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T03:38:51Z",
+  "generated_at": "2026-12-12T15:32:30Z",
   "window": {
     "start": "2026-11-29",
     "end": "2026-12-12",
@@ -87,11 +87,11 @@
         "merged_red": "Across the 14-day collection window, for jobs included by the current filters. Number of distinct merged pull requests with a recorded failed configured check on the pull request head commit, completed by merge time. A pull request is counted once even if several checks failed."
       },
       "kpis": {
-        "decided": 1764,
-        "passed": 1640,
+        "decided": 1805,
+        "passed": 1679,
         "pass_rate": 93.0,
         "not_running": 0,
-        "merged_red": 22
+        "merged_red": 23
       },
       "jobs": [
         {
@@ -204,6 +204,15 @@
               "running": 0,
               "slow": 0
             },
+            "2026-12-12": {
+              "passed": 11,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
+            },
             "2026-11-29": {
               "passed": 8,
               "failed": 0,
@@ -221,29 +230,20 @@
               "skipped": 0,
               "running": 0,
               "slow": 2
-            },
-            "2026-12-12": {
-              "passed": 2,
-              "failed": 0,
-              "other": 0,
-              "stalled": 0,
-              "skipped": 0,
-              "running": 0,
-              "slow": 0
             }
           },
-          "decided": 281,
-          "passed": 253,
-          "started": 281,
+          "decided": 290,
+          "passed": 262,
+          "started": 290,
           "skipped": 0,
           "stalled": 0,
           "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-12T02:56:52Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403200/job/150457902966",
-            "runner": "ephemeral-devlab-x2-la03-s03-d07-150457902966"
+            "at": "2026-12-12T15:31:38Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48990078005/job/150682357464",
+            "runner": "ephemeral-devlab-x2-la03-s03-d05-150682358046"
           },
           "devlab_observed": true,
           "runner_evidence_text": "Observed on devlab · 14-day collection window",
@@ -253,12 +253,21 @@
             "Test": 28
           },
           "gate": {
-            "merged": 281,
+            "merged": 290,
             "passed": 73,
-            "failed": 4,
-            "not_triggered": 198,
+            "failed": 5,
+            "not_triggered": 206,
             "no_result": 6,
             "red": [
+              {
+                "number": 34348,
+                "url": "https://github.com/ggml-org/llama.cpp/pull/34348",
+                "author": "praneshgo",
+                "verdict": "failed",
+                "check_url": "https://github.com/ggml-org/llama.cpp/actions/runs/48765792903/job/150482980891",
+                "main": "passed",
+                "main_url": "https://github.com/ggml-org/llama.cpp/actions/runs/48947886749/job/150547929133"
+              },
               {
                 "number": 34062,
                 "url": "https://github.com/ggml-org/llama.cpp/pull/34062",
@@ -608,6 +617,15 @@
               "running": 0,
               "slow": 0
             },
+            "2026-12-12": {
+              "passed": 8,
+              "failed": 3,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
+            },
             "2026-11-29": {
               "passed": 6,
               "failed": 2,
@@ -625,42 +643,33 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
-            },
-            "2026-12-12": {
-              "passed": 1,
-              "failed": 1,
-              "other": 0,
-              "stalled": 0,
-              "skipped": 0,
-              "running": 0,
-              "slow": 0
             }
           },
-          "decided": 281,
-          "passed": 209,
-          "started": 281,
+          "decided": 290,
+          "passed": 216,
+          "started": 290,
           "skipped": 0,
           "stalled": 0,
           "last_ran": "2026-12-12",
           "latest": {
             "state": "failed",
             "conclusion": "failure",
-            "at": "2026-12-12T02:47:35Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403200/job/150457902913",
-            "runner": "ephemeral-devlab-sm-01-01-r9700s-4-150457903050"
+            "at": "2026-12-12T15:19:44Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48990078005/job/150682357721",
+            "runner": "ephemeral-devlab-sm-01-01-r9700s-0-150682357721"
           },
           "devlab_observed": true,
           "runner_evidence_text": "Observed on devlab · 14-day collection window",
           "quiet_days": [],
           "median_queue_seconds": 41,
           "failed_steps": {
-            "Test": 71
+            "Test": 73
           },
           "gate": {
-            "merged": 281,
-            "passed": 59,
+            "merged": 290,
+            "passed": 60,
             "failed": 19,
-            "not_triggered": 198,
+            "not_triggered": 206,
             "no_result": 5,
             "red": [
               {
@@ -837,6 +846,15 @@
             ],
             "escaped": [
               {
+                "number": 34467,
+                "url": "https://github.com/ggml-org/llama.cpp/pull/34467",
+                "author": "max-krasnyansky",
+                "verdict": "not_triggered",
+                "check_url": null,
+                "main": "failed",
+                "main_url": "https://github.com/ggml-org/llama.cpp/actions/runs/48990078005/job/150682357721"
+              },
+              {
                 "number": 34453,
                 "url": "https://github.com/ggml-org/llama.cpp/pull/34453",
                 "author": "max-krasnyansky",
@@ -844,6 +862,15 @@
                 "check_url": null,
                 "main": "failed",
                 "main_url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403200/job/150457902913"
+              },
+              {
+                "number": 34447,
+                "url": "https://github.com/ggml-org/llama.cpp/pull/34447",
+                "author": "wanghqc",
+                "verdict": "not_triggered",
+                "check_url": null,
+                "main": "failed",
+                "main_url": "https://github.com/ggml-org/llama.cpp/actions/runs/48928003148/job/150483101469"
               },
               {
                 "number": 34328,
@@ -1480,6 +1507,15 @@
               "running": 0,
               "slow": 0
             },
+            "2026-12-12": {
+              "passed": 9,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
+            },
             "2026-11-29": {
               "passed": 6,
               "failed": 0,
@@ -1497,29 +1533,20 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
-            },
-            "2026-12-12": {
-              "passed": 2,
-              "failed": 0,
-              "other": 0,
-              "stalled": 0,
-              "skipped": 0,
-              "running": 0,
-              "slow": 0
             }
           },
-          "decided": 228,
-          "passed": 226,
-          "started": 228,
+          "decided": 235,
+          "passed": 233,
+          "started": 235,
           "skipped": 0,
           "stalled": 0,
           "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-12T02:44:03Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403418/job/150457903746",
-            "runner": "ggml-hfc-amd-r9700-1gpu-use1-hybrid-80-qzqdf-runner-bqfg2"
+            "at": "2026-12-12T15:17:08Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48990077993/job/150682357158",
+            "runner": "ggml-hfc-amd-r9700-1gpu-use1-hybrid-80-qzqdf-runner-hcw5q"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
@@ -1529,8 +1556,8 @@
             "Install dependencies": 2
           },
           "gate": {
-            "merged": 228,
-            "passed": 220,
+            "merged": 235,
+            "passed": 227,
             "failed": 1,
             "not_triggered": 5,
             "no_result": 2,
@@ -1658,6 +1685,15 @@
               "running": 0,
               "slow": 0
             },
+            "2026-12-12": {
+              "passed": 9,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
+            },
             "2026-11-29": {
               "passed": 6,
               "failed": 0,
@@ -1675,29 +1711,20 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
-            },
-            "2026-12-12": {
-              "passed": 2,
-              "failed": 0,
-              "other": 0,
-              "stalled": 0,
-              "skipped": 0,
-              "running": 0,
-              "slow": 0
             }
           },
-          "decided": 228,
-          "passed": 221,
-          "started": 228,
+          "decided": 235,
+          "passed": 228,
+          "started": 235,
           "skipped": 0,
           "stalled": 0,
           "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-12T02:41:36Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403418/job/150457903647",
-            "runner": "ggml-hfc-amd-r9700-1gpu-use1-hybrid-80-qzqdf-runner-77btc"
+            "at": "2026-12-12T15:16:30Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48990077993/job/150682357432",
+            "runner": "ggml-hfc-amd-r9700-1gpu-use1-hybrid-80-qzqdf-runner-v4tgh"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
@@ -1708,8 +1735,8 @@
             "Initialize containers": 1
           },
           "gate": {
-            "merged": 228,
-            "passed": 219,
+            "merged": 235,
+            "passed": 226,
             "failed": 3,
             "not_triggered": 5,
             "no_result": 1,
@@ -1855,6 +1882,15 @@
               "running": 0,
               "slow": 2
             },
+            "2026-12-12": {
+              "passed": 10,
+              "failed": 0,
+              "other": 0,
+              "stalled": 1,
+              "skipped": 0,
+              "running": 0,
+              "slow": 3
+            },
             "2026-11-29": {
               "passed": 8,
               "failed": 0,
@@ -1872,43 +1908,34 @@
               "skipped": 0,
               "running": 0,
               "slow": 10
-            },
-            "2026-12-12": {
-              "passed": 2,
-              "failed": 0,
-              "other": 0,
-              "stalled": 0,
-              "skipped": 0,
-              "running": 0,
-              "slow": 0
             }
           },
-          "decided": 280,
-          "passed": 276,
-          "started": 280,
+          "decided": 288,
+          "passed": 284,
+          "started": 288,
           "skipped": 0,
-          "stalled": 0,
+          "stalled": 1,
           "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-12T02:42:13Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48920403268/job/150457902945",
-            "runner": "GitHub Actions 1001314002"
+            "at": "2026-12-12T14:26:59Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48979596922/job/150649033016",
+            "runner": "GitHub Actions 1001314932"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 548,
+          "median_queue_seconds": 536,
           "failed_steps": {
             "Dependencies": 3,
             "Build with native CMake HIP support": 1
           },
           "gate": {
-            "merged": 280,
-            "passed": 40,
+            "merged": 289,
+            "passed": 41,
             "failed": 1,
-            "not_triggered": 238,
+            "not_triggered": 246,
             "no_result": 1,
             "red": [
               {
@@ -2070,25 +2097,34 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 1,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
             }
           },
-          "decided": 13,
-          "passed": 13,
-          "started": 13,
+          "decided": 14,
+          "passed": 14,
+          "started": 14,
           "skipped": 0,
           "stalled": 0,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T06:07:31Z",
-            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48712556318/job/149740755457",
-            "runner": "GitHub Actions 1001311365"
+            "at": "2026-12-12T06:03:33Z",
+            "url": "https://github.com/ggml-org/llama.cpp/actions/runs/48930145082/job/150490761513",
+            "runner": "GitHub Actions 1001314118"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 42,
+          "median_queue_seconds": 46,
           "failed_steps": {},
           "gate": null
         },
@@ -2415,25 +2451,25 @@
         {
           "kind": "merged_red",
           "job": null,
-          "head": "22 pull requests were merged with an AMD job failing on the merged commit.",
+          "head": "23 pull requests were merged with an AMD job failing on the merged commit.",
           "body": "Each was red on the exact commit that landed."
         },
         {
           "kind": "not_on_pr",
           "job": "gpu-rocm-gfx1151",
-          "head": "gpu-rocm (gfx1151) never ran on 198 of 281 merged pull requests.",
+          "head": "gpu-rocm (gfx1151) never ran on 206 of 290 merged pull requests.",
           "body": "22 merged pull requests with no run or an unknown historical result then failed on main."
         },
         {
           "kind": "not_on_pr",
           "job": "gpu-rocm-gfx1201",
-          "head": "gpu-rocm (gfx1201) never ran on 198 of 281 merged pull requests.",
-          "body": "59 merged pull requests with no run or an unknown historical result then failed on main."
+          "head": "gpu-rocm (gfx1201) never ran on 206 of 290 merged pull requests.",
+          "body": "61 merged pull requests with no run or an unknown historical result then failed on main."
         },
         {
           "kind": "not_on_pr",
           "job": "hip-build",
-          "head": "hip build never ran on 238 of 280 merged pull requests.",
+          "head": "hip build never ran on 246 of 289 merged pull requests.",
           "body": "2 merged pull requests with no run or an unknown historical result then failed on main."
         }
       ],
@@ -2441,7 +2477,7 @@
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": "2026-11-29T04:17:36Z",
         "cache_identity": "5be4541e98d609a1e3ec787fd489f45ff79420ae0f4b8ee3a257ff01a648776c",
         "source_identity": {
@@ -2570,7 +2606,7 @@
         {
           "month": "2026-12",
           "path": "upstream/llamacpp/ci/2026-12.json",
-          "run_count": 1544
+          "run_count": 1586
         },
         {
           "month": "2026-11",
@@ -2605,8 +2641,8 @@
         {
           "id": "devlab",
           "text": "devlab",
-          "tone": "positive",
-          "tooltip": "Devlab runners are running: npu-amd-linux, npu-amd-windows last finished on an ephemeral-devlab-* runner within 24 hours of collection."
+          "tone": "neutral",
+          "tooltip": "npu-amd-linux, npu-amd-windows used an ephemeral-devlab-* runner in the 14-day collection window, but no devlab result finished in the 24 hours before collection."
         }
       ],
       "activity_assessment": {
@@ -2832,7 +2868,7 @@
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": "2026-11-30T08:13:26Z",
         "cache_identity": "f5320d6c42cbdf31a16c47317cab21206c22f43d7133d45775b446f12ae63e08",
         "source_identity": {
@@ -2931,8 +2967,8 @@
         "merged_red": "Across the 14-day collection window, for jobs included by the current filters. Number of distinct merged pull requests with a recorded failed configured check on the pull request head commit, completed by merge time. A pull request is counted once even if several checks failed."
       },
       "kpis": {
-        "decided": 20,
-        "passed": 20,
+        "decided": 22,
+        "passed": 22,
         "pass_rate": 100.0,
         "not_running": 1,
         "merged_red": 0
@@ -3011,25 +3047,34 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 1,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
             }
           },
-          "decided": 10,
-          "passed": 10,
-          "started": 10,
+          "decided": 11,
+          "passed": 11,
+          "started": 11,
           "skipped": 0,
           "stalled": 0,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T14:13:10Z",
-            "url": "https://github.com/unslothai/unsloth/actions/runs/48796209612/job/150022687593",
-            "runner": "GitHub Actions 1001873802"
+            "at": "2026-12-12T11:23:02Z",
+            "url": "https://github.com/unslothai/unsloth/actions/runs/48966533990/job/150608412139",
+            "runner": "GitHub Actions 1001882338"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 7,
+          "median_queue_seconds": 2,
           "failed_steps": {},
           "gate": null
         },
@@ -3106,25 +3151,34 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 1,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 1
             }
           },
-          "decided": 10,
-          "passed": 10,
-          "started": 10,
+          "decided": 11,
+          "passed": 11,
+          "started": 11,
           "skipped": 0,
           "stalled": 0,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T14:44:04Z",
-            "url": "https://github.com/unslothai/unsloth/actions/runs/48796209612/job/150035095579",
-            "runner": "GitHub Actions 1001873934"
+            "at": "2026-12-12T12:41:54Z",
+            "url": "https://github.com/unslothai/unsloth/actions/runs/48966533990/job/150612982620",
+            "runner": "GitHub Actions 1001882856"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 234,
+          "median_queue_seconds": 282,
           "failed_steps": {},
           "gate": null
         },
@@ -3201,19 +3255,28 @@
               "skipped": 1,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 0,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 1,
+              "running": 0,
+              "slow": 0
             }
           },
           "decided": 0,
           "passed": 0,
           "started": 0,
-          "skipped": 10,
+          "skipped": 11,
           "stalled": 0,
           "last_ran": null,
           "latest": {
             "state": "skipped",
             "conclusion": "skipped",
-            "at": "2026-12-11T14:55:59Z",
-            "url": "https://github.com/unslothai/unsloth/actions/runs/48796209612/job/150062604096",
+            "at": "2026-12-12T14:28:49Z",
+            "url": "https://github.com/unslothai/unsloth/actions/runs/48966533990/job/150668366042",
             "runner": null
           },
           "devlab_observed": false,
@@ -3245,14 +3308,14 @@
           "kind": "never_ran",
           "job": "rocm-smoke-test",
           "head": "rocm gpu smoke test has not run once in the window.",
-          "body": "It was skipped 10 times by its own condition."
+          "body": "It was skipped 11 times by its own condition."
         }
       ],
       "coverage": {
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": "2026-11-30T14:57:31Z",
         "cache_identity": "305eddca38e13a94d49b207e2247510506e28739653f033e56dcc27eaba9ee15",
         "source_identity": {
@@ -3311,7 +3374,7 @@
         {
           "month": "2026-12",
           "path": "upstream/unsloth/ci/2026-12.json",
-          "run_count": 27
+          "run_count": 30
         },
         {
           "month": "2026-11",
@@ -3368,9 +3431,9 @@
         "merged_red": "Across the 14-day collection window, for jobs included by the current filters. Number of distinct merged pull requests with a recorded failed configured check on the pull request head commit, completed by merge time. A pull request is counted once even if several checks failed."
       },
       "kpis": {
-        "decided": 229,
-        "passed": 152,
-        "pass_rate": 66.4,
+        "decided": 233,
+        "passed": 154,
+        "pass_rate": 66.1,
         "not_running": 0,
         "merged_red": 0
       },
@@ -3502,20 +3565,29 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 2,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
             }
           },
-          "decided": 125,
-          "passed": 125,
-          "started": 125,
+          "decided": 127,
+          "passed": 127,
+          "started": 127,
           "skipped": 0,
           "stalled": 0,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T23:04:59Z",
-            "url": "https://github.com/pytorch/pytorch/actions/runs/48892374688/job/150362132847",
-            "runner": "mt-l-x86iavx512-8-64-v2vjz-runner-cknx8"
+            "at": "2026-12-12T13:07:36Z",
+            "url": "https://github.com/pytorch/pytorch/actions/runs/48976342165/job/150638690808",
+            "runner": "mt-l-x86iavx512-8-64-v2vjz-runner-jrj9j"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
@@ -3651,27 +3723,36 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 0,
+              "failed": 2,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 2,
+              "slow": 0
             }
           },
-          "decided": 104,
+          "decided": 106,
           "passed": 27,
-          "started": 108,
+          "started": 112,
           "skipped": 0,
           "stalled": 142,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "failed",
             "conclusion": "failure",
-            "at": "2026-12-12T01:35:45Z",
-            "url": "https://github.com/pytorch/pytorch/actions/runs/48892374688/job/150370574402",
-            "runner": "linux.rocm.gpu.rx7900.1-n656w-runner-2xx6w"
+            "at": "2026-12-12T07:50:22Z",
+            "url": "https://github.com/pytorch/pytorch/actions/runs/48932876176/job/150505132381",
+            "runner": "linux.rocm.gpu.rx7900.1-n656w-runner-fmbzs"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 38,
+          "median_queue_seconds": 39,
           "failed_steps": {
-            "Test": 61,
+            "Test": 63,
             "Set up job": 10,
             "Initialize containers": 6
           },
@@ -3683,7 +3764,7 @@
           "built": true,
           "built_rate": 100,
           "tested": true,
-          "tested_rate": 26,
+          "tested_rate": 25,
           "shipped": "ROCm wheels, built for gfx1151 and gfx1201 among others"
         },
         "windows": {
@@ -3699,7 +3780,7 @@
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": "2026-11-29T04:49:05Z",
         "cache_identity": "c98b786c44c238c14d88c53152d8e514f2b5ffe08764d7112fe6abbe59ae5f53",
         "source_identity": {
@@ -3744,7 +3825,7 @@
         {
           "month": "2026-12",
           "path": "upstream/pytorch/ci/2026-12.json",
-          "run_count": 333
+          "run_count": 339
         },
         {
           "month": "2026-11",
@@ -3801,9 +3882,9 @@
         "merged_red": "Across the 14-day collection window, for jobs included by the current filters. Number of distinct merged pull requests with a recorded failed configured check on the pull request head commit, completed by merge time. A pull request is counted once even if several checks failed."
       },
       "kpis": {
-        "decided": 113,
-        "passed": 112,
-        "pass_rate": 99.1,
+        "decided": 125,
+        "passed": 124,
+        "pass_rate": 99.2,
         "not_running": 0,
         "merged_red": 1
       },
@@ -3935,32 +4016,41 @@
               "skipped": 0,
               "running": 0,
               "slow": 0
+            },
+            "2026-12-12": {
+              "passed": 6,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
             }
           },
-          "decided": 58,
-          "passed": 58,
-          "started": 65,
+          "decided": 64,
+          "passed": 64,
+          "started": 71,
           "skipped": 0,
           "stalled": 4,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T19:46:58Z",
-            "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48852805087/job/150222502808",
-            "runner": "GitHub Actions 1000044519"
+            "at": "2026-12-12T10:28:03Z",
+            "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48959853269/job/150586294056",
+            "runner": "GitHub Actions 1000044666"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 337,
+          "median_queue_seconds": 225,
           "failed_steps": {},
           "gate": {
-            "merged": 64,
+            "merged": 70,
             "passed": 13,
             "failed": 1,
             "not_triggered": 15,
-            "no_result": 35,
+            "no_result": 41,
             "red": [
               {
                 "number": 2476,
@@ -4102,34 +4192,43 @@
               "skipped": 0,
               "running": 0,
               "slow": 1
+            },
+            "2026-12-12": {
+              "passed": 6,
+              "failed": 0,
+              "other": 0,
+              "stalled": 0,
+              "skipped": 0,
+              "running": 0,
+              "slow": 0
             }
           },
-          "decided": 55,
-          "passed": 54,
-          "started": 62,
+          "decided": 61,
+          "passed": 60,
+          "started": 68,
           "skipped": 0,
           "stalled": 7,
-          "last_ran": "2026-12-11",
+          "last_ran": "2026-12-12",
           "latest": {
             "state": "passed",
             "conclusion": "success",
-            "at": "2026-12-11T19:58:41Z",
-            "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48852805087/job/150222502773",
-            "runner": "GitHub Actions 1000044532"
+            "at": "2026-12-12T10:17:28Z",
+            "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/48959853269/job/150586294271",
+            "runner": "GitHub Actions 1000044664"
           },
           "devlab_observed": false,
           "runner_evidence_text": null,
           "quiet_days": [],
-          "median_queue_seconds": 342,
+          "median_queue_seconds": 206,
           "failed_steps": {
             "ccache": 1
           },
           "gate": {
-            "merged": 64,
+            "merged": 70,
             "passed": 23,
             "failed": 0,
             "not_triggered": 15,
-            "no_result": 26,
+            "no_result": 32,
             "red": [],
             "escaped": [
               {
@@ -4173,7 +4272,7 @@
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": "2026-11-29T16:44:14Z",
         "cache_identity": "79d8b80dc51eadd50b08a2b1236f51a4a736779516b6fb43a07390fc21dbff57",
         "source_identity": {
@@ -4218,7 +4317,7 @@
         {
           "month": "2026-12",
           "path": "upstream/sdcpp/ci/2026-12.json",
-          "run_count": 122
+          "run_count": 134
         },
         {
           "month": "2026-11",
@@ -4303,7 +4402,7 @@
         "complete": true,
         "since": "2026-11-29T00:00:00Z",
         "listed_since": "2026-11-29T00:00:00Z",
-        "collected_at": "2026-12-12T03:38:51Z",
+        "collected_at": "2026-12-12T15:32:30Z",
         "oldest_run_at": null,
         "cache_identity": "f581be8b08118e8eb4261350bbeb6c513bd6825e7b9c68e5d879185835322d74",
         "source_identity": {

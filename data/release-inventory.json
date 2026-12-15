@@ -3,7 +3,7 @@
   "heads": {
     "stable": {
       "repository": "lemonade-sdk/llama.cpp",
-      "tag": "b13258",
+      "tag": "b13277",
       "full_scan": "2026-12-09"
     },
     "nightly": {

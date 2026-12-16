@@ -3,13 +3,13 @@
   "heads": {
     "stable": {
       "repository": "lemonade-sdk/llama.cpp",
-      "tag": "b13319",
-      "full_scan": "2026-12-09"
+      "tag": "b13344",
+      "full_scan": "2026-12-16"
     },
     "nightly": {
       "repository": "lemonade-sdk/llamacpp-rocm",
       "tag": "b1409",
-      "full_scan": "2026-12-09"
+      "full_scan": "2026-12-16"
     }
   },
   "releases": [

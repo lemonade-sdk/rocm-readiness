@@ -3596,6 +3596,58 @@
         "verdict": "no_result",
         "check_url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/49613486470/job/152789206503"
       }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "49832748442",
+      "job_id": "153544867544",
+      "attempt": 1,
+      "day": "2026-12-16",
+      "created_at": "2026-12-16T15:26:56Z",
+      "completed_at": null,
+      "event": "push",
+      "ref": "master",
+      "sha": "5e753e7304005c4a0027b889a2ce34f77ceef578",
+      "status": "in_progress",
+      "conclusion": null,
+      "state": "running",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000045027",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/49832748442/job/153544867544",
+      "pr": {
+        "number": 2624,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2624",
+        "author": "ThomasRitter75",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "49832748442",
+      "job_id": "153544867296",
+      "attempt": 1,
+      "day": "2026-12-16",
+      "created_at": "2026-12-16T15:26:56Z",
+      "completed_at": null,
+      "event": "push",
+      "ref": "master",
+      "sha": "5e753e7304005c4a0027b889a2ce34f77ceef578",
+      "status": "in_progress",
+      "conclusion": null,
+      "state": "running",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000045019",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/49832748442/job/153544867296",
+      "pr": {
+        "number": 2624,
+        "url": "https://github.com/leejet/stable-diffusion.cpp/pull/2624",
+        "author": "ThomasRitter75",
+        "verdict": "not_triggered",
+        "check_url": null
+      }
     }
   ],
   "scanned_runs": [

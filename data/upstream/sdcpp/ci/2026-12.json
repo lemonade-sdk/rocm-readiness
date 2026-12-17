@@ -3128,6 +3128,44 @@
         "verdict": "not_triggered",
         "check_url": null
       }
+    },
+    {
+      "job": "rocm-build-linux",
+      "run_id": "50085559699",
+      "job_id": "154417521554",
+      "attempt": 1,
+      "day": "2026-12-17",
+      "created_at": "2026-12-17T15:13:55Z",
+      "completed_at": null,
+      "event": "push",
+      "ref": "master",
+      "sha": "4e8a6eb8692b53011a12dada3ddef8a5c2cbcef3",
+      "status": "in_progress",
+      "conclusion": null,
+      "state": "running",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000045112",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/50085559699/job/154417521554"
+    },
+    {
+      "job": "rocm-build-windows",
+      "run_id": "50085559699",
+      "job_id": "154417522758",
+      "attempt": 1,
+      "day": "2026-12-17",
+      "created_at": "2026-12-17T15:13:55Z",
+      "completed_at": "2026-12-17T15:32:17Z",
+      "event": "push",
+      "ref": "master",
+      "sha": "4e8a6eb8692b53011a12dada3ddef8a5c2cbcef3",
+      "status": "completed",
+      "conclusion": "success",
+      "state": "passed",
+      "failed_step": null,
+      "queue_seconds": 2,
+      "runner": "GitHub Actions 1000045120",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/actions/runs/50085559699/job/154417522758"
     }
   ],
   "scanned_runs": [

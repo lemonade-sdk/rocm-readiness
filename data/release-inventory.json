@@ -3,13 +3,13 @@
   "heads": {
     "stable": {
       "repository": "lemonade-sdk/llama.cpp",
-      "tag": "b13463",
-      "full_scan": "2026-12-16"
+      "tag": "b13721",
+      "full_scan": "2026-12-27"
     },
     "nightly": {
       "repository": "lemonade-sdk/llamacpp-rocm",
-      "tag": "b1411",
-      "full_scan": "2026-12-16"
+      "tag": "b1419",
+      "full_scan": "2026-12-27"
     }
   },
   "releases": [
@@ -21644,6 +21644,1006 @@
       ]
     },
     {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1412",
+      "version": "10.4.0a20261218",
+      "published_at": "2026-12-19T14:39:15Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1412",
+      "archives": [
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1412-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1412-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/llama-b1412-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1412/qualification-llama-b1412-windows-rocm-gfx90a-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1413",
+      "version": "10.4.0a20261220",
+      "published_at": "2026-12-20T14:22:17Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1413",
+      "archives": [
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1413-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1413-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/llama-b1413-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1413/qualification-llama-b1413-windows-rocm-gfx90a-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1414",
+      "version": "10.4.0a20261221",
+      "published_at": "2026-12-21T14:38:46Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1414",
+      "archives": [
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1414-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1414-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/llama-b1414-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1414/qualification-llama-b1414-windows-rocm-gfx90a-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1415",
+      "version": "10.4.0a20261222",
+      "published_at": "2026-12-22T14:44:44Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1415",
+      "archives": [
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1415-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1415-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/llama-b1415-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1415/qualification-llama-b1415-windows-rocm-gfx90a-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1416",
+      "version": "10.4.0a20261223",
+      "published_at": "2026-12-23T14:24:32Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1416",
+      "archives": [
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1416-ubuntu-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-ubuntu-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-ubuntu-rocm-gfx90c-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1416-windows-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/llama-b1416-windows-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1416/qualification-llama-b1416-windows-rocm-gfx90c-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1417",
+      "version": "10.4.0a20261224",
+      "published_at": "2026-12-24T14:10:07Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1417",
+      "archives": [
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1417-ubuntu-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-ubuntu-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-ubuntu-rocm-gfx90c-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1417-windows-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/llama-b1417-windows-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1417/qualification-llama-b1417-windows-rocm-gfx90c-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1418",
+      "version": "10.4.0a20261225",
+      "published_at": "2026-12-25T14:18:45Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1418",
+      "archives": [
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1418-ubuntu-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-ubuntu-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-ubuntu-rocm-gfx90c-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1418-windows-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/llama-b1418-windows-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1418/qualification-llama-b1418-windows-rocm-gfx90c-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llamacpp-rocm",
+      "channel": "nightly",
+      "tag": "b1419",
+      "version": "10.4.0a20261226",
+      "published_at": "2026-12-26T14:19:59Z",
+      "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/tag/b1419",
+      "archives": [
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1419-ubuntu-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-ubuntu-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-ubuntu-rocm-gfx90c-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx103X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx103X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx103X-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx110X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx110X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx110X-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx1150-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx1150-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx1150-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx1151-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx1151-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx1151-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx1152-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx1152-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx1152-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx1153-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx1153-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx1153-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx117X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx117X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx117X-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx120X-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx120X-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx120X-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx906-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx906-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx906-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx908-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx908-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx908-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx90a-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx90a-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx90a-x64.json"
+        },
+        {
+          "name": "llama-b1419-windows-rocm-gfx90c-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/llama-b1419-windows-rocm-gfx90c-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llamacpp-rocm/releases/download/b1419/qualification-llama-b1419-windows-rocm-gfx90c-x64.json"
+        }
+      ]
+    },
+    {
       "repository": "lemonade-sdk/llama.cpp",
       "channel": "stable",
       "tag": "b10011",
@@ -34710,6 +35710,546 @@
           "name": "llama-b13463-bin-win-rocm-7.14-x64.zip",
           "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13463/llama-b13463-bin-win-rocm-7.14-x64.zip",
           "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13463/qualification-llama-b13463-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13511",
+      "version": "10.0",
+      "published_at": "2026-12-19T16:14:17Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13511",
+      "archives": [
+        {
+          "name": "llama-b13511-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/llama-b13511-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/qualification-llama-b13511-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13511-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/llama-b13511-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/qualification-llama-b13511-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13511",
+      "version": "7.14",
+      "published_at": "2026-12-19T16:14:17Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13511",
+      "archives": [
+        {
+          "name": "llama-b13511-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/llama-b13511-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/qualification-llama-b13511-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13511-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/llama-b13511-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13511/qualification-llama-b13511-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13546",
+      "version": "10.0",
+      "published_at": "2026-12-20T15:10:20Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13546",
+      "archives": [
+        {
+          "name": "llama-b13546-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13546-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13546",
+      "version": "10.1",
+      "published_at": "2026-12-20T15:10:20Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13546",
+      "archives": [
+        {
+          "name": "llama-b13546-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13546-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13546",
+      "version": "10.2",
+      "published_at": "2026-12-20T15:10:20Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13546",
+      "archives": [
+        {
+          "name": "llama-b13546-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13546-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13546",
+      "version": "7.14",
+      "published_at": "2026-12-20T15:10:20Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13546",
+      "archives": [
+        {
+          "name": "llama-b13546-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13546-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/llama-b13546-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13546/qualification-llama-b13546-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13567",
+      "version": "10.0",
+      "published_at": "2026-12-21T16:17:53Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13567",
+      "archives": [
+        {
+          "name": "llama-b13567-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13567-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13567",
+      "version": "10.1",
+      "published_at": "2026-12-21T16:17:53Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13567",
+      "archives": [
+        {
+          "name": "llama-b13567-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13567-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13567",
+      "version": "7.14",
+      "published_at": "2026-12-21T16:17:53Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13567",
+      "archives": [
+        {
+          "name": "llama-b13567-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13567-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/llama-b13567-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13567/qualification-llama-b13567-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13610",
+      "version": "10.0",
+      "published_at": "2026-12-22T16:19:03Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13610",
+      "archives": [
+        {
+          "name": "llama-b13610-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13610-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13610",
+      "version": "10.2",
+      "published_at": "2026-12-22T16:19:03Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13610",
+      "archives": [
+        {
+          "name": "llama-b13610-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13610-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13610",
+      "version": "7.14",
+      "published_at": "2026-12-22T16:19:03Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13610",
+      "archives": [
+        {
+          "name": "llama-b13610-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13610-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/llama-b13610-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13610/qualification-llama-b13610-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13651",
+      "version": "10.0",
+      "published_at": "2026-12-23T16:18:38Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13651",
+      "archives": [
+        {
+          "name": "llama-b13651-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13651-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13651",
+      "version": "10.1",
+      "published_at": "2026-12-23T16:18:38Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13651",
+      "archives": [
+        {
+          "name": "llama-b13651-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13651-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13651",
+      "version": "7.14",
+      "published_at": "2026-12-23T16:18:38Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13651",
+      "archives": [
+        {
+          "name": "llama-b13651-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13651-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/llama-b13651-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13651/qualification-llama-b13651-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13687",
+      "version": "10.0",
+      "published_at": "2026-12-24T15:18:57Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13687",
+      "archives": [
+        {
+          "name": "llama-b13687-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13687-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13687",
+      "version": "10.1",
+      "published_at": "2026-12-24T15:18:57Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13687",
+      "archives": [
+        {
+          "name": "llama-b13687-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13687-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13687",
+      "version": "10.2",
+      "published_at": "2026-12-24T15:18:57Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13687",
+      "archives": [
+        {
+          "name": "llama-b13687-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13687-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13687",
+      "version": "7.14",
+      "published_at": "2026-12-24T15:18:57Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13687",
+      "archives": [
+        {
+          "name": "llama-b13687-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13687-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/llama-b13687-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13687/qualification-llama-b13687-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13710",
+      "version": "10.0",
+      "published_at": "2026-12-25T10:33:52Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13710",
+      "archives": [
+        {
+          "name": "llama-b13710-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13710-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13710",
+      "version": "10.1",
+      "published_at": "2026-12-25T10:33:52Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13710",
+      "archives": [
+        {
+          "name": "llama-b13710-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13710-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13710",
+      "version": "10.2",
+      "published_at": "2026-12-25T10:33:52Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13710",
+      "archives": [
+        {
+          "name": "llama-b13710-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13710-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13710",
+      "version": "7.14",
+      "published_at": "2026-12-25T10:33:52Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13710",
+      "archives": [
+        {
+          "name": "llama-b13710-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13710-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/llama-b13710-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13710/qualification-llama-b13710-bin-win-rocm-7.14-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13721",
+      "version": "10.0",
+      "published_at": "2026-12-26T10:24:08Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13721",
+      "archives": [
+        {
+          "name": "llama-b13721-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-ubuntu-rocm-10.0-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-ubuntu-rocm-10.0-x64.json"
+        },
+        {
+          "name": "llama-b13721-bin-win-rocm-10.0-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-win-rocm-10.0-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-win-rocm-10.0-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13721",
+      "version": "10.1",
+      "published_at": "2026-12-26T10:24:08Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13721",
+      "archives": [
+        {
+          "name": "llama-b13721-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-ubuntu-rocm-10.1-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-ubuntu-rocm-10.1-x64.json"
+        },
+        {
+          "name": "llama-b13721-bin-win-rocm-10.1-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-win-rocm-10.1-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-win-rocm-10.1-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13721",
+      "version": "10.2",
+      "published_at": "2026-12-26T10:24:08Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13721",
+      "archives": [
+        {
+          "name": "llama-b13721-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-ubuntu-rocm-10.2-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-ubuntu-rocm-10.2-x64.json"
+        },
+        {
+          "name": "llama-b13721-bin-win-rocm-10.2-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-win-rocm-10.2-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-win-rocm-10.2-x64.json"
+        }
+      ]
+    },
+    {
+      "repository": "lemonade-sdk/llama.cpp",
+      "channel": "stable",
+      "tag": "b13721",
+      "version": "7.14",
+      "published_at": "2026-12-26T10:24:08Z",
+      "url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b13721",
+      "archives": [
+        {
+          "name": "llama-b13721-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-ubuntu-rocm-7.14-x64.tar.gz",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-ubuntu-rocm-7.14-x64.json"
+        },
+        {
+          "name": "llama-b13721-bin-win-rocm-7.14-x64.zip",
+          "url": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/llama-b13721-bin-win-rocm-7.14-x64.zip",
+          "attached_report": "https://github.com/lemonade-sdk/llama.cpp/releases/download/b13721/qualification-llama-b13721-bin-win-rocm-7.14-x64.json"
         }
       ]
     },
